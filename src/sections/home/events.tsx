@@ -35,7 +35,7 @@ const EventsSection = () => {
       {/* Event Image */}
       <div className="relative mt-8">
         <Image
-          src="/career-fest.jpg"
+          src="/events/career-fest.jpg"
           alt="Events Banner"
           width={1280}
           height={670}
