@@ -80,7 +80,14 @@ export default function Footer() {
               <Phone className="w-5 h-5 mt-1 flex-shrink-0" />
               <div>
                 <p className="text-sm md:text-base">
-                  Mobile: +8801320658901, +8801320658902
+                  Mobile:{" "}
+                  <a href="tel:+8801320658901" className="hover:underline">
+                    +8801320658901
+                  </a>
+                  {", "}
+                  <a href="tel:+8801320658902" className="hover:underline">
+                    +8801320658902
+                  </a>
                 </p>
               </div>
             </div>
@@ -90,20 +97,26 @@ export default function Footer() {
               <Mail className="w-5 h-5 mt-1 flex-shrink-0" />
               <div>
                 <p className="text-sm md:text-base">
-                  Email: bupcareerclub@gmail.com
+                  Email:{" "}
+                  <a
+                    href="mailto:bupcareerclub@gmail.com"
+                    className=" hover:underline"
+                  >
+                    bupcareerclub@gmail.com
+                  </a>
                 </p>
               </div>
             </div>
 
             {/* Additional Information */}
             <div className="pt-4 space-y-3">
-              <p className="text-sm leading-relaxed opacity-90">
+              <p className="text-sm md:text-base leading-relaxed opacity-90">
                 For any inquiries, questions or commendations, please
                 <br />
                 send us an e-mail to: inquiries@bupcareerclub.com
               </p>
 
-              <p className="text-sm leading-relaxed opacity-90">
+              <p className=" text-sm md:text-base leading-relaxed opacity-90">
                 To apply for a job with BUP CAREER CLUB, please send a<br />
                 cover letter together with your Curriculum Vitae to:
                 <br />
