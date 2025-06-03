@@ -1,0 +1,105 @@
+"use client";
+
+import { Menu, X } from "lucide-react";
+import Image from "next/image";
+import { useState } from "react";
+import Navlink from "./Navlinks";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const links = [
+  { href: "/", text: "Home" },
+  { href: "/about", text: "About Us" },
+  { href: "/members", text: "Members" },
+  { href: "/alumni", text: "Alumni" },
+  { href: "/events", text: "Events" },
+  { href: "/career", text: "Career" },
+];
+
+const Navbar = () => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  return (
+    <nav className="bg-white fixed top-0 shadow-sm py-2 border-b border-gray-200 w-full z-[500]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo and Brand */}
+          <div className="flex items-center space-x-2 sm:space-x-4">
+            <Image
+              src="/logo.svg"
+              alt="BUP Career Club Logo"
+              width={40}
+              height={40}
+              className="w-8 h-8 sm:w-10 sm:h-10"
+            />
+            <Link
+              href={"/"}
+              className="text-lg sm:text-xl font-bold text-gray-900"
+            >
+              BUP Career Club
+            </Link>
+          </div>
+
+          {/* Desktop Navigation Links */}
+          <div className="hidden  lg:flex items-center space-x-6 xl:space-x-8">
+            {links.map((link) => (
+              <Navlink
+                path={pathname}
+                key={link.href}
+                href={link.href}
+                text={link.text}
+              />
+            ))}
+            <button
+              className=" bg-secondary font-semibold text-white px-3 py-2 xl:px-4 xl:py-2 rounded-full text-xs xl:text-sm cursor-pointer
+             hover:opacity-95 transition-all whitespace-nowrap"
+            >
+              BUP Career & Education Fest
+            </button>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <div className="lg:hidden">
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="text-gray-700 hover:text-blue-600 p-2"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation Menu */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden absolute top-16 left-0 right-0 bg-white border-b border-gray-200 shadow-lg">
+            <div className="px-4 py-4 space-y-3">
+              {links.map((link) => (
+                <div
+                  className="w-full justify-center sm:justify-start flex "
+                  key={link.href}
+                >
+                  <Navlink
+                    path={pathname}
+                    key={link.href}
+                    href={link.href}
+                    text={link.text}
+                  />
+                </div>
+              ))}
+              <button className="w-full bg-blue-100 text-blue-800 px-4 py-3 rounded-full text-sm font-medium hover:bg-blue-200 transition-colors mt-2">
+                BUP Career & Education Fest
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;
