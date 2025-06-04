@@ -6,6 +6,9 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Bup Career Club",
   description: "The official website of BUP Career Club",
+  icons: {
+    icon: "/favicon.svg",
+  },
 };
 
 export default function RootLayout({

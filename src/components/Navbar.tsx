@@ -27,7 +27,7 @@ const Navbar = () => {
           {/* Logo and Brand */}
           <div className="flex items-center space-x-2 sm:space-x-4">
             <Image
-              src="/logo.svg"
+              src="/favicon.svg"
               alt="BUP Career Club Logo"
               width={40}
               height={40}
