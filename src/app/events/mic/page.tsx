@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
   Trophy,
@@ -27,12 +26,6 @@ export default function MICPage() {
               A National Public Speaking Competition
             </p>
           </div>
-          <p className="text-white/90 text-lg max-w-4xl mx-auto leading-relaxed">
-            The world needs a platform to invite new, thought-provoking ideas.
-            Aiming for a better tomorrow, BUP Career Club presents Make It Count
-            - one of the nation&apos;s most coveted public speaking
-            competitions.
-          </p>
         </div>
       </section>
 

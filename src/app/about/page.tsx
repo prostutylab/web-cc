@@ -199,7 +199,7 @@ export default function AboutPage() {
                 to excel in their different working situations.
               </p>
               <p className="text-gray-700 leading-relaxed text-lg">
-                Every year, BUP Career Club hosts four trademark events: BUP
+                Every year, BUP Career Club hosts four signature events: BUP
                 Career and Education Fest, MIC-Make It Count: A Public Speaking
                 Competition, BUP Career Edge: a workshop focusing on developing
                 the existing skill set of Undergraduate and Graduate students,
@@ -290,12 +290,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Trademark Events */}
+      {/* Signature Events */}
       <section className="py-16 sm:py-20 lg:py-24 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-bold text-[#0b2630] mb-6">
-              Our Trademark Events
+              Our Signature Events
             </h2>
             <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full"></div>
             <p className="text-gray-600 mt-6 text-lg max-w-2xl mx-auto">
