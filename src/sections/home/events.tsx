@@ -1,6 +1,5 @@
 import EventCard from "@/components/EventCard";
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
 
 const events = [
@@ -8,19 +7,25 @@ const events = [
     title: "Career Edge",
     description:
       "Let's give you an edge in your career path. Put you ahead from the rest of the world.",
-    image: "/events/careeredge.png",
+    image:
+      "https://ik.imagekit.io/byifopar1n/utilities/careeredge.png?updatedAt=1749861413800",
+    href: "/events/career-edge",
   },
   {
     title: "Board In",
 
     description:
       "Every successful career begins with a choice — a decision to take the first step...",
-    image: "/events/boardin.png",
+    image:
+      "https://ik.imagekit.io/byifopar1n/utilities/boardin.png?updatedAt=1749780723468",
+    href: "/events/board-in",
   },
   {
     title: "MIC- Make It Count",
     description: `MIC – Make It Count is one of the country’s most prestigious public speaking contests hosted by BUP Career Club`,
-    image: "/events/mic.jpg",
+    image:
+      "https://ik.imagekit.io/byifopar1n/utilities/mic.png?updatedAt=1749865132899",
+    href: "/events/mic",
   },
 ];
 
@@ -34,15 +39,13 @@ const EventsSection = () => {
 
       {/* Event Image */}
       <div className="relative mt-8">
-        <Image
-          src="/events/career-fest.jpg"
+        <img
+          src="https://ik.imagekit.io/byifopar1n/utilities/career-fest.jpg?updatedAt=1749863601229"
           alt="Events Banner"
-          width={1280}
-          height={670}
           className="w-full object-cover rounded-lg shadow-lg"
         />
         <Link
-          href="/events"
+          href="/events/education-fest"
           className="absolute right-2 bottom-4 lg:bottom-24 hover:scale-105 transition-all flex gap-2 items-center p-2 text-sm sm:text-lg md:text-xl font-bold text-primary bg-white bg-opacity-80 backdrop-blur-md rounded-full shadow-lg"
         >
           View Details
@@ -68,7 +71,7 @@ const EventsSection = () => {
               <EventCard
                 key={idx}
                 src={event.image}
-                href={"/events"}
+                href={event.href || "/events"}
                 description={event.description}
                 title={event.title}
               />

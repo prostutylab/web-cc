@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -6,7 +7,7 @@
 }
 
 body {
-  font-family: Helvetica, sans-serif;
+  font-family: "Geist", sans-serif;
 }
 
 @theme {
@@ -30,4 +31,12 @@ body {
   100% {
     transform: translateX(0);
   }
+}
+
+.scroll-row {
+  animation-play-state: running;
+}
+
+.scroll-row:hover {
+  animation-play-state: paused;
 }
