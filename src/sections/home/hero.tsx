@@ -1,35 +1,25 @@
 "use client";
 
 import { Briefcase, Info, Mic, Network, TrendingUp, Users } from "lucide-react";
-import Image from "next/image";
 
 export default function HeroSection() {
   return (
-    <section className="bg-gradient-to-b from-[#0059D5] to-[#fff] pt-24 text-white">
+    <section className="bg-gradient-to-b from-[#0059D5] to-[#fff] pt-10 text-white">
       {/* Heading */}
-      <h1 className="text-center font-bold leading-tight px-4 text-[clamp(2rem,6vw,5rem)]">
-        Empowering <br /> the Future Leaders
+      <h1 className="text-center font-extrabold leading-tight text-[clamp(2rem,6vw,5rem)]">
+        Empowering <br /> The Future Leaders
       </h1>
 
       <div className="relative w-full">
-        <Image
-          src="/cc-panel.png"
+        <img
+          src="https://ik.imagekit.io/byifopar1n/utilities/cc-panel.png?updatedAt=1749867579268"
           alt="career club panel"
-          width={1318}
-          height={485}
           className="w-full z-20 h-auto -mt-6 sm:-mt-8 object-cover opacity-65 mix-blend-luminosity"
-          priority
         />
 
         {/* Cloud Image - should be behind, so lower z-index */}
-        <div className="absolute mix-blend-screen -top-40 right-8 ">
-          <Image
-            src={"/cloud.png"}
-            width={940}
-            height={530}
-            alt="cloud image"
-            className="opacity-50"
-          />
+        <div className="absolute mix-blend-screen pointer-events-none -top-40 right-8 ">
+          <img src={"/cloud.png"} alt="cloud image" className="opacity-50" />
         </div>
 
         {/* Overlay */}
