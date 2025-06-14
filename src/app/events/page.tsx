@@ -43,7 +43,7 @@ const Events = () => {
         {/* Content */}
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl uppercase sm:text-5xl lg:text-6xl font-extrabold text-primary mb-8 leading-tight">
-            OUR TRADEMARK EVENTS
+            OUR SIGNATURE EVENTS
           </h1>
           <div className="bg-white/10 backdrop-blur-sm text-primary rounded-xl p-6 sm:p-8 max-w-2xl mx-auto border border-white/20">
             <p className="text-2xl sm:text-3xl font-bold">

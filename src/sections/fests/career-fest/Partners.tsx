@@ -39,7 +39,7 @@ const partners = [
   {
     id: 2,
     name: "Mentors'",
-    role: "Co-Sponsor",
+    role: "Power Sponsor",
     logo: "/partners/mentors.png",
   },
   {
@@ -54,6 +54,12 @@ const partners = [
     name: "Reckitt",
     role: "Event Partner",
     logo: "/partners/reckitt.png",
+  },
+  {
+    id: 9,
+    name: "Infogram",
+    role: "Digital Media Partner",
+    logo: "/partners/infogram.png",
   },
   {
     id: 7,
@@ -94,7 +100,7 @@ export default function PartnersSection() {
         </div>
 
         {/* Partners Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
           {partners.map((partner) => (
             <PartnerCard
               key={partner.id}

@@ -4,7 +4,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Bup Career Club",
+  title: {
+    default: "BUP Career Club",
+    template: "%s | BUP Career Club",
+  },
   description: "The official website of BUP Career Club",
   icons: {
     icon: "/favicon.svg",
