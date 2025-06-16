@@ -215,9 +215,9 @@ const MembersPage = () => {
   };
 
   const categories = [
+    { id: "advisory", label: "Advisory" },
     { id: "all", label: "All Members" },
     { id: "executive", label: "Executive Panel" },
-    { id: "advisory", label: "Advisory" },
     { id: "sub_executive", label: "Sub-Executive Panel" },
     { id: "executive_member", label: "Executive Members" },
     { id: "general_member", label: "General Members" },

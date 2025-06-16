@@ -5,7 +5,7 @@ import HeroSection from "@/sections/home/hero";
 // app/page.tsx or app/home/page.tsx
 
 export const metadata = {
-  title: "BUP Career Club | Empowering Futures",
+  title: "BUP Career Club ",
   description:
     "Official site of BUP Career Club. Explore events, affiliations, and Activities.",
   keywords: [

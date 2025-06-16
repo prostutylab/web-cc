@@ -21,8 +21,8 @@ interface TimeLeft {
 export default function CountdownTimer({
   targetDate,
   endDate,
-  title = "The COUNTDOWN is ongoing!!!",
-  description = "The biggest Job fest inside BUP is ongoing. Don't miss this opportunity to secure your mostly anticipated career. Embark on your successful journey with BUP career club. We would love you hear your voice of cheer and joy from you!",
+  title = "The countdown to BUP Career and Education Fest 2025 is on!",
+  description = "As one of the most awaited events at BUP, it offers a valuable chance to connect with 35+ renowned organizations through walk-in interviews, seminars, and meaningful interactions.With just a few days to go, the stage is set for you to explore what’s out there, and take a step closer to what’s next!",
   buttonText = "Register",
 }: CountdownTimerProps) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
