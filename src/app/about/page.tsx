@@ -38,8 +38,9 @@ const events = [
   {
     title: "MIC- Make It Count",
     description: `MIC – Make It Count is one of the country’s most prestigious public speaking contests hosted by BUP Career Club`,
-    image: "https://ik.imagekit.io/byifopar1n/utilities/mic.png?updatedAt=1749865132899",
-    href:'/events/mic'
+    image:
+      "https://ik.imagekit.io/byifopar1n/utilities/mic.png?updatedAt=1749865132899",
+    href: "/events/mic",
   },
 ];
 
@@ -90,10 +91,12 @@ export default function AboutPage() {
                   </div>
                 </div>
                 <p className="text-gray-700 leading-relaxed">
-                  Despite being close to graduation, many students are uncertain
-                  about their future careers. The majority of them are unaware
-                  of the potential options on the labour market, while others
-                  lack suitable guidance.
+                  The final stretch of academic life often blurs the line
+                  between excitement and the uncertainty of what comes next.
+                  Countless graduates step into the professional world unaware
+                  of the possibilities around them, while others struggle to
+                  find the right direction to follow, leading to the foundation
+                  of BUP Career Club.
                 </p>
               </div>
 
@@ -112,12 +115,10 @@ export default function AboutPage() {
                   </div>
                 </div>
                 <p className="text-gray-700 leading-relaxed">
-                  To ensure that every graduating student from Bangladesh
-                  University of Professionals can build a fulfilling career that
-                  they are passionate about, BUP Career Club was established
-                  with Asif Ahmed Tonmoy on the lead, who is currently working
-                  as a Partnerships Coordinator at USAIDs Horticulture, Fruits,
-                  and Non-Food Crops Activity in Chemonics International.
+                  Determined to quell the growing uncertainty among students
+                  stepping into the career landscape, BUP Career Club came to
+                  life by the initiative of Asif Ahmed Tonmoy, who now serves as
+                  a Global EDP Specialist at OXFAM Great Britain.
                 </p>
               </div>
             </div>
@@ -140,8 +141,9 @@ export default function AboutPage() {
                         Industry-University Alliance
                       </h4>
                       <p className="text-white/80 text-sm">
-                        Serving as a platform for advancing the connection
-                        between industry and university.
+                        Introducing students to the professional world through
+                        industry exposure and opening pathways to career
+                        opportunities.
                       </p>
                     </div>
                   </div>
@@ -153,8 +155,8 @@ export default function AboutPage() {
                     <div>
                       <h4 className="font-semibold mb-2">Skill Development</h4>
                       <p className="text-white/80 text-sm">
-                        Equipping students with skills and knowledge necessary
-                        to excel in their working situations.
+                        Empowering students with practical skills and experience
+                        to thrive in professional environments.
                       </p>
                     </div>
                   </div>
@@ -166,8 +168,8 @@ export default function AboutPage() {
                     <div>
                       <h4 className="font-semibold mb-2">Career Placement</h4>
                       <p className="text-white/80 text-sm">
-                        Organizing recruiting processes and placing graduates in
-                        assessment frameworks with companies.
+                        Facilitating recruitment activities and guiding
+                        graduates to secure roles in esteemed organizations.
                       </p>
                     </div>
                   </div>
@@ -190,22 +192,30 @@ export default function AboutPage() {
           <div className="mt-16">
             <div className="bg-white rounded-2xl p-8 lg:p-12 shadow-lg">
               <p className="text-gray-700 leading-relaxed text-lg mb-8">
-                BUP Career Club aims to serve as a platform for advancing the
-                Industry and University Alliance. It is the primary point of
-                contact for a number of prestigious organisations. BUP Career
-                Club organises the recruiting process for recent graduates by
-                placing them in assessment frameworks with potential companies.
-                It also equips students with the skills and knowledge necessary
-                to excel in their different working situations.
+                BUP Career Club aims to serve as a key platform for
+                strengthening the alliance between academia and industry. Acting
+                as the primary point of contact with leading organizations, the
+                club actively facilitates recruitment processes by placing
+                graduates in structured assessment systems with prospective
+                companies. In addition, it remains committed to preparing
+                students with the skills and expertise essential to succeed in
+                diverse professional settings.
               </p>
               <p className="text-gray-700 leading-relaxed text-lg">
-                Every year, BUP Career Club hosts four signature events: BUP
-                Career and Education Fest, MIC-Make It Count: A Public Speaking
-                Competition, BUP Career Edge: a workshop focusing on developing
-                the existing skill set of Undergraduate and Graduate students,
-                and Board-In: our annual recruitment event. Aside from that, BUP
-                Career Club hosts relevant seminars, webinars, and roadshows
-                involving a variety of organisations and industry experts.
+                Every year, BUP Career Club organizes four signature events that
+                define its legacy. BUP Career and Education Fest, its flagship
+                event, brings together top companies for a three-day job fair
+                and insightful seminars. MIC - Make It Count is a prestigious
+                public speaking competition that attracts talented speakers from
+                all over the country. BUP Career Edge offers intensive workshops
+                designed to enhance the skill sets of undergraduate and graduate
+                students. Lastly, Board-In serves as the club’s annual
+                recruitment event. Alongside these, the club regularly arranges
+                seminars, webinars, and roadshows featuring renowned
+                organizations and industry leaders to further enrich students’
+                career journeys.Through these initiatives, BUP Career Club
+                continues to shape pathways for students to step confidently
+                into their professional lives.
               </p>
             </div>
           </div>
@@ -299,8 +309,9 @@ export default function AboutPage() {
             </h2>
             <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full"></div>
             <p className="text-gray-600 mt-6 text-lg max-w-2xl mx-auto">
-              Every year, we host four signature events that define our
-              commitment to student development
+              Driven by our vision of empowering future leaders, we host four
+              signature events each year, designed to shape student journeys
+              beyond the classroom.
             </p>
           </div>
 
@@ -337,12 +348,6 @@ export default function AboutPage() {
               className="bg-white text-[#1877f2] px-8 py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors duration-300"
             >
               Meet Our Team
-            </Link>
-            <Link
-              href="/contact"
-              className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-[#1877f2] transition-colors duration-300"
-            >
-              Get In Touch
             </Link>
           </div>
         </div>

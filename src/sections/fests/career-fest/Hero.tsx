@@ -40,19 +40,24 @@ export default function HeroSection() {
           {/* Description */}
           <div className="mb-16 lg:mb-20">
             <p className="text-gray-300 text-sm lg:text-lg leading-relaxed max-w-6xl mb-4">
-              The BUP Career and Education Fest stands as a premier
-              co-curricular job fair, bringing together 50+ leading companies
-              from wide array of industries. Periodically organized by
-              Bangladesh University of Professionals (BUP), offering students
-              unparalleled networking and career advancement opportunities.
+              BUP Career and Education Fest is the flagship initiative of BUP
+              Career Club, designed to bridge the gap between academia and
+              industry through an engaging and purposeful experience. As one of
+              the most anticipated events on campus, it brings together over 35
+              renowned companies from diverse industries, offering students
+              direct access to walk-in interviews, insightful seminars, and
+              valuable networking opportunities, all under one roof.
             </p>
             <p className="text-gray-300 text-sm lg:text-lg leading-relaxed max-w-6xl">
-              This event serves as a dynamic networking platform, enabling
-              students to gain insights into potential career paths, understand
-              industry expectations, and make meaningful professional
-              connections. With a vast range of career opportunities on display,
-              the fest provides invaluable exposure to the evolving job market,
-              guiding students toward successful professional journey.
+              Held at the premises of Bangladesh University of Professionals
+              (BUP), the fest caters to students from all faculties and
+              departments. It serves as a dynamic platform for students to
+              explore career possibilities, interact directly with industry
+              professionals, and gain real-world insights into current market
+              demands. Through strategic collaboration with leading
+              organizations, BUP Career and Education Fest serves as a catalyst
+              for professional growth, ensuring BUP students are prepared to
+              thrive in today’s competitive job market.
             </p>
           </div>
 

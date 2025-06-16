@@ -6,7 +6,7 @@ import { Calendar } from "lucide-react";
 interface Event {
   time: string;
   title: string;
-  description: string;
+  description?: string;
 }
 
 interface ScheduleDay {
@@ -23,22 +23,35 @@ const scheduleData: ScheduleDay[] = [
     date: "23 June",
     events: [
       {
-        time: "9:00-10:10 AM",
+        time: "9:00 AM",
         title: "Inauguration",
         description:
-          "All the invited companies will arrive in the venue and be warmly welcomed by club members",
+          "BUP Career and Education Fest 2025 will commence with a formal inauguration ceremony, graced by Dr. Wahiduddin Mahmud, Planning Advisor to the Interim Government of Bangladesh, as the Chief Guest. ",
       },
       {
-        time: "10:30-11:30 AM",
-        title: "Welcome Address",
+        time: "10:00-12:00 AM",
+        title:
+          "Panel Discussion on Emerging Industries Vis-à-vis Future Career Opportunities: Preparing for Tomorrow’s Workplace",
         description:
-          "Opening ceremony with welcome speeches from university officials and distinguished guests",
+          "Distinguished industry experts will engage in a comprehensive discussion focusing on current market trends and emerging career opportunities across various sectors.",
       },
       {
-        time: "12:00-1:00 PM",
-        title: "Networking Session",
+        time: "12:15 PM",
+        title: "Photo Session",
+      },
+      {
+        time: "1:00-2:00 PM",
+        title: "Prayer and lunch break ",
+      },
+      {
+        time: "2:00-3:00 PM",
+        title: "Meet the CEO",
         description:
-          "Initial networking opportunities for students to connect with company representatives",
+          "City Bank is partnering with BUP Career Club to bring you an exclusive live session featuring Mashrur Arefin, Managing Director & CEO of City Bank. Join us as he shares his personal journey, leadership lessons, and his vision for the future of banking in today’s fast-evolving digital landscape. \n This session will also provide insights into the City Bank's Management Trainee Officer offering a unique opportunity for aspiring young professionals.",
+      },
+      {
+        time: "5:15 PM",
+        title: "Booth Closing",
       },
     ],
   },
@@ -48,22 +61,24 @@ const scheduleData: ScheduleDay[] = [
     date: "24 June",
     events: [
       {
-        time: "10:00-12:10 PM",
-        title: "Panel Discussion",
-        description:
-          "Industry experts discuss current market trends and future career opportunities in various sectors",
+        time: "11:00-12:00 PM",
+        title: "Mentors' Study abroad session one",
       },
       {
-        time: "12:10-3:10 PM",
-        title: "Career Talk",
-        description:
-          "Comprehensive career guidance sessions covering resume building, interview skills, and professional development",
+        time: "12:00-1:00 PM",
+        title: "bKash Session",
       },
       {
-        time: "3:30-5:00 PM",
-        title: "Company Presentations",
-        description:
-          "Individual company presentations showcasing their culture, opportunities, and recruitment processes",
+        time: "1:00-2:30 PM",
+        title: "Prayer and lunch break",
+      },
+      {
+        time: "2:30-3:30 PM",
+        title: "Mentors' Study abroad session two",
+      },
+      {
+        time: "4:00-5:00 PM",
+        title: "Marico session",
       },
     ],
   },
@@ -73,22 +88,12 @@ const scheduleData: ScheduleDay[] = [
     date: "25 June",
     events: [
       {
-        time: "9:00-12:00 PM",
-        title: "Job Fair",
-        description:
-          "Main job fair event where students can directly interact with recruiters and submit applications",
+        time: "11:00",
+        title: "Arrival of the Guests",
       },
       {
-        time: "2:00-4:00 PM",
-        title: "Interview Sessions",
-        description:
-          "On-spot interview opportunities for selected candidates with participating companies",
-      },
-      {
-        time: "3:10-5:10 PM",
-        title: "Closing",
-        description:
-          "Closing ceremony with appreciation speeches and announcement of selected candidates",
+        time: "12:00 PM",
+        title: "Closing Remarks",
       },
     ],
   },
