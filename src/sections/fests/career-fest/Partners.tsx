@@ -111,7 +111,7 @@ export default function PartnersSection() {
           ))}
         </div>
         <div className="py-24">
-          <h1 className="text-center text-white font-bold text-6xl">
+          <h1 className="text-center text-white font-bold text-2xl lg:text-4xl xl:text-6xl">
             Participating organizations
           </h1>
           <div className="py-12 space-y-12">

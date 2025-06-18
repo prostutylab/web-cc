@@ -3,14 +3,17 @@ import CountdownSection from "@/sections/fests/career-fest/Countdown";
 import HeroSection from "@/sections/fests/career-fest/Hero";
 import PartnersSection from "@/sections/fests/career-fest/Partners";
 import ScheduleSection from "@/sections/fests/career-fest/Schedulesection";
-import SpeakersSection from "@/sections/fests/career-fest/Panelists";
+
+import PanelistSection from "@/sections/fests/career-fest/Panelists";
+import LiveSessionsSection from "@/sections/fests/career-fest/LiveSession";
 
 const CareerFest = () => {
   return (
     <>
       <HeroSection />
       <CountdownSection />
-      <SpeakersSection />
+      <LiveSessionsSection />
+      <PanelistSection />
       <ScheduleSection />
       <BoothSection />
       <PartnersSection />
