@@ -58,7 +58,7 @@ export default function PanelistSection() {
           {/* Event Image with Overlay */}
           <div className="relative rounded-2xl overflow-hidden shadow-xl">
             <img
-              src="/panel3.png"
+              src="https://ik.imagekit.io/byifopar1n/utilities/panel.png?updatedAt=1750363964580"
               alt="Panel Discussion Setup"
               className="w-full h-[500px] md:h-[600px] lg:h-[650px] object-cover"
             />
