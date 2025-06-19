@@ -4,24 +4,6 @@ export type JobType = "full_time" | "part_time" | "internship" | "contract";
 
 export type WorkMode = "remote" | "hybrid" | "onsite";
 
-export type Job = {
-  id: string;
-  Timestamp: Date;
-  company: string;
-  position: string;
-  location: string;
-  type: JobType;
-  salary?: string;
-  workMode: WorkMode;
-  description: string;
-  responsibilities: string[];
-  requirements: string[];
-  skills: string[];
-  recruitingUrl?: string;
-  recruiterMail?: string;
-  companyImage: string;
-};
-
 const updateTextOfJobWorkMode = (workMode: string) => {
   switch (workMode) {
     case "onsite":
@@ -49,7 +31,7 @@ const updateTextOfJobType = (type: string) => {
   }
 };
 
-async function getJobById(id: string): Promise<Job | null> {
+async function getJobById(id: string) {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_SERVER_URL}/api/jobs/${id}`,
     {
@@ -65,9 +47,10 @@ async function getJobById(id: string): Promise<Job | null> {
 export default async function JobDetailPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const job = await getJobById(params.id);
+  const { id } = await params;
+  const job = await getJobById(id);
 
   if (!job) {
     return (

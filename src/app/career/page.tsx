@@ -18,9 +18,10 @@ async function getJobs(page: number = 1, limit: number = 12) {
 export default async function CareerPage({
   searchParams,
 }: {
-  searchParams: { page?: string };
+  searchParams: Promise<{ page?: string }>;
 }) {
-  const currentPage = parseInt(searchParams.page || "1", 10);
+  const { page } = await searchParams;
+  const currentPage = parseInt(page || "1", 10);
   const { jobs, totalPages } = await getJobs(currentPage);
 
   return (
