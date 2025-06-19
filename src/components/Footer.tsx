@@ -81,12 +81,11 @@ export default function Footer() {
               <div>
                 <p className="text-sm md:text-base">
                   Mobile:{" "}
-                  <a href="tel:+8801320658901" className="hover:underline">
-                    +8801320658901
+                  <a href="tel:+8801756972117" className="hover:underline">
+                    +8801756972117
                   </a>
-                  {", "}
-                  <a href="tel:+8801320658902" className="hover:underline">
-                    +8801320658902
+                  <a href="tel:+8801713095147" className="hover:underline">
+                    +8801713095147
                   </a>
                 </p>
               </div>
@@ -113,14 +112,14 @@ export default function Footer() {
               <p className="text-sm md:text-base leading-relaxed opacity-90">
                 For any inquiries, questions or commendations, please
                 <br />
-                send us an e-mail to: inquiries@bupcareerclub.com
+                send us an e-mail to: bupcareerclub@gmail.com
               </p>
 
               <p className=" text-sm md:text-base leading-relaxed opacity-90">
                 To apply for a job with BUP CAREER CLUB, please send a<br />
                 cover letter together with your Curriculum Vitae to:
                 <br />
-                cv@bupcareerclub.com
+                bupcareerclub@gmail.com
               </p>
             </div>
           </div>

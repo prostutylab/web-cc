@@ -23,35 +23,23 @@ const scheduleData: ScheduleDay[] = [
     date: "23 June",
     events: [
       {
-        time: "9:00 AM",
+        time: "9:30 AM",
         title: "Inauguration",
         description:
-          "BUP Career and Education Fest 2025 will commence with a formal inauguration ceremony, graced by Dr. Wahiduddin Mahmud, Planning Advisor to the Interim Government of Bangladesh, as the Chief Guest. ",
+          "The organizing team will warmly welcome all invited companies and guests, marking the beginning of three days filled with insightful conversations and professional growth.",
       },
       {
-        time: "10:00-12:00 AM",
+        time: "10:00-12:30 AM",
         title:
-          "Panel Discussion on Emerging Industries Vis-à-vis Future Career Opportunities: Preparing for Tomorrow’s Workplace",
+          "Panel Discussion on Emerging Industries Vis-à-vis Future Career Opportunities",
         description:
-          "Distinguished industry experts will engage in a comprehensive discussion focusing on current market trends and emerging career opportunities across various sectors.",
-      },
-      {
-        time: "12:15 PM",
-        title: "Photo Session",
-      },
-      {
-        time: "1:00-2:00 PM",
-        title: "Prayer and lunch break ",
+          "Industry leaders will share perspectives on emerging industries and strategies for navigating future career opportunities in a changing landscape",
       },
       {
         time: "2:00-3:00 PM",
-        title: "Meet the CEO",
+        title: "Meet the CEO — Live at BUP Career and Education Fest 2025",
         description:
-          "City Bank is partnering with BUP Career Club to bring you an exclusive live session featuring Mashrur Arefin, Managing Director & CEO of City Bank. Join us as he shares his personal journey, leadership lessons, and his vision for the future of banking in today’s fast-evolving digital landscape. \n This session will also provide insights into the City Bank's Management Trainee Officer offering a unique opportunity for aspiring young professionals.",
-      },
-      {
-        time: "5:15 PM",
-        title: "Booth Closing",
+          "Gain firsthand insights from Mashrur Arefin, Managing Director & CEO of City Bank, on their flagship MTO program and leadership journey.",
       },
     ],
   },
@@ -61,24 +49,28 @@ const scheduleData: ScheduleDay[] = [
     date: "24 June",
     events: [
       {
-        time: "11:00-12:00 PM",
-        title: "Mentors' Study abroad session one",
+        time: "10:30-11:30 AM",
+        title: "Session with Mentors'",
+        description:
+          "Join an engaging session with Mentors to gain perspectives that will help you prepare for the journey ahead.",
       },
       {
         time: "12:00-1:00 PM",
-        title: "bKash Session",
+        title: "Session with bKash",
+        description:
+          "Discover how bKash is redefining the future of the fintech sector through innovation.",
       },
       {
-        time: "1:00-2:30 PM",
-        title: "Prayer and lunch break",
-      },
-      {
-        time: "2:30-3:30 PM",
-        title: "Mentors' Study abroad session two",
+        time: "2:00-3:30 PM",
+        title: "Session with Mentors",
+        description:
+          "Connect with Mentors as they share guidance designed to support your aspirations for the future.",
       },
       {
         time: "4:00-5:00 PM",
-        title: "Marico session",
+        title: "Session with Marico",
+        description:
+          "Gain expert guidance on launching your career and building a global footprint, as K M Sabbir Ahmed, Director – Human Resources of Marico shares strategies for thriving in the professional world.",
       },
     ],
   },
@@ -88,12 +80,10 @@ const scheduleData: ScheduleDay[] = [
     date: "25 June",
     events: [
       {
-        time: "11:00",
-        title: "Arrival of the Guests",
-      },
-      {
-        time: "12:00 PM",
-        title: "Closing Remarks",
+        time: "11:00 - 12:30 PM",
+        title: "Closing Ceremony",
+        description:
+          "The fest will conclude with words of gratitude, recognition of the participating companies, and a celebration of shared achievements through the crest giving ceremony.",
       },
     ],
   },
