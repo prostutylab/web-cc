@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const liveSessions = [
   {
     id: 1,
@@ -6,43 +8,40 @@ const liveSessions = [
     designation: "Managing Director & CEO",
     company: "City Bank PLC",
     image:
-      "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fknXSQClB74j7SI3fuWXLztTYrrDrU.png",
+      "https://ik.imagekit.io/byifopar1n/utilities/meet%20the%20ceo.png?updatedAt=1750310363925",
     date: "23rd June 2025",
     time: "2 PM - 3 PM",
     location: "Shadhinota Auditorium",
+    registrationLink:
+      "https://docs.google.com/forms/d/e/1FAIpQLSfgX_invNsIYAjI-FMVT2rp2-vTBHsAsEaIWC6A9FM5hNwA1w/viewform",
   },
   {
     id: 2,
-    title: "TECH INNOVATION TALK",
-    speakerName: "Dr. Sarah Rahman",
-    designation: "Chief Technology Officer",
-    company: "TechCorp Bangladesh",
-    image: "/placeholder.svg?height=300&width=400",
+    title: "Navigating your first job",
+    speakerName: "K M Sabbir Ahmed",
+    designation: "Director - Human Resources",
+    company: "Marico Bangladesh",
+    image:
+      "https://ik.imagekit.io/byifopar1n/utilities/km%20sabbir.png?updatedAt=1750310363920",
     date: "24th June 2025",
-    time: "3 PM - 4 PM",
-    location: "Innovation Hub",
+    time: "4 PM - 5 PM",
+    location: "Shadhinota Auditorium",
+    registrationLink:
+      "https://docs.google.com/forms/d/e/1FAIpQLSfLsTI_aCBFnk87ZnZHPBWCGrkGlwy83_zPABREC-jOcZl4nQ/viewform",
   },
   {
     id: 3,
-    title: "STARTUP MASTERCLASS",
-    speakerName: "Ahmed Hassan",
-    designation: "Founder & CEO",
-    company: "StartupBD",
-    image: "/placeholder.svg?height=300&width=400",
+    title: "One to one career guidance",
+    speakerName: "Brac Recruiters",
+    designation: "",
+    company: "Brac",
+    image:
+      "https://ik.imagekit.io/byifopar1n/utilities/brac%20session.png?updatedAt=1750340425876",
     date: "25th June 2025",
     time: "4 PM - 5 PM",
-    location: "Entrepreneur Center",
-  },
-  {
-    id: 4,
-    title: "STARTUP MASTERCLASS",
-    speakerName: "Ahmed Hassan",
-    designation: "Founder & CEO",
-    company: "StartupBD",
-    image: "/placeholder.svg?height=300&width=400",
-    date: "25th June 2025",
-    time: "4 PM - 5 PM",
-    location: "Entrepreneur Center",
+    location: "Shadhinota Auditorium",
+    registrationLink:
+      "https://docs.google.com/forms/d/e/1FAIpQLScB3c7T9gmUXkUy4Ie5acQk2GOIo0n3tCwBGkP-zT7h0k41pw/viewform",
   },
 ];
 
@@ -61,7 +60,7 @@ export default function LiveSessionsSection() {
           {liveSessions.map((session) => (
             <div
               key={session.id}
-              className="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300"
+              className="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col"
             >
               {/* Full Width Image */}
               <div className="w-full h-64">
@@ -73,76 +72,81 @@ export default function LiveSessionsSection() {
               </div>
 
               {/* Card Content */}
-              <div className="p-6">
-                {/* Event Title */}
-                <h3 className="text-xl font-bold text-blue-600 mb-2">
-                  {session.title}
-                </h3>
+              <div className="p-6 flex flex-col justify-between flex-grow">
+                <div>
+                  {/* Event Title */}
+                  <h3 className="text-xl uppercase font-bold text-blue-600 mb-2">
+                    {session.title}
+                  </h3>
 
-                {/* Speaker Info */}
-                <div className="mb-6">
-                  <h4 className="text-lg font-bold text-gray-900 mb-1">
-                    {session.speakerName}
-                  </h4>
-                  <p className="text-gray-700 text-sm mb-1">
-                    {session.designation}
-                  </p>
-                  <p className="text-blue-600 text-sm font-medium">
-                    {session.company}
-                  </p>
-                </div>
-
-                {/* Event Details */}
-                <div className="space-y-3 mb-6">
-                  {/* Date & Time */}
-                  <div className="flex items-center gap-3 text-gray-700">
-                    <svg
-                      className="w-4 h-4 text-blue-600 flex-shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                      />
-                    </svg>
-                    <span className="text-sm">
-                      {session.date} • {session.time}
-                    </span>
+                  {/* Speaker Info */}
+                  <div className="mb-6">
+                    <h4 className="text-lg font-bold text-gray-900 mb-1">
+                      {session.speakerName}
+                    </h4>
+                    <p className="text-gray-700 text-sm mb-1">
+                      {session.designation}
+                    </p>
+                    <p className="text-blue-600 text-sm font-medium">
+                      {session.company}
+                    </p>
                   </div>
 
-                  {/* Location */}
-                  <div className="flex items-center gap-3 text-gray-700">
-                    <svg
-                      className="w-4 h-4 text-blue-600 flex-shrink-0"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                      />
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                      />
-                    </svg>
-                    <span className="text-sm">{session.location}</span>
+                  {/* Event Details */}
+                  <div className="space-y-3 mb-6">
+                    {/* Date & Time */}
+                    <div className="flex items-center gap-3 text-gray-700">
+                      <svg
+                        className="w-4 h-4 text-blue-600 flex-shrink-0"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                        />
+                      </svg>
+                      <span className="text-sm">
+                        {session.date} • {session.time}
+                      </span>
+                    </div>
+
+                    {/* Location */}
+                    <div className="flex items-center gap-3 text-gray-700">
+                      <svg
+                        className="w-4 h-4 text-blue-600 flex-shrink-0"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                        />
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth={2}
+                          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                        />
+                      </svg>
+                      <span className="text-sm">{session.location}</span>
+                    </div>
                   </div>
                 </div>
 
                 {/* Register Button */}
-                <button className="w-full  bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-300">
+                <Link
+                  href={session.registrationLink || "#"}
+                  className="mt-auto w-full text-center bg-primary text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition-colors duration-300"
+                >
                   Register Now
-                </button>
+                </Link>
               </div>
             </div>
           ))}

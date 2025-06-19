@@ -75,7 +75,7 @@ const Navbar = () => {
           {/* Mobile Navigation Menu */}
           {mobileMenuOpen && (
             <div className="lg:hidden absolute top-16 left-0 right-0 bg-white border-b border-gray-200 shadow-lg">
-              <div className="px-4 py-4 space-y-3">
+              <div className="px-4 py-4 space-y-3 flex flex-col items-center">
                 {links.map((link) => (
                   <div
                     className="w-full justify-center sm:justify-start flex "
@@ -89,9 +89,12 @@ const Navbar = () => {
                     />
                   </div>
                 ))}
-                <button className="w-full bg-blue-100 text-blue-800 px-4 py-3 rounded-full text-sm font-medium hover:bg-blue-200 transition-colors mt-2">
+                <Link
+                  href={"/events/education-fest"}
+                  className="w-full text-center  text-white bg-secondary px-4 py-3 rounded-full text-sm font-medium hover:bg-secondary/90 transition-colors mt-2"
+                >
                   BUP Career & Education Fest
-                </button>
+                </Link>
               </div>
             </div>
           )}

@@ -105,7 +105,7 @@ export default function CountdownTimer({
           title,
           description,
           buttonText,
-          countdownLabel: "Event starts in:",
+          countdownLabel: "Event starts in: 23 June, 2025",
           showCountdown: true,
         };
     }

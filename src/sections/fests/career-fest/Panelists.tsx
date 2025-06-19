@@ -14,7 +14,7 @@ const speakers = [
   {
     id: 2,
     name: "Dr. Jannatul Ferdaous",
-    title: "Associate Professor",
+    title: "Professor",
     company:
       "Department of Business Administration in Finance & Banking, Bangladesh University of Professionals",
     image:
