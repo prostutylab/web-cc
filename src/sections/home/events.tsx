@@ -40,7 +40,7 @@ const EventsSection = () => {
       {/* Event Image */}
       <div className="relative mt-8">
         <img
-          src="https://ik.imagekit.io/byifopar1n/utilities/career-fest.jpg?updatedAt=1749863601229"
+          src="https://ik.imagekit.io/byifopar1n/utilities/career-fest.jpg?updatedAt=1750449400021"
           alt="Events Banner"
           className="w-full object-cover rounded-lg shadow-lg"
         />

@@ -74,7 +74,7 @@ export default function HeroSection() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 my-16">
               <div className="text-center">
                 <div className="text-4xl lg:text-7xl font-bold text-white mb-2">
-                  40+
+                  35+
                 </div>
                 <div className="text-blue-400 text-2xl font-medium">
                   Companies

@@ -10,7 +10,7 @@ const liveSessions = [
     image:
       "https://ik.imagekit.io/byifopar1n/utilities/meet%20the%20ceo.png?updatedAt=1750310363925",
     date: "23rd June 2025",
-    time: "2 PM - 3 PM",
+    time: "2:00 PM - 3:00 PM",
     location: "Shadhinota Auditorium",
     registrationLink:
       "https://docs.google.com/forms/d/e/1FAIpQLSfgX_invNsIYAjI-FMVT2rp2-vTBHsAsEaIWC6A9FM5hNwA1w/viewform",
@@ -24,22 +24,50 @@ const liveSessions = [
     image:
       "https://ik.imagekit.io/byifopar1n/utilities/km%20sabbir.png?updatedAt=1750310363920",
     date: "24th June 2025",
-    time: "4 PM - 5 PM",
-    location: "Shadhinota Auditorium",
+    time: "4:00 PM - 5:00 PM",
+    location: "Bijoy Auditorium",
     registrationLink:
       "https://docs.google.com/forms/d/e/1FAIpQLSfLsTI_aCBFnk87ZnZHPBWCGrkGlwy83_zPABREC-jOcZl4nQ/viewform",
   },
   {
     id: 3,
-    title: "One to one career guidance",
-    speakerName: "Brac Recruiters",
-    designation: "",
-    company: "Brac",
+    title: "The IELTS Game Plan",
+    speakerName: "Sanju Ahmed",
+    designation: "Senior IELTS Instructor",
+    company: "Mentors' Study Abroad",
     image:
-      "https://ik.imagekit.io/byifopar1n/utilities/brac%20session.png?updatedAt=1750340425876",
-    date: "25th June 2025",
-    time: "4 PM - 5 PM",
-    location: "Shadhinota Auditorium",
+      "https://ik.imagekit.io/byifopar1n/utilities/mentors1.png?updatedAt=1750397796088",
+    date: "24th June 2025",
+    time: "10:30 AM - 11:30 AM",
+    location: "Bijoy Auditorium",
+    registrationLink:
+      "https://docs.google.com/forms/d/e/1FAIpQLSeNj3XaaYG7h5S72E-3pXh1miq4cRsM6hu4xChc_-92Sczfbw/viewform",
+  },
+  {
+    id: 4,
+    title: "Fintech Forward",
+    speakerName: "Ali Ahmed",
+    designation: "Chief Commercial Officer",
+    company: "bKash",
+    image:
+      "https://ik.imagekit.io/byifopar1n/utilities/ali%20ahmed.png?updatedAt=1750440751439",
+    date: "24th June 2025",
+    time: "12:00 PM - 1:00 PM",
+    location: "Shadhnota Auditorium",
+    registrationLink:
+      "https://docs.google.com/forms/d/e/1FAIpQLSez5KFTbfnT2SLJGMhV6Gzw--ZZ-PiVECqtlermT0SabBMNfA/viewform",
+  },
+  {
+    id: 5,
+    title: "From BUP to the World",
+    speakerName: "Almas Khondoker",
+    designation: "General Manager",
+    company: "Mentors' Study Abroad",
+    image:
+      "https://ik.imagekit.io/byifopar1n/utilities/mentors2.png?updatedAt=1750397796091",
+    date: "24th June 2025",
+    time: "2:00 PM - 3:00 PM",
+    location: "Bijoy Auditorium",
     registrationLink:
       "https://docs.google.com/forms/d/e/1FAIpQLScB3c7T9gmUXkUy4Ie5acQk2GOIo0n3tCwBGkP-zT7h0k41pw/viewform",
   },
@@ -56,7 +84,7 @@ export default function LiveSessionsSection() {
           </h2>
         </div>
         {/* Sessions Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-8">
           {liveSessions.map((session) => (
             <div
               key={session.id}

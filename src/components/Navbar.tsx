@@ -10,8 +10,8 @@ const links = [
   { href: "/", text: "Home" },
   { href: "/about", text: "About Us" },
   { href: "/members", text: "Members" },
-  { href: "/career", text: "Career" },
   { href: "/events", text: "Events" },
+  { href: "/jobs", text: "Jobs" },
 ];
 
 const Navbar = () => {

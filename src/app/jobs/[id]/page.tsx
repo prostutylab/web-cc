@@ -1,35 +1,9 @@
+import { updateTextOfJobType, updateTextOfJobWorkMode } from "@/utils/jobs";
 import Link from "next/link";
+import CopyRecruiterEmail from "@/components/CopyRecruiterEmail"; // Adjust path as needed
 
 export type JobType = "full_time" | "part_time" | "internship" | "contract";
-
 export type WorkMode = "remote" | "hybrid" | "onsite";
-
-const updateTextOfJobWorkMode = (workMode: string) => {
-  switch (workMode) {
-    case "onsite":
-      return "On-Site";
-    case "remtoe":
-      return "Remote";
-    case "hybrid":
-      return "Hybrid";
-    default:
-      return workMode;
-  }
-};
-const updateTextOfJobType = (type: string) => {
-  switch (type) {
-    case "full_time":
-      return "Full Time";
-    case "part_time":
-      return "Part Time";
-    case "contract":
-      return "Contract";
-    case "internship":
-      return "Internship";
-    default:
-      return type;
-  }
-};
 
 async function getJobById(id: string) {
   const res = await fetch(
@@ -59,7 +33,7 @@ export default async function JobDetailPage({
           <h1 className="text-2xl font-bold text-gray-900 mb-4">
             Job Not Found
           </h1>
-          <Link href="/career" className="text-primary hover:underline">
+          <Link href="/jobs" className="text-primary hover:underline">
             Back to Career Page
           </Link>
         </div>
@@ -71,7 +45,7 @@ export default async function JobDetailPage({
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="container mx-auto px-6 max-w-4xl">
         <Link
-          href="/career"
+          href="/jobs"
           className="inline-flex items-center text-primary hover:underline mb-6"
         >
           <svg
@@ -90,10 +64,11 @@ export default async function JobDetailPage({
           Back to Jobs
         </Link>
 
+        {/* First Card - Job Summary */}
         <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
           <div className="flex items-center">
             <div className="w-32 bg-gray-900 text-white rounded-lg flex items-center justify-center font-bold text-2xl">
-              <img src={job.companyImage} alt="" />
+              <img src={job.companyImage} alt={job.position} />
             </div>
             <div className="ml-4">
               <h1 className="text-3xl font-bold text-gray-900">
@@ -108,7 +83,22 @@ export default async function JobDetailPage({
           <div className="mt-6">
             <h1 className="text-xl font-semibold">JOB SUMMARY</h1>
             <p>{job.description}</p>
-            <p className="mt-2 text-gray-600 mb-4">Location: {job.location}</p>
+
+            <div className="my-4">
+              <div className="text-base">
+                <span className="font-semibold">Location:</span> {job.location}
+              </div>
+              {job.vacancy && (
+                <div className="text-base">
+                  <span className="font-semibold">Vacancy:</span> {job.vacancy}
+                </div>
+              )}
+              {job.salary && (
+                <div className="text-base">
+                  <span className="font-semibold">Salary:</span> {job.salary}
+                </div>
+              )}
+            </div>
 
             <div className="flex gap-2">
               <span className="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
@@ -143,6 +133,7 @@ export default async function JobDetailPage({
           </div>
         </div>
 
+        {/* Second Card - Responsibilities, Requirements, Skills */}
         <div className="bg-white rounded-xl shadow-lg p-8">
           {job.responsibilities?.length > 0 && (
             <section className="mb-8">
@@ -158,7 +149,7 @@ export default async function JobDetailPage({
           )}
 
           {job.requirements?.length > 0 && (
-            <section className="mb-8">
+            <section className="mb-6">
               <h3 className="text-2xl font-bold text-primary mb-4">
                 Qualifications and Requirements
               </h3>
@@ -168,6 +159,15 @@ export default async function JobDetailPage({
                 ))}
               </ul>
             </section>
+          )}
+
+          {job.recruiterMail && (
+            <div className="mb-6 flex flex-col md:flex-row items-start gap-2">
+              <span className="text-gray-700 font-medium">
+                Recruiter Email:{" "}
+              </span>
+              <CopyRecruiterEmail email={job.recruiterMail} />
+            </div>
           )}
 
           {job.skills?.length > 0 && (
@@ -189,12 +189,14 @@ export default async function JobDetailPage({
           )}
 
           <div className="mt-8 pt-6 border-t border-gray-200">
-            <Link
-              href={job.recruitingUrl || `mailto:${job.recruiterMail}`}
-              className="w-full md:w-auto bg-primary text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-colors duration-300"
-            >
-              Apply Now
-            </Link>
+            {job.recruitingUrl && (
+              <Link
+                href={job.recruitingUrl}
+                className="w-full md:w-auto bg-primary text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-colors duration-300"
+              >
+                Apply Now
+              </Link>
+            )}
           </div>
         </div>
       </div>

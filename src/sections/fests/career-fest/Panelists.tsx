@@ -64,9 +64,11 @@ export default function PanelistSection() {
             />
 
             {/* Overlay Text */}
-            <div className="absolute inset-0 bg-black/60 flex flex-col justify-center items-center text-center px-4 sm:px-10">
-              <p className="text-white text-xl sm:text-2xl md:text-4xl lg:text-5xl xl:text-5xl font-bold leading-snug max-w-4xl">
-                Emerging Industries{" "}
+            <div className="absolute inset-0 bg-black/60 pt-20 lg:pt-36 flex flex-col justify-start items-center text-center px-4 sm:px-10">
+              <h1 className=" text-2xl md:text-6xl xl:text-8xl mb-3 font-semibold">
+                Emerging Industries
+              </h1>
+              <p className="text-white text-xl sm:text-2xl md:text-4xl font-bold leading-snug max-w-4xl">
                 <span className="text-primary">Vis-à-vis</span> Future Career
                 Opportunities:
                 <br className="hidden sm:block" />
@@ -77,22 +79,20 @@ export default function PanelistSection() {
 
               <Link
                 target="_blank"
-                href={
-                  "https://docs.google.com/forms/d/e/1FAIpQLScdgBR2kkJ9dHIUFeDwKx-f3Rtjwpofv7JO4ZJ1r0ahzM2hNw/viewform"
-                }
-                className="mt-6 sm:mt-10 active:scale-95 bg-primary cursor-pointer hover:-translate-y-1 text-white px-6 py-3 rounded-full text-base sm:text-lg font-semibold transition-all "
+                href="https://docs.google.com/forms/d/e/1FAIpQLScdgBR2kkJ9dHIUFeDwKx-f3Rtjwpofv7JO4ZJ1r0ahzM2hNw/viewform"
+                className="mt-6 sm:mt-10 inline-block bg-gradient-to-r bg-primary hover:scale-105  text-white px-8 py-3 rounded-full text-base sm:text-lg font-semibold shadow-lg hover:shadow-xl border border-primary hover:bg-white hover:text-primary active:scale-95 transition-all duration-300 ease-in-out"
               >
                 Register Now
               </Link>
             </div>
 
             {/* Event Info (Location, Time, Date) */}
-            <div className="absolute bottom-6 md:bottom-16 left-1/2 transform -translate-x-1/2 w-[90%] sm:w-[80%] p-4 sm:p-6 rounded-xl">
-              <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-12 items-center text-white text-center sm:text-left">
+            <div className="absolute bottom-6 md:bottom-16 left-1/2 transform -translate-x-1/2 w-[90%] sm:w-[80%] p-4 sm:p-6 md:p-8 rounded-2xl">
+              <div className="flex flex-col sm:flex-row justify-center gap-6 md:gap-16 items-center text-white text-center sm:text-left text-base sm:text-lg md:text-xl font-medium">
                 {/* Location */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <svg
-                    className="w-5 h-5 text-blue-400"
+                    className="w-6 h-6 md:w-8 md:h-8 text-blue-400"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -110,13 +110,13 @@ export default function PanelistSection() {
                       d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                     />
                   </svg>
-                  <span>Bangladesh University of Professionals</span>
+                  <span>Shadhinota Auditorium</span>
                 </div>
 
                 {/* Time */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <svg
-                    className="w-5 h-5 text-blue-400"
+                    className="w-6 h-6 md:w-8 md:h-8 text-blue-400"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -132,9 +132,9 @@ export default function PanelistSection() {
                 </div>
 
                 {/* Date */}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <svg
-                    className="w-5 h-5 text-blue-400"
+                    className="w-6 h-6 md:w-8 md:h-8 text-blue-400"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"

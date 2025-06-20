@@ -14,7 +14,7 @@ export default function SpeakerCard({
   designation
 }: SpeakerCardProps) {
   return (
-    <div className="bg-gray-800/50 rounded-lg overflow-hidden border border-gray-700/50 hover:border-blue-400/50 transition-all duration-300 hover:transform hover:-translate-y-1">
+    <div className="bg-gray-800/50 rounded-lg overflow-hidden max-w-90 mx-auto border border-gray-700/50 hover:border-blue-400/50 transition-all duration-300 hover:transform hover:-translate-y-1">
       <div className="aspect-[5/5] relative">
         <img src={image} alt={name} className="object-cover" />
       </div>

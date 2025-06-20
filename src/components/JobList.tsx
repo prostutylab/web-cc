@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { updateTextOfJobType, updateTextOfJobWorkMode } from "@/utils/jobs";
 
 interface Job {
   id: string;
@@ -50,31 +51,29 @@ export default function JobList({
   };
 
   const handlePageChange = (page: number) => {
-    router.push(`/career?page=${page}`);
+    router.push(`/jobs?page=${page}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header Section */}
-      <section className="relative py-20 sm:py-24 lg:py-32 bg-gradient-to-br from-[#1877f2] via-white to-primary">
-        <div className="absolute inset-0 bg-[url('/images/hero-bg.png')] bg-cover bg-center opacity-10"></div>
-
-        {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl uppercase sm:text-5xl lg:text-6xl font-extrabold text-primary mb-8 leading-tight">
-            Discover career opportunities
+      <section className="relative py-24 lg:py-32 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/90 to-[#0b2630] text-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-10 uppercase">
+            Discover Career Opportunities
           </h1>
-          <div className="max-w-2xl mx-auto bg-white rounded-lg">
-            <div className="relative bg-white rounded-lg">
+
+          <div className="max-w-2xl mx-auto">
+            <div className="relative">
               <input
                 type="text"
                 placeholder="Search for jobs, companies, or skills..."
                 value={searchTerm}
                 onChange={handleSearch}
-                className="w-full px-6 py-4 rounded-lg text-gray-900 text-lg focus:outline-none focus:ring-4 focus:ring-blue-300"
+                className="w-full px-6 py-4 rounded-xl bg-white text-gray-900 text-base sm:text-lg focus:outline-none focus:ring-4 focus:ring-white/40 shadow-lg"
               />
-              <button className="absolute right-3 top-1/2 transform -translate-y-1/2 bg-primary text-white p-2 rounded-lg hover:bg-primary">
+              <button className="absolute right-3 top-1/2 -translate-y-1/2 bg-primary text-white p-2 rounded-lg hover:bg-blue-600 transition-colors duration-300">
                 <svg
                   className="w-5 h-5"
                   fill="none"
@@ -112,7 +111,7 @@ export default function JobList({
             {filteredJobs.map((job) => (
               <div
                 key={job.id}
-                className="bg-white rounded-2xl border-2 border-blue-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:border-blue-400"
+                className="bg-white rounded-2xl flex flex-col justify-between border-2 border-blue-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:border-blue-400"
               >
                 <div className="p-6">
                   <div className="text-center">
@@ -128,10 +127,10 @@ export default function JobList({
                   <p className="text-gray-600 mb-4">{job.company}</p>
                   <div className="flex gap-2 mb-4">
                     <span className="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                      {job.workMode}
+                      {updateTextOfJobWorkMode(job.workMode)}
                     </span>
                     <span className="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                      {job.type}
+                      {updateTextOfJobType(job.type)}
                     </span>
                   </div>
                   <div className="mb-4">
@@ -152,7 +151,7 @@ export default function JobList({
                     </div>
                   </div>
                 </div>
-                <Link href={`/career/${job.id}`}>
+                <Link href={`/jobs/${job.id}`}>
                   <div className="bg-blue-100 hover:bg-blue-200 transition-colors duration-300 cursor-pointer">
                     <div className="text-center py-4">
                       <span className="text-primary font-semibold text-lg">

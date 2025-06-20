@@ -50,21 +50,21 @@ const scheduleData: ScheduleDay[] = [
     events: [
       {
         time: "10:30-11:30 AM",
-        title: "Session with Mentors'",
+        title: "Session with Mentors' Education Limited",
         description:
-          "Join an engaging session with Mentors to gain perspectives that will help you prepare for the journey ahead.",
+          "Connect with Sanju Ahmed, Senior IELTS Instructor at Mentors, as he shares winning strategies to help you approach IELTS with confidence and clarity.",
       },
       {
         time: "12:00-1:00 PM",
         title: "Session with bKash",
         description:
-          "Discover how bKash is redefining the future of the fintech sector through innovation.",
+          "Step into the future of fintech with Ali Ahmmed, CCO of bKash, and discover how bKash is leading the change through transformative innovation.",
       },
       {
         time: "2:00-3:30 PM",
-        title: "Session with Mentors",
+        title: "Session with Mentors'",
         description:
-          "Connect with Mentors as they share guidance designed to support your aspirations for the future.",
+          "Join an engaging session with Almas Khondoker, General Manager at Mentors' Study Abroad, where his expert guidance will help you turn your global academic aspirations into reality.",
       },
       {
         time: "4:00-5:00 PM",
