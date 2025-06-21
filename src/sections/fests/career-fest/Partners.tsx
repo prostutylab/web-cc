@@ -1,120 +1,11 @@
-
 import PartnerCard from "@/components/PartnerCard";
 import ScrollingRow from "@/components/ScrollingRow";
 
 const leftPartners = [
   {
-    id: 1,
-    name: "Mobil",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/mobil.png",
-  },
-  {
-    id: 2,
-    name: "Link3",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/link3.png",
-  },
-  {
-    id: 3,
-    name: "Infogram",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/infogram.png",
-  },
-  {
-    id: 4,
-    name: "Dhaka Bank PLC.",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/db.png",
-  },
-  {
-    id: 5,
-    name: "AKIJ Resource",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/akij.png",
-  },
-  {
-    id: 8734,
-    name: "TBS",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/TBS.png",
-  },
-  {
-    id: 5678,
-    name: "Shanta Asset Management",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/shanta%20asset%20management.png?updatedAt=1750457503131",
-  },
-  {
-    id: 1230,
-    name: "TBS Graduate",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/TBS%20Graduate.png?updatedAt=1750458293805",
-  },
-  {
-    id: 4567,
-    name: "Shanta Life",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/Shanta%20life.png?updatedAt=1750457503081",
-  },
-  {
-    id: 3456,
-    name: "ACNABIN",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/ACNABIN.png",
-  },
-  {
-    id: 2345,
-    name: "Marico",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/Marico.png",
-  },
-  {
-    id: 78912,
-    name: "The Financial Xpress",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/thefinexpress?updatedAt=1750462314716",
-  },
-  {
-    id: 67890,
-    name: "ACE Advisory",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/ACE%20Advisory.png?updatedAt=1750428625938",
-  },
-  {
-    id: 89012,
-    name: "Zatiq",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/zatiq.png",
-  },
-  {
-    id: 1234,
-    name: "Sunquick",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/sunquick.png",
-  },
-  {
-    id: 98765,
-    name: "Patrika",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/patrika.png",
-  },
-  {
-    id: 44556,
-    name: "East Coast Group",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/ecg.png",
-  },
-  {
-    id: 22334,
-    name: "IDLC",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/idlc.png",
-  },
-  {
-    id: 33445,
-    name: "AMA",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/ama.png",
-  },
-];
-
-const rightPartners = [
-  {
-    id: 2109,
-    name: "Shwarma Damasco",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/shwarma%20damasco.png?updatedAt=1750457503292",
-  },
-  {
     id: 9876,
     name: "Pathao",
     logo: "https://ik.imagekit.io/byifopar1n/companies/Pathao.png",
-  },
-  {
-    id: 6789,
-    name: "Ecolery",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/ecolery.png",
   },
   {
     id: 9012,
@@ -147,34 +38,9 @@ const rightPartners = [
     logo: "https://ik.imagekit.io/byifopar1n/companies/apex.png",
   },
   {
-    id: 45678,
-    name: "TK",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/tk.png",
-  },
-  {
-    id: 56789,
-    name: "StudyIn",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/studyin.png",
-  },
-  {
-    id: 21098,
-    name: "RFL",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/rfl.png",
-  },
-  {
     id: 12345,
     name: "Maces",
     logo: "https://ik.imagekit.io/byifopar1n/companies/maces.png",
-  },
-  {
-    id: 67890,
-    name: "Mentors",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/mentors.png",
-  },
-  {
-    id: 23456,
-    name: "Reckitt",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/reckitt.png",
   },
   {
     id: 89012,
@@ -202,14 +68,77 @@ const rightPartners = [
     logo: "https://ik.imagekit.io/byifopar1n/companies/bb.png",
   },
   {
-    id: 88990,
-    name: "City",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/city.png",
+    id: 99001,
+    name: "BAT",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/bat.png",
+  },
+];
+
+const rightPartners = [
+  {
+    id: 9876,
+    name: "Pathao",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/Pathao.png",
   },
   {
-    id: 66778,
-    name: "Futurenation",
-    logo: "https://ik.imagekit.io/byifopar1n/companies/futurenation.png",
+    id: 9012,
+    name: "Edison",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/EDISON.png",
+  },
+  {
+    id: 5679,
+    name: "Hasan Mohin",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/HASAN%20MOHIN.png?updatedAt=1750457500548",
+  },
+  {
+    id: 34567,
+    name: "Eastern Bank",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/EASTERN%20bank.png?updatedAt=1750457500487",
+  },
+  {
+    id: 90123,
+    name: "AKIJ Telcom",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/akij%20telcom.png?updatedAt=1750457500273",
+  },
+  {
+    id: 12345,
+    name: "IECC",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/iecc.png",
+  },
+  {
+    id: 23456,
+    name: "APEX",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/apex.png",
+  },
+  {
+    id: 12345,
+    name: "Maces",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/maces.png",
+  },
+  {
+    id: 89012,
+    name: "Omera",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/omera.png",
+  },
+  {
+    id: 34567,
+    name: "NZD",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/NZD.png",
+  },
+  {
+    id: 1234,
+    name: "Rancon",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/rancon.png",
+  },
+  {
+    id: 77889,
+    name: "Augmedix",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/augmedix.png",
+  },
+  {
+    id: 55667,
+    name: "BB",
+    logo: "https://ik.imagekit.io/byifopar1n/companies/bb.png",
   },
   {
     id: 99001,
@@ -217,8 +146,6 @@ const rightPartners = [
     logo: "https://ik.imagekit.io/byifopar1n/companies/bat.png",
   },
 ];
-
-
 
 const partners = [
   {
@@ -312,11 +239,11 @@ const partners = [
     role: "Food Partner",
     logo: "https://ik.imagekit.io/byifopar1n/companies/shwarma%20damasco.png?updatedAt=1750457503292",
   },
-
-  //
 ];
 
 export default function PartnersSection() {
+  console.log(partners.length
+  );
   return (
     <section className="py-16 lg:py-24" style={{ backgroundColor: "#020C2B" }}>
       <div className="container mx-auto px-6">
