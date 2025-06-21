@@ -12,6 +12,14 @@ import {
   Globe,
 } from "lucide-react";
 
+
+export const metadata = {
+  title: "Career Edge",
+  description:
+    "Career Edge is a three-day skill development initiative by BUP Career Club, designed to strengthen practical capabilities in high-demand fields. The program offers focused training through expert-led sessions and concludes with a case-based hackathon, allowing participants to apply their learning in a structured, competitive setting.",
+    
+}
+
 export default function CareerEdgePage() {
   return (
     <div className="min-h-screen bg-white">
