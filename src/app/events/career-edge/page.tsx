@@ -16,19 +16,19 @@ export default function CareerEdgePage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-20 sm:py-24 lg:py-32 bg-gradient-to-br from-primary via-white to-primary overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/images/hero-bg.png')] bg-cover bg-center opacity-10"></div>
-
-        {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-primary mb-6 leading-tight">
+      <section className="relative py-24 lg:py-32 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/90 to-[#0b2630] text-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6">
             Career Edge
           </h1>
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl shadow-xl p-6 sm:p-8 max-w-3xl mx-auto border border-white/20 mb-8">
-            <p className="text-primary text-lg sm:text-xl mb-4">
-              Master skills and start your journey to the top
-            </p>
+
+          <div className="inline-flex items-center justify-center mb-6">
+            <span className="block w-20 h-1 rounded-full bg-white/60"></span>
           </div>
+
+          <p className="text-lg sm:text-xl font-medium max-w-3xl mx-auto leading-relaxed text-white/90">
+            Master skills and start your journey to the top
+          </p>
         </div>
       </section>
 
