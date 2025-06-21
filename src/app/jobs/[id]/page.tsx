@@ -5,6 +5,27 @@ import CopyRecruiterEmail from "@/components/CopyRecruiterEmail"; // Adjust path
 export type JobType = "full_time" | "part_time" | "internship" | "contract";
 export type WorkMode = "remote" | "hybrid" | "onsite";
 
+export const generateMetadata = async ({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) => {
+  const { id } = await params;
+  const job = await getJobById(id);
+
+  if (!job) {
+    return {
+      title: "Job Not Found",
+      description: "The job you are looking for does not exist.",
+    };
+  }
+
+  return {
+    title: `${job.company} - ${job.position}`,
+    description: job.description,
+  };
+};
+
 async function getJobById(id: string) {
   const res = await fetch(
     `${process.env.NEXT_PUBLIC_SERVER_URL}/api/jobs/${id}`,

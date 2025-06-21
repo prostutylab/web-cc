@@ -1,6 +1,12 @@
 // app/career/page.tsx
 import JobList from "@/components/JobList";
 
+export const metadata = {
+  title: "Career Opportunities",
+  description:
+    "Explore the latest job openings and career opportunities at BUP Career Club.",
+};
+
 async function getJobs(page: number = 1, limit: number = 12) {
   try {
     const res = await fetch(

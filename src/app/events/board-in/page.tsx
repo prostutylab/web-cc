@@ -223,7 +223,7 @@ export default function BoardInPage() {
                   career.
                 </p>
                 <div className="flex items-center">
-                  <div className="w-10 h-10 bg-white/20 rounded-full mr-3"></div>
+                
                   <div>
                     <p className="font-medium">Raisa Ahmed</p>
                     <p className="text-sm text-white/70">

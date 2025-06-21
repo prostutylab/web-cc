@@ -44,6 +44,12 @@ const events = [
   },
 ];
 
+export const metadata = {
+  title: "About Us",
+  description:
+    "Learn about BUP Career Club, our story, mission, vision, values, and signature events that empower future leaders.",
+};
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
