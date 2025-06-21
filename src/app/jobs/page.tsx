@@ -2,17 +2,24 @@
 import JobList from "@/components/JobList";
 
 async function getJobs(page: number = 1, limit: number = 12) {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_SERVER_URL}/api/jobs?page=${page}&limit=${limit}`,
-    {
-      next: { revalidate: 0 }, // disables caching
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_SERVER_URL}/api/jobs?page=${page}&limit=${limit}`,
+      {
+        next: { revalidate: 0 }, // disables caching
+      }
+    );
+
+    if (!res.ok) {
+      throw new Error(`Failed to fetch jobs: ${res.status} ${res.statusText}`);
     }
-  );
 
-  if (!res.ok) throw new Error("Failed to fetch jobs");
-
-  const data = await res.json();
-  return data;
+    const data = await res.json();
+    return data;
+  } catch (error) {
+    console.error("Error in getJobs:", error);
+    throw error; // rethrow so the calling function knows
+  }
 }
 
 export default async function CareerPage({

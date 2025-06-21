@@ -80,6 +80,7 @@ const Navbar = () => {
                   <div
                     className="w-full justify-center sm:justify-start flex "
                     key={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
                   >
                     <Navlink
                       path={pathname}

@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 const EventCard = ({
@@ -13,25 +12,27 @@ const EventCard = ({
   title: string;
 }) => {
   return (
-    <div className="hover:-translate-y-2 transition-all bg-[#53D1FF1C] rounded-md z-20">
-      <div className="relative">
-        <img
-          src={src}
-          alt={href}
-          className="w-full h-auto rounded-t-md "
-        />
-        <Link
-          href={href}
-          className="p-2 bg-secondary rounded-tl-2xl absolute bottom-0 right-0 flex items-center justify-center shadow-lg"
-        >
-          <ArrowUpRight className="w-12 h-12 text-primary bg-white rounded-full" />
-        </Link>
+    <Link
+      href={href}
+      className="hover:-translate-y-2 transition-all bg-[#53D1FF1C] rounded-xl z-20 group"
+    >
+      <div className="relative aspect-[16/9] overflow-hidden rounded-t-xl">
+        <img src={src} alt={title} className="w-full h-full object-cover" />
       </div>
-      <div className="px-8 py-4">
-        <h3 className="text-2xl font-medium">{title}</h3>
-        <p className="text-gray-600 text-sm pt-4 pb-8">{description}</p>
+
+      <div className="px-8 py-6 flex flex-col justify-between min-h-[240px]">
+        <div>
+          <h3 className="text-2xl font-semibold text-gray-900">{title}</h3>
+          <p className="text-gray-600 text-base mt-4">{description}</p>
+        </div>
+
+        <div className="mt-6">
+          <div className="inline-block bg-blue-600 text-white text-base md:text-lg font-medium px-6 py-3 rounded-md group-hover:bg-blue-700 transition">
+            View Event →
+          </div>
+        </div>
       </div>
-    </div>
+    </Link>
   );
 };
 

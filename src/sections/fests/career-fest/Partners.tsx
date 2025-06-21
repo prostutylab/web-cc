@@ -1,3 +1,4 @@
+
 import PartnerCard from "@/components/PartnerCard";
 import ScrollingRow from "@/components/ScrollingRow";
 
@@ -216,6 +217,7 @@ const rightPartners = [
     logo: "https://ik.imagekit.io/byifopar1n/companies/bat.png",
   },
 ];
+
 
 
 const partners = [

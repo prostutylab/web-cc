@@ -13,20 +13,19 @@ export default function BoardInPage() {
       {/* Navigation Header */}
 
       {/* Hero Section */}
-      <section className="relative py-20 sm:py-24 lg:py-32 bg-gradient-to-br from-[#1877f2] via-white to-[#1877f2]">
-        <div className="absolute inset-0 bg-[url('/images/hero-bg.png')] bg-cover bg-center opacity-10"></div>
-
-        {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-primary mb-6 leading-tight">
+      <section className="relative py-24 lg:py-32 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/90 to-[#0b2630] text-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6">
             BOARD-IN
           </h1>
 
-          <div className="bg-white/10 backdrop-blur-sm shadow-xl rounded-xl p-6 sm:p-8 max-w-2xl mx-auto border border-white/20">
-            <p className="text-primary text-lg sm:text-2xl">
-              Your ticket to infinite opportunities
-            </p>
+          <div className="inline-flex items-center justify-center mb-6">
+            <span className="block w-20 h-1 rounded-full bg-white/60"></span>
           </div>
+
+          <p className="text-lg sm:text-xl font-medium max-w-3xl mx-auto leading-relaxed text-white/90">
+            Your ticket to infinite opportunities
+          </p>
         </div>
       </section>
 
