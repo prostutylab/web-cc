@@ -56,14 +56,12 @@ export default function CareerEdgePage() {
               <div className="w-full lg:w-1/2 hover:-translate-y-1 transition-all bg-white rounded-xl shadow-lg p-6 sm:p-8 lg:p-10 xl:p-12 flex flex-col justify-center">
                 <div className="space-y-6">
                   <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
-                    In today&apos;s competitive landscape, skills are your
-                    currency. Career Edge equips you with the most sought-after
-                    technical competencies while sharpening your problem-solving
-                    abilities through our signature hackathon experience.Career
-                    Edge is not just a training program - it is your launchpad
-                    to professional excellence. Through intensive masterclasses,
-                    hands-on workshops, and real-world challenges, we transform
-                    potential into performance
+                    Career Edge is a three-day skill development initiative by
+                    BUP Career Club, designed to strengthen practical
+                    capabilities in high-demand fields. The program offers
+                    focused training through expert-led sessions and concludes
+                    with a case-based hackathon, allowing participants to apply
+                    their learning in a structured, competitive setting.
                   </p>
                 </div>
               </div>
@@ -83,11 +81,11 @@ export default function CareerEdgePage() {
                 <Zap className="w-8 h-8" />
               </div>
               <h3 className="text-xl font-bold mb-4">
-                Intensive Training Program
+                Targeted Skill Development
               </h3>
               <p className="text-white/90">
-                A comprehensive skill development program designed to elevate
-                your professional capabilities
+                A structured learning experience focused on building proficiency
+                in specialized domains through practical engagement.
               </p>
             </div>
 
@@ -96,11 +94,11 @@ export default function CareerEdgePage() {
                 <Target className="w-8 h-8" />
               </div>
               <h3 className="text-xl font-bold mb-4">
-                Industry-Relevant Skills
+                Industry-Aligned Tools and Techniques
               </h3>
               <p className="text-white/90">
-                Build skills that are directly applicable and highly valued in
-                todays competitive job market
+                Training in relevant platforms and methods currently shaping
+                professional standards across sectors.
               </p>
             </div>
 
@@ -109,11 +107,11 @@ export default function CareerEdgePage() {
                 <BookOpen className="w-8 h-8" />
               </div>
               <h3 className="text-xl font-bold mb-4">
-                Comprehensive Resources
+                Resource-Backed Learning
               </h3>
               <p className="text-white/90">
-                Access to extensive learning materials, tools, and expert
-                guidance throughout your journey
+                Participants gain access to curated materials, expert insights,
+                and structured support throughout the program.
               </p>
             </div>
           </div>
@@ -121,11 +119,15 @@ export default function CareerEdgePage() {
           {/* Is it just a training program? */}
           <div className="bg-gray-50 rounded-2xl p-8 lg:p-12 text-center">
             <h3 className="text-2xl sm:text-3xl font-bold text-[#0b2630] mb-6">
-              Is It Just A Training Program?
+              Beyond Training
             </h3>
             <div className="max-w-3xl mx-auto">
               <p className="text-gray-700 text-lg mb-8">
-                The skills gained through the program will be tested in a
+                The final phase of Career Edge is the Skill Elevate Hackathon,
+                where participants apply the knowledge and skills acquired
+                throughout the event to address real-world challenges in a timed
+                competition that evaluates their problem-solving capabilities
+                and technical proficiency.
               </p>
               <div className="bg-gradient-to-r from-[#1877f2] to-[#0b2630] text-white rounded-xl p-8 mb-6">
                 <h4 className="text-3xl font-bold mb-2">HACKATHON</h4>
@@ -133,7 +135,7 @@ export default function CareerEdgePage() {
                   SKILL ELEVATE HACKATHON WITH EXITING PRIZES
                 </p>
               </div>
-              <div className="inline-flex items-center bg-yellow-300 text-[#0b2630] px-6 py-3 rounded-full font-bold">
+              <div className="inline-flex items-center bg-secondary text-white px-6 py-3 rounded-full font-bold">
                 <Mountain className="w-5 h-5 mr-2" />
                 #PATHTOTHEPEAK
               </div>
@@ -177,7 +179,8 @@ export default function CareerEdgePage() {
                         Microsoft Excel
                       </h4>
                       <p className="text-gray-600 text-sm">
-                        Master data analysis and visualization
+                        Gain advanced capabilities in data organization,
+                        analysis, and visualization.
                       </p>
                     </div>
                   </div>
@@ -190,7 +193,8 @@ export default function CareerEdgePage() {
                         Microsoft Power BI
                       </h4>
                       <p className="text-gray-600 text-sm">
-                        Create powerful business intelligence dashboards
+                        Learn to design interactive dashboards and derive
+                        actionable insights from complex datasets.
                       </p>
                     </div>
                   </div>
@@ -220,7 +224,8 @@ export default function CareerEdgePage() {
                     <div>
                       <h4 className="font-bold text-[#0b2630]">Figma</h4>
                       <p className="text-gray-600 text-sm">
-                        Design stunning user interfaces and prototypes
+                        Design intuitive, user-focused interfaces using modern
+                        UI/UX methodologies.
                       </p>
                     </div>
                   </div>
@@ -231,7 +236,8 @@ export default function CareerEdgePage() {
                     <div>
                       <h4 className="font-bold text-[#0b2630]">WordPress</h4>
                       <p className="text-gray-600 text-sm">
-                        Build professional websites and manage content
+                        Develop and manage structured, responsive websites
+                        aligned with strategic content practices.
                       </p>
                     </div>
                   </div>
@@ -242,9 +248,10 @@ export default function CareerEdgePage() {
 
           <div className="mt-12 text-center">
             <p className="text-gray-700 text-lg max-w-3xl mx-auto">
-              Each masterclass will be complemented by an interactive session,
-              offering participants the opportunity to engage directly with
-              industry experts.
+              Every career has a summit—and reaching it takes more than
+              ambition. Career Edge equips you with the skills, and direction to
+              move forward with purpose. Take the step that leads upward. The
+              ascent begins here.
             </p>
           </div>
         </div>
@@ -268,30 +275,34 @@ export default function CareerEdgePage() {
                   <Calendar className="w-8 h-8" />
                   <span className="text-2xl font-bold">Day 1</span>
                 </div>
-                <h3 className="text-xl font-bold mb-2">Masterclass 1 & 2</h3>
+                <h3 className="text-xl font-bold mb-2">Masterclasses</h3>
               </div>
               <div className="p-6">
                 <p className="text-gray-700">
-                  Kick off your learning journey with comprehensive
-                  masterclasses covering the fundamentals of your chosen
-                  segment.
+                  Participants engage in hands-on sessions led by experienced
+                  professionals, focusing on practical tools and applications
+                  relevant to each track.
                 </p>
               </div>
             </div>
 
             {/* Day 2 */}
-            <div className="bg-white hover:-translate-y-1 transition-all rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300">
+            <div className="bg-white hover:-translate-y-1 transition-all rounded-xl shadow-lg overflow-hidden hover:shadow-xl  duration-300">
               <div className="bg-gradient-to-br from-[#0b2630] to-[#1877f2] p-6 text-white">
                 <div className="flex items-center justify-between mb-4">
                   <Calendar className="w-8 h-8" />
                   <span className="text-2xl font-bold">Day 2</span>
                 </div>
-                <h3 className="text-xl font-bold mb-2">Hackathon & Seminars</h3>
+                <h3 className="text-xl font-bold mb-2">
+                  Hackathon & Industry Seminars
+                </h3>
               </div>
               <div className="p-6">
                 <p className="text-gray-700">
-                  Put your skills to the test in our intensive hackathon,
-                  complemented by insightful seminars from industry experts.
+                  Participants solve real-world challenges under time
+                  constraints in a competitive hackathon format. The day also
+                  features seminars from leading industry figures, offering
+                  insight into emerging trends and expectations.
                 </p>
               </div>
             </div>
@@ -304,20 +315,21 @@ export default function CareerEdgePage() {
                   <span className="text-2xl font-bold">Day 3</span>
                 </div>
                 <h3 className="text-xl font-bold mb-2">
-                  Closing & Prize Giving
+                  Awards & Closing Ceremony
                 </h3>
               </div>
               <div className="p-6">
                 <p className="text-gray-700">
-                  Celebrate your achievements at our closing ceremony with prize
-                  distribution and networking opportunities.
+                  Outstanding participants are recognized and awarded in a
+                  formal closing session, followed by networking opportunities
+                  with peers and invited guests.
                 </p>
               </div>
             </div>
           </div>
 
           <div className="mt-12 text-center">
-            <div className="inline-flex items-center bg-yellow-300 text-[#0b2630] px-6 py-3 rounded-full font-bold">
+            <div className="inline-flex items-center bg-secondary text-white px-6 py-3 rounded-full font-bold">
               <Mountain className="w-5 h-5 mr-2" />
               #PATHTOTHEPEAK
             </div>

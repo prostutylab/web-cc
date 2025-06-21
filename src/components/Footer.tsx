@@ -83,7 +83,7 @@ export default function Footer() {
                   Mobile:{" "}
                   <a href="tel:+8801756972117" className="hover:underline">
                     +8801756972117
-                  </a>
+                  </a>{" "}
                   <a href="tel:+8801713095147" className="hover:underline">
                     +8801713095147
                   </a>
