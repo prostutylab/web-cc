@@ -3,7 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-export const metadata:Metadata = {
+export const metadata: Metadata = {
   title: {
     default: "BUP Career Club | Empowering The Future Leaders",
     template: "BUP Career Club | %s",
@@ -23,11 +23,15 @@ export const metadata:Metadata = {
   icons: {
     icon: "/favicon.svg",
   },
+  verification: {
+    google: "O42Q4IX6-ucbCzhsM3yVM9ANxhBN3XzuaZDTD1M_M2g",
+  },
   metadataBase: new URL("https://bupcareerclub.com"), // ✅ This enables absolute URL support
 
   openGraph: {
     title: "BUP Career Club",
-    description: "Empowering the Future Leaders.",
+    description:
+      "Empowering The Future Leaders. The Official site of BUP Career Club. Explore events, affiliations, and Activities.",
     url: "https://bupcareerclub.com",
     siteName: "BUP Career Club",
     images: [
