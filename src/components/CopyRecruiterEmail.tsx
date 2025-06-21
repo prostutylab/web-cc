@@ -1,5 +1,6 @@
 "use client"; // This directive marks it as a Client Component
 
+import Link from "next/link";
 import { useState } from "react";
 
 interface CopyRecruiterEmailProps {
@@ -32,12 +33,12 @@ export default function CopyRecruiterEmail({ email }: CopyRecruiterEmailProps) {
         {copied ? "Copied!" : "Copy"}
       </button>
       <p>or</p>
-      <button
-        onClick={copyToClipboard}
+      <Link
+        href={`mailto:${email}`}
         className="text-sm px-3 py-1 bg-primary text-white rounded-md hover:bg-blue-700 transition-colors duration-300"
       >
         Email Now
-      </button>
+      </Link>
     </div>
   );
 }
