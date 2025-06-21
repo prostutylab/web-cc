@@ -1,4 +1,4 @@
-import { Member } from "@/app/members/page";
+import { Member } from "@/components/MembersPage";
 
 // Panel priority map
 const getPanelPriority = (panel: string): number => {
