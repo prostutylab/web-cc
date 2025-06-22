@@ -10,7 +10,7 @@ const BoothSection = () => {
         </div>
         <div className="max-w-6xl mx-auto">
           <img
-            src="https://ik.imagekit.io/byifopar1n/utilities/booth.png?updatedAt=1749867209766"
+            src="https://ik.imagekit.io/byifopar1n/utilities/booth.png?updatedAt=1750626054622"
             alt="career fest booth layout"
           />
         </div>
