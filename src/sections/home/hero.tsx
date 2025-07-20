@@ -6,7 +6,7 @@ export default function HeroSection() {
       <div>
         <img
           className="w-full h-auto"
-          src="https://ik.imagekit.io/byifopar1n/utilities/panel.png?updatedAt=1750463747022"
+          src="/ccpanel.png"
           alt=""
         />
       </div>
