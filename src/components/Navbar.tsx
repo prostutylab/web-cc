@@ -11,7 +11,6 @@ const links = [
   { href: "/about", text: "About Us" },
   { href: "/members", text: "Members" },
   { href: "/events", text: "Events" },
-  { href: "/jobs", text: "Jobs" },
 ];
 
 const Navbar = () => {
@@ -49,11 +48,11 @@ const Navbar = () => {
                 />
               ))}
               <Link
-                href={"/events/education-fest"}
+                href={"/jobs"}
                 className=" bg-secondary font-semibold text-white px-3 py-2 xl:px-4 xl:py-2 rounded-full text-xs xl:text-sm cursor-pointer
              hover:opacity-95 transition-all whitespace-nowrap"
               >
-                BUP Career & Education Fest
+                Job Portal
               </Link>
             </div>
 
@@ -91,10 +90,10 @@ const Navbar = () => {
                   </div>
                 ))}
                 <Link
-                  href={"/events/education-fest"}
+                  href={"/jobs"}
                   className="w-full text-center  text-white bg-secondary px-4 py-3 rounded-full text-sm font-medium hover:bg-secondary/90 transition-colors mt-2"
                 >
-                  BUP Career & Education Fest
+                  Jobs
                 </Link>
               </div>
             </div>
