@@ -257,7 +257,6 @@ const partners = [
 ];
 
 export default function PartnersSection() {
-  console.log(partners.length);
   return (
     <section className="py-16 lg:py-24" style={{ backgroundColor: "#020C2B" }}>
       <div className="container mx-auto px-6">

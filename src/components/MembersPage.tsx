@@ -54,7 +54,7 @@ const fetchMembers = async (
   try {
     // Replace with your actual API endpoint
     const response = await fetch(
-      `${process.env.NEXT_PUBLIC_SERVER_URL}/api/members?${queryParams}`,
+      `https://cc-web-server.onrender.com/api/members?${queryParams}`,
       {
         method: "GET",
         headers: {
@@ -107,7 +107,6 @@ const MembersPage = () => {
         setHasNextPage(response.hasNextPage);
         setHasPrevPage(response.hasPrevPage);
       }
-      console.log(response?.members);
     } catch (error) {
       console.error("Error fetching members:", error);
       setMembers([]);
