@@ -120,9 +120,6 @@ const AlumniPage = () => {
   // Define your batch categories here
   const batches = [
     { id: "all", label: "All Batches" },
-    { id: "2024", label: "Batch 2024" },
-    { id: "2023", label: "Batch 2023" },
-    { id: "2022", label: "Batch 2022" },
     { id: "2021", label: "Batch 2021" },
     { id: "2020", label: "Batch 2020" },
     // Add more batches as needed
