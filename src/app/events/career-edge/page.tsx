@@ -24,7 +24,7 @@ export default function CareerEdgePage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/90 to-[#0b2630] text-white">
+      <section className="relative py-24 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/90 to-[#0b2630] text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6">
             Career Edge
@@ -37,6 +37,14 @@ export default function CareerEdgePage() {
           <p className="text-lg sm:text-xl font-medium max-w-3xl mx-auto leading-relaxed text-white/90">
             Master skills and start your journey to the top
           </p>
+        </div>
+        <div className="flex flex-col mt-10 sm:flex-row gap-4 justify-center">
+          <Link
+            href="/events/career-edge/register"
+            className="bg-white text-[#0b2630] px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300 inline-flex items-center justify-center"
+          >
+            Register Now <ArrowRight className="w-5 h-5 ml-2" />
+          </Link>
         </div>
       </section>
 

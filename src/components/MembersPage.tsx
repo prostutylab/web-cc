@@ -55,6 +55,7 @@ const fetchMembers = async (
     // Replace with your actual API endpoint
     const response = await fetch(
       `https://cc-web-server.onrender.com/api/members?${queryParams}`,
+      // `/api/members?${queryParams}`,
       {
         method: "GET",
         headers: {

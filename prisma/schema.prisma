@@ -1,0 +1,106 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  // output   = "../src/generated/prisma"
+  output = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Member {
+  id          String   @id @default(uuid())
+  name        String
+  designation String?
+  facebookUrl String?
+  linkedinUrl String?
+  imageUrl    String
+  batch       Int
+  createdAt   DateTime @default(now())
+  status      Status
+  panel       Panel
+}
+
+model Job {
+  id               String   @id @default(uuid())
+  Timestamp        DateTime
+  company          String
+  position         String
+  location         String
+  type             JobType
+  salary           String?
+  vacancy          String?
+  workMode         WorkMode
+  description      String
+  responsibilities String?
+  requirements     String?
+  skills           String
+  recruitingUrl    String?
+  recruiterMail    String?
+  companyImage     String
+}
+
+enum JobType {
+  full_time
+  part_time
+  internship
+  contract
+}
+enum WorkMode {
+  remote
+  hybrid
+  onsite
+}
+
+enum Panel {
+  executive
+  sub_executive
+  executive_member
+  general_member
+  advisory
+}
+
+enum Status {
+  current
+  alumni
+}
+
+model Registration{
+  id             String   @id @default(uuid())
+  fullName       String
+  email          String
+  phone          String
+  institution    String
+  departmenet    String
+  segment        Segment
+  paymentMethod  String
+  amount         Float
+  coupon         String?
+  reference      String?
+  transactionId  String?
+  paymentNumber  String?
+  verified       Boolean  @default(false)
+  createdAt      DateTime @default(now())
+}
+enum Segment {
+  data
+  creative
+}
+
+model Coupon{
+  id          String   @id @default(uuid())
+  code        String   @unique
+  discount    Float
+  type        CouponType
+}
+
+enum CouponType {
+  percentage
+  amount
+}

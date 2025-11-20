@@ -1,0 +1,89 @@
+import { NextRequest, NextResponse } from "next/server";
+import prisma from "@/lib/prisma";
+import type { Prisma, Status, Panel } from "../../../generated/prisma/client";
+
+import { getDesignationPriority, getPanelPriority } from "../../../lib/members";
+
+export async function GET(request: NextRequest) {
+  try {
+    const searchParams = request.nextUrl.searchParams;
+    const page = searchParams.get("page") || "1";
+    const limit = searchParams.get("limit") || "12";
+    const status = searchParams.get("status") || "current";
+    const panel = searchParams.get("panel") || "all";
+    const batch = searchParams.get("batch") || null;
+
+    const pageNumber = parseInt(page, 10) || 1;
+    const pageSize = parseInt(limit, 10) || 12;
+
+    // Build where clause
+    const where: Prisma.MemberWhereInput = {
+      status: status as Status, // cast string to enum
+    };
+
+    if (panel !== "all") {
+      where.panel = panel as Panel;
+    } else {
+      where.panel = { not: "advisory" }; // Prisma expects { not: Panel }
+    }
+    if (batch) {
+      where.batch = parseInt(batch) as number;
+    }
+
+    // Fetch all members matching the criteria
+    const allMembers = await prisma.member.findMany({ where });
+
+    // Sort members
+    const sortedMembers = allMembers.sort((a, b) => {
+      if (panel === "all") {
+        // Primary sort: Panel hierarchy
+        const panelPriorityA = getPanelPriority(a.panel);
+        const panelPriorityB = getPanelPriority(b.panel);
+
+        if (panelPriorityA !== panelPriorityB) {
+          return panelPriorityA - panelPriorityB;
+        }
+      }
+
+      // Secondary sort: Designation hierarchy
+      const designationPriorityA = getDesignationPriority(a.designation);
+      const designationPriorityB = getDesignationPriority(b.designation);
+
+      if (designationPriorityA !== designationPriorityB) {
+        return designationPriorityA - designationPriorityB;
+      }
+
+      // Fallback: Alphabetical by designation
+      const dA = a.designation || "";
+      const dB = b.designation || "";
+      if (dA !== dB) return dA.localeCompare(dB);
+
+      // Final fallback: Alphabetical by name
+      return a.name.localeCompare(b.name);
+    });
+
+    const total = sortedMembers.length;
+    const totalPages = Math.ceil(total / pageSize);
+
+    // Paginate
+    const paginatedMembers = sortedMembers.slice(
+      (pageNumber - 1) * pageSize,
+      pageNumber * pageSize
+    );
+
+    return NextResponse.json({
+      members: paginatedMembers,
+      total,
+      page: pageNumber,
+      totalPages,
+      hasNextPage: pageNumber < totalPages,
+      hasPrevPage: pageNumber > 1,
+    });
+  } catch (error) {
+    console.error("Error fetching members:", error);
+    return NextResponse.json(
+      { message: "Server error while fetching members." },
+      { status: 500 }
+    );
+  }
+}
