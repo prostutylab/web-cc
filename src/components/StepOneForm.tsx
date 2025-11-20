@@ -82,7 +82,7 @@ export function StepOneForm({
       <InputField
         label="How did you know about us? if none, write 'N/A'"
         type="text"
-        placeholder="e.g., Campus Ambassador name, Social Media, Friend"
+        placeholder="e.g., CA referral, Social Media"
         value={formData.reference}
         onChange={(e) => onChange("reference", e.target.value)}
         error={errors.reference}

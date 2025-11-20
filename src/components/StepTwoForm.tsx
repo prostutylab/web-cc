@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, Copy } from "lucide-react";
 import { InputField } from "./InputField";
 import { useEffect, useState } from "react";
 
@@ -26,13 +27,27 @@ export function StepTwoForm({
   onSubmit,
   isLoading = false,
 }: StepTwoFormProps) {
-  const BKASH_NUMBER = "01928316192";
+  const BKASH_NUMBER = "01777516396";
+  const BKASH_NUMBER2 = "01798515645";
   const BASE_PRICE = 399;
   const [couponLoading, setCouponLoading] = useState(false);
   const [couponError, setCouponError] = useState("");
   const [discountInfo, setDiscountInfo] = useState<{
     finalAmount: number;
   } | null>(null);
+
+  const [copied1, setCopied1] = useState(false);
+  const [copied2, setCopied2] = useState(false);
+
+  const handleCopy = (
+    value: string,
+    setCopiedFn: React.Dispatch<React.SetStateAction<boolean>>
+  ) => {
+    navigator.clipboard.writeText(value);
+    setCopiedFn(true);
+
+    setTimeout(() => setCopiedFn(false), 1500);
+  };
 
   const handleApplyCoupon = async () => {
     if (!formData.coupon?.trim()) return;
@@ -91,7 +106,7 @@ export function StepTwoForm({
         <h3 className="text-lg font-semibold text-foreground mb-4">
           Select Your Segment <span className="text-red-500">*</span>
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 xm:grid-cols-2 gap-3">
           {/* Data Segment */}
           <button
             type="button"
@@ -172,7 +187,7 @@ export function StepTwoForm({
         <h3 className="text-lg font-semibold text-foreground mb-4">
           Select Payment Method <span className="text-red-500">*</span>
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 xm:grid-cols-2 gap-3">
           {/* Cash Payment */}
           <button
             type="button"
@@ -240,10 +255,44 @@ export function StepTwoForm({
           </div>
 
           <h4 className="font-semibold text-foreground mb-3">Bkash Number</h4>
-          <div className="bg-background border border-border rounded-lg p-3 mb-4">
-            <p className="text-center text-xl font-bold text-[#D12053] font-mono">
-              {BKASH_NUMBER}
-            </p>
+          <div className="bg-background border border-border rounded-lg p-3 mb-4 space-y-2">
+            {/* Number 1 */}
+            <div className="flex items-center justify-center gap-3">
+              <p className="text-xl font-bold text-[#D12053] font-mono">
+                {BKASH_NUMBER}
+              </p>
+
+              <button
+                onClick={() => handleCopy(BKASH_NUMBER, setCopied1)}
+                className="p-2 rounded-md hover:bg-gray-100 transition"
+              >
+                {copied1 ? (
+                  <Check className="h-5 w-5 text-green-600" />
+                ) : (
+                  <Copy className="h-5 w-5" />
+                )}
+              </button>
+            </div>
+
+            <p className="text-center text-gray-700">OR</p>
+
+            {/* Number 2 */}
+            <div className="flex items-center justify-center gap-3">
+              <p className="text-xl font-bold text-[#D12053] font-mono">
+                {BKASH_NUMBER2}
+              </p>
+
+              <button
+                onClick={() => handleCopy(BKASH_NUMBER2, setCopied2)}
+                className="p-2 rounded-md hover:bg-gray-100 transition"
+              >
+                {copied2 ? (
+                  <Check className="h-5 w-5 text-green-600" />
+                ) : (
+                  <Copy className="h-5 w-5" />
+                )}
+              </button>
+            </div>
           </div>
 
           <div className="mb-4">
