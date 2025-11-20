@@ -217,7 +217,7 @@ export default function RegisterPage() {
         )}
 
         {/* Form Content */}
-        <div className="bg-card rounded-lg shadow-lg p-8">
+        <div className="bg-card rounded-lg shadow-lg p-3 sm:p-6 lg:p-8">
           {currentStep === 1 ? (
             <StepOneForm
               formData={formData}

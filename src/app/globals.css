@@ -13,6 +13,8 @@ body {
 @theme {
   --color-primary: #1877f2;
   --color-secondary: #0b2630;
+
+  --breakpoint-xm: 360px;
 }
 
 @keyframes scroll-left {
