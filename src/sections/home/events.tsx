@@ -1,4 +1,6 @@
 import EventCard from "@/components/EventCard";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 
 const events = [
@@ -40,27 +42,27 @@ const EventsSection = () => {
   return (
     <section className="my-20 max-w-[1280px] w-[90%] mx-auto">
       {/* Section Title */}
-      {/* <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold text-center uppercase bg-gradient-to-r from-[#6aa5ff] via-[#3a77ff] to-[#56b0ff] text-transparent bg-clip-text">
+      <h2 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold text-center uppercase bg-gradient-to-r from-[#6aa5ff] via-[#3a77ff] to-[#56b0ff] text-transparent bg-clip-text">
         Upcoming Event
       </h2>
 
       {/* Event Image */}
-      {/* <div className="relative mt-8">
+      <div className="relative mt-8">
         <img
-          src="https://ik.imagekit.io/byifopar1n/utilities/career-fest.jpg?updatedAt=1750449400021"
+          src="/edge-banner.jpeg"
           alt="Events Banner"
           className="w-full object-cover rounded-lg shadow-lg"
         />
         <Link
-          href="/events/education-fest"
-          className="absolute right-2 bottom-4 lg:bottom-24 hover:scale-105 transition-all flex gap-2 items-center p-2 text-sm sm:text-lg md:text-xl font-bold text-primary bg-white bg-opacity-80 backdrop-blur-md rounded-full shadow-lg"
+          href="/events/career-edge/register"
+          className="absolute right-6 bottom-4 lg:bottom-10 hover:scale-105 transition-all flex gap-2 items-center p-2 text-sm sm:text-lg md:text-xl font-bold text-primary bg-white bg-opacity-80 backdrop-blur-md rounded-full shadow-lg"
         >
-          View Details
+          Register Now
           <span>
             <ArrowRight className="bg-primary text-white rounded-full h-10 w-10 sm:h-14 sm:w-14" />
           </span>
         </Link>
-      </div>  */}
+      </div> 
 
       {/* Event Cards */}
       <div className="relative my-16 lg:py-28">
