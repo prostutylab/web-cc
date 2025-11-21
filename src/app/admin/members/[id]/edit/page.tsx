@@ -6,17 +6,19 @@ import { updateMember } from "../../actions";
 export default async function EditMemberPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
+  const { id } = await params;
+
   const member = await prisma.member.findUnique({
-    where: { id: params.id },
+    where: { id },
   });
 
   if (!member) {
     notFound();
   }
 
-  const updateMemberWithId = updateMember.bind(null, params.id);
+  const updateMemberWithId = updateMember.bind(null, id);
 
   return (
     <div>

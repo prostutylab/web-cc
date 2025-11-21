@@ -5,10 +5,12 @@ import Link from "next/link";
 export default async function MemberDetailPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
+  const { id } = await params;
+
   const member = await prisma.member.findUnique({
-    where: { id: params.id },
+    where: { id },
   });
 
   if (!member) {
