@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect } from "react";
 
 interface PDFViewerProps {
@@ -64,7 +65,7 @@ export default function PDFViewer({ pdfUrl, title }: PDFViewerProps) {
               </svg>
               Download PDF
             </button>
-            <a
+            <Link
               href={pdfUrl}
               target="_blank"
               rel="noopener noreferrer"
@@ -84,7 +85,7 @@ export default function PDFViewer({ pdfUrl, title }: PDFViewerProps) {
                 />
               </svg>
               Open in New Tab
-            </a>
+            </Link>
           </div>
         </div>
       </div>

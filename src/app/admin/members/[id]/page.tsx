@@ -77,24 +77,24 @@ export default async function MemberDetailPage({
 
             <div className="flex gap-4 pt-4">
               {member.facebookUrl && (
-                <a
+                <Link
                   href={member.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 hover:text-blue-700"
                 >
                   Facebook
-                </a>
+                </Link>
               )}
               {member.linkedinUrl && (
-                <a
+                <Link
                   href={member.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 hover:text-blue-700"
                 >
                   LinkedIn
-                </a>
+                </Link>
               )}
             </div>
           </div>

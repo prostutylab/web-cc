@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Member } from "./MembersPage";
 import { FaFacebook, FaLinkedin } from "react-icons/fa6";
 
@@ -28,24 +29,24 @@ const MemberCard = ({ member }: { member: Member }) => {
         {/* Social Links */}
         <div className="flex space-x-3">
           {member.facebookUrl && (
-            <a
+            <Link
               href={member.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors duration-300"
             >
               <FaFacebook className="w-4 h-4" />
-            </a>
+            </Link>
           )}
           {member.linkedinUrl && (
-            <a
+            <Link
               href={member.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors duration-300"
             >
               <FaLinkedin className="w-4 h-4" />
-            </a>
+            </Link>
           )}
         </div>
       </div>

@@ -1,6 +1,7 @@
 // app/admin/jobs/components/JobForm.tsx
 "use client";
 
+import Link from "next/link";
 import { useFormStatus } from "react-dom";
 
 // Define types to avoid importing Prisma in client component
@@ -247,12 +248,12 @@ export default function JobForm({ job, action }: JobFormProps) {
 
       <div className="flex gap-4">
         <SubmitButton />
-        <a
+        <Link
           href="/admin/jobs"
           className="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300"
         >
           Cancel
-        </a>
+        </Link>
       </div>
     </form>
   );
