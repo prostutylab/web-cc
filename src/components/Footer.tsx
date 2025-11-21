@@ -81,12 +81,12 @@ export default function Footer() {
               <div>
                 <p className="text-sm md:text-base">
                   Mobile:{" "}
-                  <a href="tel:+8801756972117" className="hover:underline">
+                  <Link href="tel:+8801756972117" className="hover:underline">
                     +8801756972117
-                  </a>{" "}
-                  <a href="tel:+8801713095147" className="hover:underline">
+                  </Link>{" "}
+                  <Link href="tel:+8801713095147" className="hover:underline">
                     +8801713095147
-                  </a>
+                  </Link>
                 </p>
               </div>
             </div>
@@ -97,12 +97,12 @@ export default function Footer() {
               <div>
                 <p className="text-sm md:text-base">
                   Email:{" "}
-                  <a
+                  <Link
                     href="mailto:bupcareerclub@gmail.com"
                     className=" hover:underline"
                   >
                     bupcareerclub@gmail.com
-                  </a>
+                  </Link>
                 </p>
               </div>
             </div>
