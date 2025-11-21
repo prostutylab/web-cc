@@ -12,13 +12,11 @@ import {
   Globe,
 } from "lucide-react";
 
-
 export const metadata = {
   title: "Career Edge",
   description:
     "Career Edge is a three-day skill development initiative by BUP Career Club, designed to strengthen practical capabilities in high-demand fields. The program offers focused training through expert-led sessions and concludes with a case-based hackathon, allowing participants to apply their learning in a structured, competitive setting.",
-    
-}
+};
 
 export default function CareerEdgePage() {
   return (
@@ -38,10 +36,10 @@ export default function CareerEdgePage() {
             Master skills and start your journey to the top
           </p>
         </div>
-        <div className="flex flex-col mt-10 sm:flex-row gap-4 justify-center">
+        <div className="flex flex-col mt-10 sm:flex-row items-center gap-4 justify-center">
           <Link
             href="/events/career-edge/register"
-            className="bg-white text-[#0b2630] px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300 inline-flex items-center justify-center"
+            className="inline-flex w-auto max-w-max bg-white text-[#0b2630] px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300"
           >
             Register Now <ArrowRight className="w-5 h-5 ml-2" />
           </Link>
@@ -367,7 +365,7 @@ export default function CareerEdgePage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/events"
-              className="bg-white text-[#0b2630] px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300 inline-flex items-center justify-center"
+              className="bg-white text-[#0b2630] px-8 w-fit py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300 inline-flex items-center justify-center"
             >
               View other events <ArrowRight className="w-5 h-5 ml-2" />
             </Link>
