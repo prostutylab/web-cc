@@ -152,9 +152,18 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen bg-background py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-2xl mx-auto">
+        <div className="w-full mb-10">
+          <div className="relative w-full sm:w-[80%] mx-auto aspect-video rounded-xl overflow-hidden">
+            <img
+              src="/edge-banner.jpeg"
+              alt="Career Edge Banner"
+              className="object-cover w-full h-full"
+            />
+          </div>
+        </div>
         {/* Header */}
         <div className="mb-12 text-center">
-          <h1 className="text-4xl font-bold text-foreground mb-2">
+          <h1 className="text-2xl sm:text-4xl font-bold text-foreground mb-2">
             Career Edge Registration
           </h1>
           <p className="text-muted-foreground">

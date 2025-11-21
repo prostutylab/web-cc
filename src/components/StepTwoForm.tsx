@@ -103,8 +103,11 @@ export function StepTwoForm({
 
       {/* Segment Selection */}
       <div>
-        <h3 className="text-lg font-semibold text-foreground mb-4">
+        <h3 className="text-lg font-semibold text-foreground">
           Select Your Segment <span className="text-red-500">*</span>
+        </h3>
+        <h3 className="text-sm font-semibold text-red-600 mb-4">
+          NOTE: You are eligible to attend only one segment. 
         </h3>
         <div className="grid grid-cols-1 xm:grid-cols-2 gap-3">
           {/* Data Segment */}
