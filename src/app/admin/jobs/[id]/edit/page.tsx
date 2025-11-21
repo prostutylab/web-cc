@@ -6,17 +6,19 @@ import { updateJob } from "../../actions";
 export default async function EditJobPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
+  const { id } = await params;
+
   const job = await prisma.job.findUnique({
-    where: { id: params.id },
+    where: { id },
   });
 
   if (!job) {
     notFound();
   }
 
-  const updateJobWithId = updateJob.bind(null, params.id);
+  const updateJobWithId = updateJob.bind(null, id);
 
   return (
     <div>
