@@ -46,7 +46,9 @@ export default async function RegistrationDetailPage({
     { label: "Reference", value: registration.reference || "-" },
     {
       label: "Registration Date",
-      value: new Date(registration.createdAt).toLocaleString(),
+      value: new Date(registration.createdAt).toLocaleString("en-BD", {
+        timeZone: "Asia/Dhaka",
+      }),
     },
     {
       label: "Verification Status",
