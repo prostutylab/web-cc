@@ -13,7 +13,7 @@ const events = [
     description:
       "Let's give you an edge in your career path. Put you ahead from the rest of the world.",
     image:
-      "https://ik.imagekit.io/byifopar1n/utilities/careeredge.png?updatedAt=1749861413800",
+      "/edge-banner.jpeg",
     href: "/events/career-edge",
   },
   {
