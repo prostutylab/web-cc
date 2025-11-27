@@ -113,7 +113,7 @@ export function StepTwoForm({
           {/* Data Segment */}
           <button
             type="button"
-            // onClick={() => onChange("segment", "data")}
+            // onClick={() => onChange("segment", "data")}  
             className={`p-4 rounded-lg border-2 opacity-70 transition-all cursor-pointer flex flex-col items-center gap-2
     ${
       formData.segment === "data"
@@ -193,9 +193,9 @@ export function StepTwoForm({
         <h3 className="text-lg font-semibold text-foreground mb-4">
           Select Payment Method <span className="text-red-500">*</span>
         </h3>
-        <div className="grid grid-cols-1 xm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3">
           {/* Cash Payment */}
-          <button
+          {/* <button
             type="button"
             onClick={() => onChange("paymentMethod", "Cash")}
             className={`p-4 rounded-lg border-2 transition-all cursor-pointer ${
@@ -213,7 +213,7 @@ export function StepTwoForm({
                 Will be collected at Booth
               </p>
             </div>
-          </button>
+          </button> */}
 
           {/* Bkash Payment */}
           <button
