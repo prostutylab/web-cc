@@ -107,18 +107,18 @@ export function StepTwoForm({
           Select Your Segment <span className="text-red-500">*</span>
         </h3>
         <h3 className="text-sm font-semibold text-red-600 mb-4">
-          NOTE: You are eligible to attend only one segment. 
+          NOTE: You are eligible to attend only one segment.
         </h3>
         <div className="grid grid-cols-1 xm:grid-cols-2 gap-3">
           {/* Data Segment */}
           <button
             type="button"
-            onClick={() => onChange("segment", "data")}
-            className={`p-4 rounded-lg border-2 transition-all cursor-pointer flex flex-col items-center gap-2
+            // onClick={() => onChange("segment", "data")}
+            className={`p-4 rounded-lg border-2 opacity-70 transition-all cursor-pointer flex flex-col items-center gap-2
     ${
       formData.segment === "data"
         ? "border-primary bg-primary text-white" // ← text becomes white here
-        : "border-border bg-background text-foreground hover:border-primary"
+        : "border-gray-400 bg-background text-foreground"
     }`}
           >
             {/* Title */}
@@ -126,6 +126,9 @@ export function StepTwoForm({
 
             {/* Subtitle */}
             <p className="text-xs opacity-70 -mt-2">Excel & SQL Skills</p>
+            <h3 className="text-sm font-semibold text-red-600 mb-4">
+              Seats Filled.
+            </h3>
 
             {/* Icons Row */}
             <div className="flex items-center gap-3 my-2">
