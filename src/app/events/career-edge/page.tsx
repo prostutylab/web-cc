@@ -1,9 +1,8 @@
-import Link from "next/link";
+// import Link from "next/link";
 import {
   Calendar,
   BookOpen,
   Target,
-  ArrowRight,
   Zap,
   Mountain,
   Code,
@@ -36,14 +35,14 @@ export default function CareerEdgePage() {
             Five days to elevate your potential
           </p>
         </div>
-        <div className="flex flex-col mt-10 sm:flex-row items-center gap-4 justify-center">
+        {/* <div className="flex flex-col mt-10 sm:flex-row items-center gap-4 justify-center">
           <Link
             href="/events/career-edge/register"
             className="inline-flex w-auto max-w-max bg-white text-[#0b2630] px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300"
           >
             Register Now <ArrowRight className="w-5 h-5 ml-2" />
           </Link>
-        </div>
+        </div> */}
       </section>
 
       {/* Event Banner */}
@@ -421,14 +420,14 @@ export default function CareerEdgePage() {
             professional excellence. Master industry-relevant skills, compete in
             exciting challenges, and win amazing prizes.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          {/* <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/events/career-edge/register"
               className="bg-white text-[#0b2630] px-8 w-fit py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300 inline-flex items-center justify-center"
             >
               Register Now <ArrowRight className="w-5 h-5 ml-2" />
             </Link>
-          </div>
+          </div> */}
         </div>
       </section>
     </div>
