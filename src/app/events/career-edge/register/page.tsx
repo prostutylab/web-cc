@@ -41,7 +41,7 @@ export default function RegisterPage() {
     paymentMethod: "",
     coupon: "",
   });
-  const registrationClosed = false;
+  const registrationClosed = true;
   const router = useRouter();
   const [errors, setErrors] = useState<FormErrors>({});
 
