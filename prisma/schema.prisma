@@ -104,3 +104,23 @@ enum CouponType {
   percentage
   amount
 }
+
+model BoardInRegistration {
+  id                              String   @id @default(uuid())
+  name                            String
+  email                           String
+  department                      String
+  batch                           String
+  universityId                    String
+  whyJoinClub                     String   @db.Text
+  interestedCluster               String
+  whyInterestedCluster            String   @db.Text
+  strengthsWeaknesses             String   @db.Text
+  movieCharacter                  String
+  softwareSkills                  String[] // Array of selected skills
+  otherSoftwareSkill              String?
+  facebookUrl                     String
+  linkedinUrl                     String?
+  cvUrl                           String?
+  createdAt                       DateTime @default(now())
+}

@@ -49,7 +49,7 @@ const EventsSection = () => {
       {/* Event Image */}
       <div className="relative mt-8">
         <img
-          src="/edge-banner.jpeg"
+          src="/boardin.png"
           alt="Events Banner"
           className="w-full object-cover rounded-lg shadow-lg"
         />
