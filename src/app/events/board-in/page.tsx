@@ -7,10 +7,33 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-export default function BoardInPage() {
+export default async function BoardInPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ success?: string }>;
+}) {
+  const params = await searchParams;
+  const showSuccess = params?.success === "true";
+
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation Header */}
+
+      {/* Success Banner */}
+      {showSuccess && (
+        <div className="pt-6">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
+            <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+              <div className="flex items-center">
+                <CheckCircle className="w-5 h-5 text-green-600 mr-2" />
+                <p className="text-green-800 font-medium">
+                  Registration successful! We have received your application.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Hero Section */}
       <section className="relative py-24 lg:py-32 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/90 to-[#0b2630] text-white">
@@ -26,6 +49,16 @@ export default function BoardInPage() {
           <p className="text-lg sm:text-xl font-medium max-w-3xl mx-auto leading-relaxed text-white/90">
             Your ticket to infinite opportunities
           </p>
+          
+          <div className="mt-8">
+            <Link
+              href="/events/board-in/register"
+              className="inline-flex items-center bg-white text-[#1877f2] px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors duration-300 shadow-lg"
+            >
+              Register Now
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Link>
+          </div>
         </div>
       </section>
 
