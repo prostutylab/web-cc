@@ -559,7 +559,7 @@ export default function BoardInRegisterPage() {
                   className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent ${
                     errors.movieCharacter ? "border-red-500" : "border-gray-300"
                   }`}
-                  placeholder="e.g., The Matrix - Neo"
+                  placeholder="Enter Movie Name"
                 />
                 {errors.movieCharacter && (
                   <p className="mt-1 text-sm text-red-600">{errors.movieCharacter}</p>

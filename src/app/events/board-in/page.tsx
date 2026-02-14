@@ -52,7 +52,7 @@ export default async function BoardInPage({
           
           <div className="mt-8">
             <Link
-              href="/events/board-in/register"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdEdwIW45d0gOAyoRB6JPb5FwM-jU_KTgeYs8f64LKaARG-DQ/viewform?pli=1"
               className="inline-flex items-center bg-white text-[#1877f2] px-8 py-4 rounded-lg font-bold text-lg hover:bg-gray-100 transition-colors duration-300 shadow-lg"
             >
               Register Now

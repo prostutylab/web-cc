@@ -54,7 +54,7 @@ const EventsSection = () => {
           className="w-full object-cover rounded-lg shadow-lg"
         />
         <Link
-          href="/events/board-in/register"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSdEdwIW45d0gOAyoRB6JPb5FwM-jU_KTgeYs8f64LKaARG-DQ/viewform?pli=1"
           className="absolute right-6 bottom-4 lg:bottom-10 hover:scale-105 transition-all flex gap-2 items-center p-2 text-sm sm:text-lg md:text-xl font-bold text-primary bg-white bg-opacity-80 backdrop-blur-md rounded-full shadow-lg"
         >
           Register Now
