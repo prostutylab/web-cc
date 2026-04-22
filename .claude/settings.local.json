@@ -6,7 +6,23 @@
       "Bash(npx tsc:*)",
       "Bash(npm install:*)",
       "Bash(node -e \"require\\(''framer-motion''\\); console.log\\(''ok''\\)\")",
-      "Bash(node -e \"const fm = require\\(''''framer-motion''''\\); console.log\\(Object.keys\\(fm\\).slice\\(0,5\\)\\)\")"
+      "Bash(node -e \"const fm = require\\(''''framer-motion''''\\); console.log\\(Object.keys\\(fm\\).slice\\(0,5\\)\\)\")",
+      "WebFetch(domain:www.citybank.com.bd)",
+      "WebFetch(domain:www.trustbank.com.bd)",
+      "WebFetch(domain:citybank.com.bd)",
+      "WebFetch(domain:trustbank.com.bd)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code} %{url_effective}\" -L --max-redirs 5 \"https://www.citybank.com.bd\")",
+      "Bash(curl -sk -o /dev/null -w \"%{http_code} %{url_effective}\" -L --max-redirs 5 \"https://trustbank.com.bd\")",
+      "Bash(curl -sk -L --max-redirs 5 \"https://www.trustbank.com.bd\")",
+      "Bash(curl -s --connect-timeout 10 --max-time 20 -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36\" -L \"https://www.citybank.com.bd\")",
+      "Bash(curl -sk -L --max-redirs 5 -o \"E:/Code V2/cc-web/public/affiliations/signature/trust-bank.png\" \"https://www.trustbank.com.bd/sites/default/files/tbl-logo.png\")",
+      "Bash(curl -s --connect-timeout 15 --max-time 30 -A \"Mozilla/5.0 \\(Windows NT 10.0; Win64; x64\\) AppleWebKit/537.36 \\(KHTML, like Gecko\\) Chrome/120.0.0.0 Safari/537.36\" -H \"Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8\" -H \"Accept-Language: en-US,en;q=0.5\" -L \"https://www.citybank.com.bd\")",
+      "Bash(curl -sv --connect-timeout 15 \"https://www.citybank.com.bd\")",
+      "WebFetch(domain:en.wikipedia.org)",
+      "WebFetch(domain:upload.wikimedia.org)",
+      "Bash(curl -s --connect-timeout 15 --max-time 30 -A \"Mozilla/5.0\" -L \"https://upload.wikimedia.org/wikipedia/en/b/b0/Logo_of_City_Bank_%28Bangladesh%29.svg\" -o \"E:/Code V2/cc-web/public/affiliations/signature/city-bank.svg\")",
+      "Bash(python3 -c \":*)",
+      "Bash(xxd)"
     ]
   }
 }

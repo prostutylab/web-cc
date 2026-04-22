@@ -29,12 +29,16 @@ const cards = [
   },
 ];
 
-// Split heading text into per-character spans for letter-by-letter animation
-const HEADING = "Empowering The Future Leaders";
+// Two fixed lines — guaranteed layout regardless of screen size
+const LINE1 = "Empowering The";
+const LINE2 = "Future Leaders";
 
 const EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
 
-// Letter variants
+// Stagger all characters across both lines sequentially
+const line1Chars = LINE1.replace(/ /g, "").length;
+const line2Chars = LINE2.replace(/ /g, "").length;
+
 const containerVariants = {
   hidden: {},
   visible: {
@@ -55,9 +59,9 @@ const letterVariants = {
   },
 };
 
-// Content that fades in after the heading finishes
-const headingCharCount = HEADING.replace(/ /g, "").length;
-const contentDelay = 0.1 + headingCharCount * 0.045 + 0.2;
+// Content delay based on total character count across both lines
+const totalCharCount = line1Chars + line2Chars;
+const contentDelay = 0.1 + totalCharCount * 0.045 + 0.2;
 
 const contentVariants = {
   hidden: { opacity: 0, y: 18 },
@@ -149,38 +153,44 @@ export default function HeroSection() {
               style={{ backgroundColor: "#4a9eff" }}
             />
             <span className="text-white/70 text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase">
-              One of the largest business clubs in Bangladesh
+              One of the largest Career clubs in Bangladesh
             </span>
           </motion.div>
+          
 
           {/* ── Letter-by-letter heading ── */}
           <motion.h1
-            className="text-[clamp(2.4rem,6vw,5rem)] font-extrabold uppercase tracking-tight leading-[1.05] mb-4 sm:mb-5 text-white"
+            className="font-extrabold uppercase tracking-tight leading-[1.1] mb-4 sm:mb-5 text-white text-center text-[9.5vw] sm:text-[clamp(1rem,5.8vw,5rem)]"
+            style={{ perspective: "600px" }}
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            style={{ perspective: "600px" }}
-            aria-label={HEADING}
+            aria-label={`${LINE1} ${LINE2}`}
           >
-            {HEADING.split("").map((char, i) =>
-              char === " " ? (
-                <span key={i} aria-hidden="true">
-                  {i === 14 ? (
-                    // Space between "The" and "Future" — line break on sm+
-                    <><span className="hidden sm:inline"><br /></span><span className="sm:hidden">&nbsp;</span></>
-                  ) : "\u00A0"}
-                </span>
-              ) : (
-                <motion.span
-                  key={i}
-                  variants={letterVariants}
-                  style={{ display: "inline-block" }}
-                  aria-hidden="true"
-                >
-                  {char}
-                </motion.span>
-              )
-            )}
+            {/* Line 1 — never wraps */}
+            <div aria-hidden="true" className="block whitespace-nowrap">
+              {LINE1.split("").map((char, i) =>
+                char === " " ? (
+                  <span key={i}>&nbsp;</span>
+                ) : (
+                  <motion.span key={i} variants={letterVariants} style={{ display: "inline-block" }}>
+                    {char}
+                  </motion.span>
+                )
+              )}
+            </div>
+            {/* Line 2 — never wraps */}
+            <div aria-hidden="true" className="block whitespace-nowrap">
+              {LINE2.split("").map((char, i) =>
+                char === " " ? (
+                  <span key={i}>&nbsp;</span>
+                ) : (
+                  <motion.span key={i} variants={letterVariants} style={{ display: "inline-block" }}>
+                    {char}
+                  </motion.span>
+                )
+              )}
+            </div>
           </motion.h1>
 
           {/* Subheading */}
