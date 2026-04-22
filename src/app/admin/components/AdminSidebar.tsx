@@ -7,12 +7,12 @@ import { createClient } from "@/utils/supabase/client";
 import { useRouter } from "next/navigation";
 
 const navItems = [
-  { name: "Dashboard", href: "/admin", icon: "📊" },
-  { name: "Members", href: "/admin/members", icon: "👥" },
-  { name: "Registrations", href: "/admin/registrations", icon: "📝" },
-  { name: "Board-In", href: "/admin/boardin", icon: "🎯" },
-  { name: "Jobs", href: "/admin/jobs", icon: "💼" },
-  { name: "Coupons", href: "/admin/coupons", icon: "🎟️" },
+  { name: "Dashboard", href: "/admin" },
+  { name: "Members", href: "/admin/members" },
+  { name: "Registrations", href: "/admin/registrations" },
+  { name: "Board-In", href: "/admin/boardin" },
+  { name: "Jobs", href: "/admin/jobs" },
+  { name: "Coupons", href: "/admin/coupons" },
 ];
 
 export default function AdminSidebar() {

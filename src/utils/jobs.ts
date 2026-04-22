@@ -1,4 +1,4 @@
-export const updateTextOfJobWorkMode = (workMode: string) => {
+export const formatWorkMode = (workMode: string): string => {
   switch (workMode) {
     case "onsite":
       return "On-Site";
@@ -10,7 +10,8 @@ export const updateTextOfJobWorkMode = (workMode: string) => {
       return workMode;
   }
 };
-export const updateTextOfJobType = (type: string) => {
+
+export const formatJobType = (type: string): string => {
   switch (type) {
     case "full_time":
       return "Full Time";

@@ -4,7 +4,6 @@ import prisma from "../../../lib/prisma";
 export async function POST(request: NextRequest) {
   try {
     const { code } = await request.json();
-    console.log(code);
 
     if (!code || !code.trim()) {
       return NextResponse.json(

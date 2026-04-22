@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find /e/Code V2/cc-web -type d -not -path */node_modules/* -not -path */.next/* -not -path */.git/*)",
+      "Bash(wc -l /e/Code V2/cc-web/src/**/*.tsx /e/Code V2/cc-web/src/**/*.ts)",
+      "Bash(npx tsc:*)",
+      "Bash(npm install:*)",
+      "Bash(node -e \"require\\(''framer-motion''\\); console.log\\(''ok''\\)\")",
+      "Bash(node -e \"const fm = require\\(''''framer-motion''''\\); console.log\\(Object.keys\\(fm\\).slice\\(0,5\\)\\)\")"
+    ]
+  }
+}

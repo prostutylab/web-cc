@@ -3,34 +3,10 @@
 import MemberCard from "@/components/MemberCard";
 import LoadingContent from "@/components/MembersLoadingContent";
 import Pagination from "@/components/Pagination";
+import { Member, MembersApiResponse } from "@/types";
 import { sortMembersByDesignation } from "@/utils/members";
-import { useCallback, useEffect, useState } from "react";
-
-export interface Member {
-  id: string;
-  name: string;
-  designation: string | null;
-  facebookUrl: string;
-  linkedinUrl: string;
-  imageUrl: string;
-  createdAt: string;
-  status: "current" | "alumni";
-  panel:
-    | "executive"
-    | "sub_executive"
-    | "executive_member"
-    | "general_member"
-    | "advisory";
-}
-
-interface ApiResponse {
-  members: Member[];
-  total: number;
-  page: number;
-  totalPages: number;
-  hasNextPage: boolean;
-  hasPrevPage: boolean;
-}
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 
 interface ApiParams {
   page?: number;
@@ -40,7 +16,7 @@ interface ApiParams {
 
 const fetchMembers = async (
   params: ApiParams = {}
-): Promise<ApiResponse | undefined> => {
+): Promise<MembersApiResponse | undefined> => {
   const { page = 1, limit = 12, panel = "all" } = params;
 
   // Build query parameters
@@ -82,6 +58,17 @@ const fetchMembers = async (
   }
 };
 
+const EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, delay: i * 0.05, ease: EASE },
+  }),
+};
+
 const MembersPage = () => {
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
@@ -90,6 +77,9 @@ const MembersPage = () => {
   const [hasNextPage, setHasNextPage] = useState(false);
   const [hasPrevPage, setHasPrevPage] = useState(false);
   const [selectedPanel, setSelectedPanel] = useState("all");
+
+  const heroRef = useRef<HTMLDivElement>(null);
+  const heroInView = useInView(heroRef, { once: true });
 
   const loadMembers = useCallback(async (page = 1, panel = "all") => {
     setLoading(true);
@@ -141,20 +131,38 @@ const MembersPage = () => {
   ];
   return (
     <>
-      <section className="relative py-24 lg:py-32 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/90 to-[#0b2630] text-white">
+      <section
+        ref={heroRef}
+        className="relative py-24 lg:py-32 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/90 to-[#0b2630] text-white"
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6">
+          <motion.h1
+            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6"
+            initial={{ opacity: 0, y: 24 }}
+            animate={heroInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, ease: [0.22, 0.61, 0.36, 1] }}
+          >
             Our Members
-          </h1>
+          </motion.h1>
 
-          <div className="inline-flex items-center justify-center mb-6">
+          <motion.div
+            className="inline-flex items-center justify-center mb-6"
+            initial={{ opacity: 0, scaleX: 0 }}
+            animate={heroInView ? { opacity: 1, scaleX: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 0.61, 0.36, 1] }}
+          >
             <span className="block w-20 h-1 rounded-full bg-white/60"></span>
-          </div>
+          </motion.div>
 
-          <p className="text-lg sm:text-xl font-medium max-w-3xl mx-auto leading-relaxed text-white/90">
+          <motion.p
+            className="text-lg sm:text-xl font-medium max-w-3xl mx-auto leading-relaxed text-white/90"
+            initial={{ opacity: 0, y: 16 }}
+            animate={heroInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
+          >
             Meet our talented and dedicated team members who work tirelessly to
             achieve the Career Club&apos;s goals successfully.
-          </p>
+          </motion.p>
         </div>
       </section>
 
@@ -184,8 +192,16 @@ const MembersPage = () => {
             <>
               {/* Members Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8 mb-12">
-                {members.map((member) => (
-                  <MemberCard key={member.id} member={member} />
+                {members.map((member, i) => (
+                  <motion.div
+                    key={member.id}
+                    variants={cardVariants}
+                    initial="hidden"
+                    animate="visible"
+                    custom={i}
+                  >
+                      <MemberCard member={member} />
+                  </motion.div>
                 ))}
               </div>
 

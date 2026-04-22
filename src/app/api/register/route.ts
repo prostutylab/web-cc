@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import prisma from "../../../lib/prisma";
+import prisma from "@/lib/prisma";
 
 export async function POST(request: NextRequest) {
   try {
@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
         reference,
         transactionId: transactionId || null,
         paymentNumber: paymentNumber || null,
-        verified: paymentMethod === "Cash" ? false : false,
+        verified: false,
       },
     });
 

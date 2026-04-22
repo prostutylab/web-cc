@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { updateTextOfJobType, updateTextOfJobWorkMode } from "@/utils/jobs";
+import { formatJobType, formatWorkMode } from "@/utils/jobs";
+import { motion, useInView } from "framer-motion";
 
 interface Job {
   id: string;
@@ -23,14 +24,26 @@ interface JobListProps {
   currentPage: number;
 }
 
+const EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 28 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, delay: i * 0.07, ease: EASE },
+  }),
+};
+
 export default function JobList({
   jobs,
-
   totalPages,
   currentPage,
 }: JobListProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const router = useRouter();
+  const gridRef = useRef<HTMLDivElement>(null);
+  const gridInView = useInView(gridRef, { once: true, margin: "-60px 0px" });
 
   const filteredJobs = useMemo(() => {
     if (!searchTerm) return jobs;
@@ -107,10 +120,17 @@ export default function JobList({
         </div>
 
         {filteredJobs.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {filteredJobs.map((job) => (
-              <div
+          <div
+            ref={gridRef}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12"
+          >
+            {filteredJobs.map((job, i) => (
+              <motion.div
                 key={job.id}
+                variants={cardVariants}
+                initial="hidden"
+                animate={gridInView ? "visible" : "hidden"}
+                custom={i}
                 className="bg-white rounded-2xl flex flex-col justify-between border-2 border-blue-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:border-blue-400"
               >
                 <div className="p-6">
@@ -127,10 +147,10 @@ export default function JobList({
                   <p className="text-gray-600 mb-4">{job.company}</p>
                   <div className="flex gap-2 mb-4">
                     <span className="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                      {updateTextOfJobWorkMode(job.workMode)}
+                      {formatWorkMode(job.workMode)}
                     </span>
                     <span className="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                      {updateTextOfJobType(job.type)}
+                      {formatJobType(job.type)}
                     </span>
                   </div>
                   <div className="mb-4">
@@ -160,7 +180,7 @@ export default function JobList({
                     </div>
                   </div>
                 </Link>
-              </div>
+              </motion.div>
             ))}
           </div>
         ) : (
