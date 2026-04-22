@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Building2, Clock, Target, Users } from "lucide-react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, type Variants } from "framer-motion";
 
 // ── Event date constants ──────────────────────────────────────────────────────
 const EVENT_START = new Date("2026-05-17T00:00:00");
@@ -206,7 +206,7 @@ function StatCard({
   comma: boolean;
   index: number;
   inView: boolean;
-  statVariants: object;
+  statVariants: Variants;
 }) {
   const count = useCountUp(target, 1800, inView);
   const display = comma ? count.toLocaleString("en-US") : String(count);
