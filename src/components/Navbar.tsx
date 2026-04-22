@@ -1,10 +1,10 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
-import Navlink from "./Navlinks";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
 
 const links = [
   { href: "/", text: "Home" },
@@ -15,94 +15,125 @@ const links = [
 ];
 
 const Navbar = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close mobile menu on navigation
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   return (
-    <>
-      <nav className="bg-white fixed top-0 shadow-sm py-2 border-b border-gray-200 w-full z-[500]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            {/* Logo and Brand */}
-            <div className="flex items-center space-x-2">
-              <img
-                src="/favicon.svg"
-                alt="BUP Career Club Logo"
-                className="w-8 h-8 sm:w-10 sm:h-10"
-              />
-              <Link
-                href={"/"}
-                className="text-lg sm:text-xl font-bold text-gray-900"
-              >
-                BUP Career Club
-              </Link>
-            </div>
+    /* pointer-events-none on the wrapper so the transparent area above the card
+       doesn't block clicks on the hero content behind it */
+    <header className="fixed top-0 left-0 right-0 z-[500] flex justify-center px-3 sm:px-5 pt-3 sm:pt-4 pointer-events-none">
+      <div
+        className={`w-full max-w-[1280px] rounded-2xl border pointer-events-auto transition-all duration-300 ${
+          scrolled
+            ? "bg-[#0a1628]/95 backdrop-blur-xl border-white/[0.12] shadow-2xl shadow-black/40"
+            : "bg-[#0a1628]/55 backdrop-blur-md border-white/[0.08]"
+        }`}
+      >
+        {/* ── Main bar ── */}
+        <nav className="flex items-center justify-between px-4 sm:px-6 h-14" style={{ fontFamily: "var(--font-system)" }}>
+          {/* Brand */}
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
+            <Image
+              src="/logo.png"
+              alt="BUP Career Club"
+              width={28}
+              height={28}
+              className="object-contain rounded-sm"
+            />
+            <span className="text-white font-bold text-sm sm:text-[15px] tracking-tight whitespace-nowrap">
+              BUP Career Club
+            </span>
+          </Link>
 
-            {/* Desktop Navigation Links */}
-            <div className="hidden  lg:flex items-center space-x-6 xl:space-x-8">
-              {links.map((link) => (
-                <Navlink
-                  path={pathname}
+          {/* Desktop links */}
+          <div className="hidden lg:flex items-center gap-0.5">
+            {links.map((link) => {
+              const isActive = pathname === link.href;
+              return (
+                <Link
                   key={link.href}
                   href={link.href}
-                  text={link.text}
-                />
-              ))}
-              <Link
-                href={"/jobs"}
-                className=" bg-secondary font-semibold text-white px-3 py-2 xl:px-4 xl:py-2 rounded-full text-xs xl:text-sm cursor-pointer
-             hover:opacity-95 transition-all whitespace-nowrap"
-              >
-                Job Portal
-              </Link>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <div className="lg:hidden">
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="text-gray-700 hover:text-blue-600 p-2"
-              >
-                {mobileMenuOpen ? (
-                  <X className="w-6 h-6" />
-                ) : (
-                  <Menu className="w-6 h-6" />
-                )}
-              </button>
-            </div>
+                  className={`px-3.5 py-1.5 rounded-lg text-[13.5px] font-medium transition-all duration-200 ${
+                    isActive
+                      ? "text-white bg-white/10"
+                      : "text-white/55 hover:text-white hover:bg-white/[0.07]"
+                  }`}
+                >
+                  {link.text}
+                </Link>
+              );
+            })}
           </div>
 
-          {/* Mobile Navigation Menu */}
-          {mobileMenuOpen && (
-            <div className="lg:hidden absolute top-16 left-0 right-0 bg-white border-b border-gray-200 shadow-lg">
-              <div className="px-4 py-4 space-y-3 flex flex-col items-center">
-                {links.map((link) => (
-                  <div
-                    className="w-full justify-center sm:justify-start flex "
-                    key={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <Navlink
-                      path={pathname}
-                      key={link.href}
-                      href={link.href}
-                      text={link.text}
-                    />
-                  </div>
-                ))}
+          {/* Right side */}
+          <div className="flex items-center gap-2">
+            <Link
+              href="/jobs"
+              className="hidden sm:inline-flex items-center text-white text-[13px] font-semibold px-5 py-[7px] rounded-full transition-all duration-200 hover:brightness-110 active:scale-95 whitespace-nowrap"
+              style={{ backgroundColor: "#1e5fe0" }}
+            >
+              Job Portal
+            </Link>
+
+            {/* Hamburger — visible below lg */}
+            <button
+              className="lg:hidden p-1.5 rounded-lg text-white/55 hover:text-white hover:bg-white/[0.07] transition-all"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Toggle navigation menu"
+            >
+              {mobileOpen ? (
+                <X className="w-[18px] h-[18px]" />
+              ) : (
+                <Menu className="w-[18px] h-[18px]" />
+              )}
+            </button>
+          </div>
+        </nav>
+
+        {/* ── Mobile dropdown ── */}
+        {mobileOpen && (
+          <div className="lg:hidden border-t border-white/[0.07] px-3 pt-2 pb-3 flex flex-col gap-0.5" style={{ fontFamily: "var(--font-system)" }}>
+            {links.map((link) => {
+              const isActive = pathname === link.href;
+              return (
                 <Link
-                  href={"/jobs"}
-                  className="w-full text-center  text-white bg-secondary px-4 py-3 rounded-full text-sm font-medium hover:bg-secondary/90 transition-colors mt-2"
+                  key={link.href}
+                  href={link.href}
+                  className={`px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? "text-white bg-white/10"
+                      : "text-white/60 hover:text-white hover:bg-white/[0.07]"
+                  }`}
+                  onClick={() => setMobileOpen(false)}
                 >
-                  Jobs
+                  {link.text}
                 </Link>
-              </div>
-            </div>
-          )}
-        </div>
-      </nav>
-      <div className="h-20"></div>
-    </>
+              );
+            })}
+            <Link
+              href="/jobs"
+              className="mt-2 text-center text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-200 hover:brightness-110 active:scale-95"
+              style={{ backgroundColor: "#1e5fe0" }}
+              onClick={() => setMobileOpen(false)}
+            >
+              Job Portal
+            </Link>
+          </div>
+        )}
+      </div>
+    </header>
   );
 };
 

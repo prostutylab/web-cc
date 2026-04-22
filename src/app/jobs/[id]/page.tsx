@@ -1,9 +1,32 @@
-import { updateTextOfJobType, updateTextOfJobWorkMode } from "@/utils/jobs";
+import { formatJobType, formatWorkMode } from "@/utils/jobs";
 import Link from "next/link";
 import CopyRecruiterEmail from "@/components/CopyRecruiterEmail"; // Adjust path as needed
+import prisma from "@/lib/prisma";
+import FadeIn from "@/components/FadeIn";
 
 export type JobType = "full_time" | "part_time" | "internship" | "contract";
 export type WorkMode = "remote" | "hybrid" | "onsite";
+
+function parseJsonField(value: string | null | undefined): string[] {
+  if (!value) return [];
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function getJobById(id: string) {
+  const job = await prisma.job.findUnique({ where: { id } });
+  if (!job) return null;
+  return {
+    ...job,
+    skills: parseJsonField(job.skills),
+    responsibilities: parseJsonField(job.responsibilities),
+    requirements: parseJsonField(job.requirements),
+  };
+}
 
 export const generateMetadata = async ({
   params,
@@ -25,19 +48,6 @@ export const generateMetadata = async ({
     description: job.description,
   };
 };
-
-async function getJobById(id: string) {
-  const res = await fetch(
-    `${process.env.NEXT_PUBLIC_SERVER_URL}/api/jobs/${id}`,
-    {
-      next: { revalidate: 0 },
-    }
-  );
-
-  if (!res.ok) return null;
-
-  return res.json();
-}
 
 export default async function JobDetailPage({
   params,
@@ -86,6 +96,7 @@ export default async function JobDetailPage({
         </Link>
 
         {/* First Card - Job Summary */}
+        <FadeIn direction="up">
         <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
           <div className="flex items-center">
             <div className="w-32 bg-gray-900 text-white rounded-lg flex items-center justify-center font-bold text-2xl">
@@ -134,7 +145,7 @@ export default async function JobDetailPage({
                     clipRule="evenodd"
                   />
                 </svg>
-                {updateTextOfJobWorkMode(job.workMode)}
+                {formatWorkMode(job.workMode)}
               </span>
               <span className="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
                 <svg
@@ -148,13 +159,15 @@ export default async function JobDetailPage({
                     clipRule="evenodd"
                   />
                 </svg>
-                {updateTextOfJobType(job.type)}
+                {formatJobType(job.type)}
               </span>
             </div>
           </div>
         </div>
+        </FadeIn>
 
         {/* Second Card - Responsibilities, Requirements, Skills */}
+        <FadeIn direction="up" delay={0.1}>
         <div className="bg-white rounded-xl shadow-lg p-8">
           {job.responsibilities?.length > 0 && (
             <section className="mb-8">
@@ -220,6 +233,7 @@ export default async function JobDetailPage({
             )}
           </div>
         </div>
+        </FadeIn>
       </div>
     </div>
   );

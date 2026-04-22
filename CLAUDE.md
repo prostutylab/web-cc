@@ -1,0 +1,317 @@
+# BUP Career Club — Codebase Guide for Claude
+
+This file is the authoritative reference for every Claude session working in this repo.
+Read it fully before making any changes.
+
+---
+
+## 1. Project Overview
+
+**BUP Career Club** is the official website of Bangladesh University of Professionals' Career Club.
+It is a public-facing marketing + admin portal that:
+- Showcases club events, members, and alumni
+- Publishes job listings sourced from an external server
+- Accepts event registrations and Board-In (membership) applications
+- Provides a protected admin panel for content management
+
+**Live domain:** `https://bupcareerclub.com`
+
+---
+
+## 2. Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 16 — App Router |
+| Language | TypeScript (strict mode) |
+| Styling | Tailwind CSS v4 (PostCSS, no config file) |
+| ORM | Prisma 7 with `@prisma/adapter-pg` (PostgreSQL) |
+| Auth | Supabase Auth via `@supabase/ssr` |
+| Image CDN | ImageKit (`ik.imagekit.io/byifopar1n/...`) |
+| Icons | `lucide-react` + `react-icons/fa6` |
+| Package manager | npm |
+
+---
+
+## 3. Repository Structure
+
+```
+cc-web/
+├── prisma/
+│   ├── schema.prisma          # DB models: Member, Job, Registration, Coupon, BoardInRegistration
+│   └── migrations/
+├── public/
+│   ├── affiliations/          # Partner logos (SVG/PNG)
+│   │   └── signature/         # bmtf.png, fit-elegance.png, study-in.png
+│   ├── homepage/              # cc-image.jpg, hero.png
+│   └── logo.png, favicon.svg
+├── src/
+│   ├── app/                   # Next.js App Router
+│   │   ├── layout.tsx         # Root layout — Navbar + Footer (no Navbar on "/")
+│   │   ├── globals.css        # ⚑ DESIGN SYSTEM — single source of truth
+│   │   ├── page.tsx           # Homepage: HeroSection + EventsSection + Affiliation
+│   │   ├── api/
+│   │   │   ├── members/       # GET — paginated, filterable member list
+│   │   │   ├── alumni/        # GET — paginated alumni
+│   │   │   ├── register/      # POST — event registration
+│   │   │   ├── validate-coupon/ # POST — coupon code lookup
+│   │   │   └── boardin/       # POST /register, POST /upload-cv
+│   │   ├── admin/             # Protected admin panel (Supabase auth gate)
+│   │   ├── events/            # career-fest, career-edge, board-in, mic
+│   │   ├── jobs/              # Job listings + detail pages
+│   │   ├── members/           # Public members page
+│   │   ├── alumni/            # Public alumni page
+│   │   └── about/
+│   ├── components/            # Shared/reusable components
+│   │   ├── Navbar.tsx         # ⚑ Floating dark glass navbar — returns null on "/" (hero has own)
+│   │   ├── Footer.tsx
+│   │   ├── MemberCard.tsx
+│   │   ├── EventCard.tsx
+│   │   ├── JobList.tsx
+│   │   ├── Pagination.tsx
+│   │   ├── ScrollingRow.tsx   # Infinite scroll animation row
+│   │   ├── LogoCard.tsx       # Logo card inside ScrollingRow
+│   │   ├── InputField.tsx
+│   │   └── MembersPage.tsx    # Client component for /members
+│   ├── sections/
+│   │   ├── home/
+│   │   │   ├── hero.tsx       # Full-screen dark hero with embedded navbar + cards
+│   │   │   ├── events.tsx     # Homepage events section
+│   │   │   └── affiliation.tsx # Signature partners + scrolling partner logos
+│   │   └── fests/             # Per-event page sections (career-fest, career-edge, etc.)
+│   ├── lib/
+│   │   ├── prisma.ts          # Prisma singleton with PrismaPg adapter
+│   │   └── members.ts         # getDesignationPriority, getPanelPriority (source of truth)
+│   ├── utils/
+│   │   ├── members.ts         # sortMembersByDesignation (imports from lib/members)
+│   │   ├── jobs.ts            # formatWorkMode, formatJobType
+│   │   └── supabase/          # client.ts, server.ts, admin.ts, middleware.ts
+│   ├── types/
+│   │   └── index.ts           # Shared: Member, MembersApiResponse
+│   └── generated/
+│       └── prisma/            # Auto-generated Prisma client — DO NOT EDIT
+├── CLAUDE.md                  # This file
+├── next.config.ts
+├── prisma.config.ts
+└── middleware.ts              # Supabase session refresh + admin route protection
+```
+
+---
+
+## 4. Design System
+
+**`src/app/globals.css` is the single source of truth.** Never hard-code raw hex values or arbitrary CSS outside of it unless you have a specific reason.
+
+### 4.1 Fonts
+
+| Variable / Class | Font | Use |
+|---|---|---|
+| `font-sans` (default) | Geist | Body text, UI labels, nav, captions |
+| `font-heading` / applied to h1–h6 | Montserrat | All headings, card titles, section titles |
+| `font-display` (CSS class) | Raleway | Hero display text, large decorative headings |
+
+**Rule:** Never import or reference any font not in this list.
+
+### 4.2 Color Tokens
+
+| Token | Value | Usage |
+|---|---|---|
+| `--primary` / `text-primary` / `bg-primary` | `#1877f2` | Buttons, links, accents |
+| `--primary-hover` / `bg-primary-hover` | `#1456c4` | Hover state for primary |
+| `--primary-light` | `#4a9eff` | Light accents, dark-section borders |
+| `--secondary` / `bg-secondary` | `#0b2630` | Dark backgrounds, secondary buttons |
+| `--secondary-light` | `#0d2040` | Hero background base |
+| `--surface` | `#ffffff` | Cards, panels |
+| `--surface-muted` | `#f8fafc` | Alternate row backgrounds |
+| `--surface-subtle` | `#f1f5f9` | Light section backgrounds |
+| `--text-heading` / `text-heading` | `#0f172a` | All h1–h6 text |
+| `--text-body` / `text-body` | `#334155` | Body paragraphs |
+| `--text-muted` / `text-muted` | `#64748b` | Secondary descriptions |
+| `--text-subtle` / `text-subtle` | `#94a3b8` | Placeholder, disabled |
+| `--border` | `#e2e8f0` | Default borders |
+| `--success` | `#16a34a` | Success states |
+| `--error` | `#dc2626` | Error states |
+| `--warning` | `#d97706` | Warning states |
+
+### 4.3 Shadows
+
+Use CSS variable shadows, not raw Tailwind `shadow-*`:
+
+| Variable | Use case |
+|---|---|
+| `var(--shadow-sm)` | Card at rest |
+| `var(--shadow-md)` | Card hover / elevated |
+| `var(--shadow-lg)` | Modals, dropdowns |
+| `var(--shadow-xl)` | Hero cards, popovers |
+| `var(--shadow-primary)` | Blue-glowing primary emphasis |
+
+### 4.4 Radii
+
+| Variable | px | Use |
+|---|---|---|
+| `--radius-sm` | 6px | Badges, tags |
+| `--radius-md` | 10px | Inputs, small cards |
+| `--radius-lg` | 14px | Standard cards |
+| `--radius-xl` | 20px | Featured cards, sections |
+| `--radius-2xl` | 28px | Hero cards, large containers |
+| `--radius-full` | 9999px | Pills, avatars |
+
+### 4.5 Transitions
+
+| Variable | Duration | Use |
+|---|---|---|
+| `--transition-fast` | 150ms ease | Hover color changes |
+| `--transition-base` | 250ms ease | Layout shifts, transforms |
+| `--transition-slow` | 350ms ease | Page transitions |
+
+### 4.6 Utility Classes
+
+Defined in globals.css. Use these in components:
+
+- `.section` — `py-[5rem] lg:py-[7rem]`
+- `.container-content` — `max-w-[1280px] mx-auto px-4 sm:px-8`
+- `.section-label` — small uppercase eyebrow label (Geist, 11px, primary color)
+- `.card` — standard white card with border + hover lift
+- `.card-glass` — frosted glass card for dark sections
+- `.btn-primary` — primary pill button
+- `.btn-outline` — outlined pill button
+
+---
+
+## 5. Key Architecture Decisions
+
+### Navbar
+- The global `Navbar` component (in layout.tsx) **returns `null` when `pathname === "/"`**.
+- The homepage hero section (`src/sections/home/hero.tsx`) contains its own embedded dark navbar.
+- All other pages use the global floating dark glass navbar.
+
+### Auth
+- **Supabase Auth** protects `/admin/*` routes via `middleware.ts`.
+- Use `createClient()` from `@/utils/supabase/server` in Server Components.
+- Use `createClient()` from `@/utils/supabase/client` in Client Components.
+
+### Data Fetching
+- Admin pages fetch directly from Prisma (Server Components — no API round-trip).
+- Public pages fetch from API routes (`/api/members`, `/api/alumni`).
+- Jobs come from an external server at `cc-web-server.onrender.com`.
+
+### Member Sorting
+- `getDesignationPriority` and `getPanelPriority` live in `src/lib/members.ts` — this is the canonical source.
+- `src/utils/members.ts` imports from lib and exposes `sortMembersByDesignation` for client use.
+- Never duplicate these functions.
+
+### Types
+- Shared `Member` and `MembersApiResponse` types live in `src/types/index.ts`.
+- Import from there — not from `MembersPage.tsx` or `alumni/page.tsx`.
+
+---
+
+## 6. Database Schema (Prisma)
+
+### Models
+
+**Member**
+```
+id, name, designation?, facebookUrl, linkedinUrl, imageUrl,
+batch, createdAt, status (current|alumni), panel (executive|sub_executive|executive_member|general_member|advisory)
+```
+
+**Job**
+```
+id, company, position, location, type (full_time|part_time|internship|contract),
+salary, vacancy, workMode (remote|hybrid|onsite), description, responsibilities,
+requirements, skills, recruitingUrl, recruiterMail, companyImage, Timestamp
+```
+
+**Registration**
+```
+id, fullName, email, phone, institution, departmenet (⚠ typo in DB — do not "fix"),
+segment (data|creative), paymentMethod, amount, coupon?, reference?,
+transactionId?, paymentNumber?, verified (default false), createdAt
+```
+
+**Coupon**
+```
+id, code (unique, uppercase), discount, type (percentage|amount)
+```
+
+**BoardInRegistration**
+```
+id, name, email, department, batch, universityId, whyJoinClub,
+interestedCluster, whyInterestedCluster, strengthsWeaknesses,
+movieCharacter, softwareSkills (String[]), facebookUrl, linkedinUrl, cvUrl
+```
+
+### ⚠ Known Schema Issues (do not fix without a migration)
+- `departmenet` is a typo for `department` in the Registration model — it is in production, leave it.
+- `Timestamp` field on Job uses PascalCase (inconsistent with other models).
+
+---
+
+## 7. API Routes
+
+| Route | Method | Auth | Description |
+|---|---|---|---|
+| `/api/members` | GET | None | Paginated members. Params: `page`, `limit`, `status`, `panel`, `batch` |
+| `/api/alumni` | GET | None | Paginated alumni. Params: `page`, `limit`, `batch` |
+| `/api/register` | POST | None | Create Registration record |
+| `/api/validate-coupon` | POST | None | Validate coupon code |
+| `/api/boardin/register` | POST | None | Create BoardInRegistration |
+| `/api/boardin/upload-cv` | POST | None | Upload CV file |
+
+---
+
+## 8. Environment Variables
+
+Required in `.env`:
+```
+DATABASE_URL          # Neon PostgreSQL connection string (use pooled URL)
+NEXT_PUBLIC_SUPABASE_URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY
+SUPABASE_SERVICE_ROLE_KEY   # Server-only — never expose to client
+```
+
+---
+
+## 9. Conventions
+
+### File naming
+- Components: `PascalCase.tsx`
+- Pages: `page.tsx`, `layout.tsx` (Next.js convention)
+- Utilities: `camelCase.ts`
+- Sections: `camelCase.tsx` inside `sections/`
+
+### Import paths
+- Always use `@/` alias. Never use relative `../../../`.
+
+### Tailwind
+- Use design token utilities (`text-primary`, `bg-secondary`, `font-heading`) before raw Tailwind classes.
+- Use `clamp()` for responsive font sizes when the value needs to scale fluidly: `text-[clamp(2rem,5vw,4rem)]`.
+- Max content width is always `max-w-[1280px]` (matches `--container-max`).
+
+### Images
+- Use plain `<img>` tags for background/decorative images.
+- Use `next/image` (`<Image>`) only when you need Next.js optimization (e.g., member photos, logos).
+- ImageKit CDN is used for event images.
+
+### Server vs Client Components
+- Default to Server Components.
+- Add `"use client"` only when you need: `useState`, `useEffect`, `useRef`, event handlers, or browser APIs.
+
+---
+
+## 10. Common Gotchas
+
+1. **Navbar is null on homepage** — The global Navbar returns null on `/`. If you add a new page that should share the global navbar, it works automatically. Only `/` has a custom embedded nav.
+
+2. **`departmenet` typo** — Registration.departmenet is a real column in production PostgreSQL. Do not rename it without a Prisma migration.
+
+3. **Prisma adapter** — Uses `PrismaPg` from `@prisma/adapter-pg` with `{ connectionString }`. Do not switch to the standard Prisma client without the adapter.
+
+4. **Supabase PKCE flow** — Auth uses PKCE (SSR-safe). Never use the old Supabase JS v1 client.
+
+5. **Admin layout** — `/admin` is wrapped in its own layout (`app/admin/layout.tsx`) that includes `AdminSidebar`. Auth check is in middleware, not on individual pages.
+
+6. **ScrollingRow** — Requires exactly 3 copies of the logos array to achieve a seamless infinite loop. Do not reduce to 2.
+
+7. **Tailwind v4** — There is no `tailwind.config.js`. All theme configuration lives in `@theme {}` inside `globals.css`.

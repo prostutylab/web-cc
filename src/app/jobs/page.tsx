@@ -1,5 +1,5 @@
-// app/career/page.tsx
 import JobList from "@/components/JobList";
+import prisma from "@/lib/prisma";
 
 export const metadata = {
   title: "Career Opportunities",
@@ -7,25 +7,36 @@ export const metadata = {
     "Explore the latest job openings and career opportunities at BUP Career Club.",
 };
 
-async function getJobs(page: number = 1, limit: number = 12) {
+function parseJsonField(value: string | null | undefined): string[] {
+  if (!value) return [];
   try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_SERVER_URL}/api/jobs?page=${page}&limit=${limit}`,
-      {
-        next: { revalidate: 0 }, // disables caching
-      }
-    );
-
-    if (!res.ok) {
-      throw new Error(`Failed to fetch jobs: ${res.status} ${res.statusText}`);
-    }
-
-    const data = await res.json();
-    return data;
-  } catch (error) {
-    console.error("Error in getJobs:", error);
-    throw error; // rethrow so the calling function knows
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
   }
+}
+
+async function getJobs(page: number = 1, limit: number = 12) {
+  const [jobs, total] = await Promise.all([
+    prisma.job.findMany({
+      orderBy: { Timestamp: "desc" },
+      skip: (page - 1) * limit,
+      take: limit,
+    }),
+    prisma.job.count(),
+  ]);
+
+  return {
+    jobs: jobs.map((job) => ({
+      ...job,
+      skills: parseJsonField(job.skills),
+      responsibilities: parseJsonField(job.responsibilities),
+      requirements: parseJsonField(job.requirements),
+    })),
+    total,
+    totalPages: Math.ceil(total / limit),
+  };
 }
 
 export default async function CareerPage({
@@ -35,11 +46,11 @@ export default async function CareerPage({
 }) {
   const { page } = await searchParams;
   const currentPage = parseInt(page || "1", 10);
-  const { jobs, totalPages } = await getJobs(currentPage);
+  const { jobs, total, totalPages } = await getJobs(currentPage);
 
   return (
     <JobList
-      total={jobs.total}
+      total={total}
       jobs={jobs}
       currentPage={currentPage}
       totalPages={totalPages}
