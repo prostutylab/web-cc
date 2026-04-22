@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Building2, Clock, Target, Users } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 
@@ -42,10 +42,30 @@ function pad(n: number) {
 
 // ── Stat card data ─────────────────────────────────────────────────────────────
 const stats = [
-  { icon: Building2, value: "40+",   label: "Companies"     },
-  { icon: Users,     value: "5,000", label: "Students"      },
-  { icon: Target,    value: "350+",  label: "Opportunities" },
+  { icon: Building2, target: 40,   suffix: "+", label: "Companies",     comma: false },
+  { icon: Users,     target: 5000, suffix: "",  label: "Students",      comma: true  },
+  { icon: Target,    target: 350,  suffix: "+", label: "Opportunities", comma: false },
 ];
+
+// ── Count-up hook ──────────────────────────────────────────────────────────────
+function useCountUp(target: number, duration: number, start: boolean) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!start) return;
+    let raf: number;
+    let startTime: number | null = null;
+    const step = (ts: number) => {
+      if (!startTime) startTime = ts;
+      const progress = Math.min((ts - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+      setCount(Math.round(eased * target));
+      if (progress < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [start, target, duration]);
+  return count;
+}
 
 // ── Component ─────────────────────────────────────────────────────────────────
 export default function UpcomingEvent() {
@@ -152,42 +172,62 @@ export default function UpcomingEvent() {
             Fest 2025 at a Glance
           </motion.p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {stats.map(({ icon: Icon, value, label }, i) => (
-              <motion.div
-                key={label}
-                className="flex flex-col items-center gap-3 rounded-2xl bg-white px-6 py-8"
-                style={{
-                  border: "1px solid var(--border)",
-                  boxShadow: "var(--shadow-sm)",
-                }}
-                variants={statVariants}
-                initial="hidden"
-                animate={statsInView ? "visible" : "hidden"}
-                custom={i}
-              >
-                <Icon
-                  className="w-7 h-7"
-                  style={{ color: "#2196F3" }}
-                  strokeWidth={1.75}
-                />
-                <span
-                  className="text-3xl md:text-4xl font-extrabold"
-                  style={{ color: "#0A2463" }}
-                >
-                  {value}
-                </span>
-                <span
-                  className="text-sm font-medium"
-                  style={{ color: "var(--text-muted)" }}
-                >
-                  {label}
-                </span>
-              </motion.div>
+            {stats.map((stat, i) => (
+              <StatCard
+                key={stat.label}
+                {...stat}
+                index={i}
+                inView={statsInView}
+                statVariants={statVariants}
+              />
             ))}
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+// ── Stat card ─────────────────────────────────────────────────────────────────
+function StatCard({
+  icon: Icon,
+  target,
+  suffix,
+  label,
+  comma,
+  index,
+  inView,
+  statVariants,
+}: {
+  icon: React.ElementType;
+  target: number;
+  suffix: string;
+  label: string;
+  comma: boolean;
+  index: number;
+  inView: boolean;
+  statVariants: object;
+}) {
+  const count = useCountUp(target, 1800, inView);
+  const display = comma ? count.toLocaleString("en-US") : String(count);
+
+  return (
+    <motion.div
+      className="flex flex-col items-center gap-3 rounded-2xl bg-white px-6 py-8"
+      style={{ border: "1px solid var(--border)", boxShadow: "var(--shadow-sm)" }}
+      variants={statVariants}
+      initial="hidden"
+      animate={inView ? "visible" : "hidden"}
+      custom={index}
+    >
+      <Icon className="w-7 h-7" style={{ color: "#2196F3" }} strokeWidth={1.75} />
+      <span className="text-3xl md:text-4xl font-extrabold" style={{ color: "#0A2463" }}>
+        {display}{suffix}
+      </span>
+      <span className="text-sm font-medium" style={{ color: "var(--text-muted)" }}>
+        {label}
+      </span>
+    </motion.div>
   );
 }
 

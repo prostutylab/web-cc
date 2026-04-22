@@ -84,10 +84,10 @@ function PartnerCard({
       onMouseLeave={() => setHovered(false)}
       onMouseMove={handleMouseMove}
       className={`
-        relative flex flex-col items-center gap-4 rounded-2xl
-        cursor-pointer select-none overflow-hidden
-        transition-all duration-300 ease-out px-10 py-12
-        ${featured ? "px-10 py-12 flex-[1.3] -my-4" : "p-8 flex-1"}
+        relative flex flex-col items-center gap-4 p-8
+        cursor-pointer select-none overflow-hidden rounded-2xl
+        transition-all duration-300 ease-out
+        ${featured ? "flex-[1.3] -my-4" : "flex-1"}
       `}
       style={{
         border: featured ? "1px solid transparent" : "1px solid var(--border)",
@@ -112,17 +112,17 @@ function PartnerCard({
       {hovered && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none transition-opacity duration-300"
+          className="absolute inset-0 pointer-events-none"
           style={{
             background: `radial-gradient(circle at ${pos.x}% ${pos.y}%, rgba(106,165,255,0.10) 0%, transparent 65%)`,
           }}
         />
       )}
 
-      {/* Badge for featured */}
+      {/* Badge */}
       {featured && badge && (
         <span
-          className="absolute top-4 left-1/2 -translate-x-1/2 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full"
+          className="absolute top-4 left-1/2 -translate-x-1/2 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full whitespace-nowrap"
           style={{
             background: "linear-gradient(135deg, #6aa5ff22, #3a77ff22)",
             color: "#3a77ff",
@@ -134,11 +134,12 @@ function PartnerCard({
         </span>
       )}
 
+      {/* Logo */}
       <div
         className={`
           flex items-center justify-center w-full rounded-xl px-4
           transition-transform duration-300
-          ${featured ? "h-44 sm:h-52 mt-4" : "h-36 sm:h-44"}
+          ${featured ? "h-52 mt-8" : "h-44"}
           ${hovered ? "scale-105" : "scale-100"}
         `}
         style={{
@@ -151,7 +152,7 @@ function PartnerCard({
       </div>
 
       <p
-        className={`font-semibold text-center leading-snug ${featured ? "text-base sm:text-lg" : "text-xs sm:text-sm"}`}
+        className={`font-semibold text-center leading-snug ${featured ? "text-lg" : "text-sm"}`}
         style={{ color: "var(--text-heading)" }}
       >
         {label}
@@ -289,9 +290,9 @@ export default function Affiliation() {
   };
 
   const partnerCards = [
-    { src: "/affiliations/signature/fit-elegance.png", alt: "Fit Elegance", label: "Fit Elegance", featured: false, badge:'Partner' },
-    { src: "/affiliations/signature/bmtf.png", alt: "Bangladesh Machine Tools Factory Ltd.", label: "Bangladesh Machine Tools Factory Ltd.", featured: true, badge: "Title Partner" },
-    { src: "/affiliations/signature/study-in.png", alt: "StudyIn", label: "StudyIn", featured: false },
+    { src: "/affiliations/signature/trust-bank.png", alt: "Trust Bank PLC", label: "Trust Bank PLC", featured: false },
+    { src: "/affiliations/signature/city-bank.svg", alt: "The City Bank PLC", label: "The City Bank PLC", featured: true, badge: "Title Sponsor" },
+    { src: "/affiliations/signature/bmtf.png", alt: "Bangladesh Machine Tools Factory Ltd.", label: "Bangladesh Machine Tools Factory Ltd.", featured: false },
   ];
 
   return (
@@ -315,9 +316,57 @@ export default function Affiliation() {
             />
           </FadeIn>
 
+          {/* Shared inView anchor */}
+          <div ref={cardsRef} />
+
+          {/* Mobile — vertical stack, featured first */}
+          <div className="sm:hidden flex flex-col gap-4 max-w-sm mx-auto w-full">
+            {[partnerCards[1], partnerCards[0], partnerCards[2]].map((card, i) => (
+              <motion.div
+                key={card.alt}
+                variants={cardVariants}
+                initial="hidden"
+                animate={cardsInView ? "visible" : "hidden"}
+                custom={i}
+                className="rounded-2xl overflow-hidden"
+                style={{
+                  border: card.featured ? "1px solid transparent" : "1px solid var(--border)",
+                  background: card.featured
+                    ? "linear-gradient(white, white) padding-box, linear-gradient(135deg, #6aa5ff, #3a77ff, #56b0ff) border-box"
+                    : "white",
+                  boxShadow: card.featured
+                    ? "0 8px 24px -4px rgba(58,119,255,0.14)"
+                    : "0 2px 8px -2px rgba(0,0,0,0.06)",
+                }}
+              >
+                {/* Logo */}
+                <div
+                  className="flex items-center justify-center w-full h-36 px-6"
+                  style={{
+                    background: card.featured
+                      ? "linear-gradient(135deg, #f0f6ff, #e8f0ff)"
+                      : "var(--surface-muted, #f8fafc)",
+                  }}
+                >
+                  <img src={card.src} alt={card.alt} className="object-contain max-h-full w-full" />
+                </div>
+
+                {/* Text */}
+                <div className="px-4 py-3 text-center">
+                  <p
+                    className="text-sm font-semibold leading-snug"
+                    style={{ color: "var(--text-heading)" }}
+                  >
+                    {card.label}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Desktop — horizontal row, original design */}
           <div
-            ref={cardsRef}
-            className="flex flex-col sm:flex-row items-stretch justify-center gap-4 sm:gap-6 max-w-4xl mx-auto"
+            className="hidden sm:flex flex-row items-stretch justify-center gap-6 max-w-4xl mx-auto"
           >
             {partnerCards.map((card, i) => (
               <motion.div
