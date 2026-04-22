@@ -30,6 +30,8 @@ const Navbar = () => {
     setMobileOpen(false);
   }, [pathname]);
 
+  if (pathname.startsWith("/admin")) return null;
+
   return (
     /* pointer-events-none on the wrapper so the transparent area above the card
        doesn't block clicks on the hero content behind it */
