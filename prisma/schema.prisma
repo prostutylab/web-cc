@@ -125,6 +125,7 @@ model CvBank {
   fullName        String
   email           String
   phone           String
+  universityId    String
   department      String
   yearOfStudy     String
   batch           String
@@ -134,6 +135,7 @@ model CvBank {
   portfolioUrl    String?
   careerInterests String[]
   availability    String
+  eca             String?
   cvUrl           String
   createdAt       DateTime @default(now())
 }

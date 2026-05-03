@@ -62,6 +62,7 @@ interface FormState {
   fullName: string;
   email: string;
   phone: string;
+  universityId: string;
   department: string;
   yearOfStudy: string;
   batch: string;
@@ -69,6 +70,7 @@ interface FormState {
   skills: string;
   linkedinUrl: string;
   availability: string;
+  eca: string;
 }
 
 interface FormErrors {
@@ -124,6 +126,7 @@ export default function CvBankForm() {
     fullName: "",
     email: "",
     phone: "",
+    universityId: "",
     department: "",
     yearOfStudy: "",
     batch: "",
@@ -131,6 +134,7 @@ export default function CvBankForm() {
     skills: "",
     linkedinUrl: "",
     availability: "",
+    eca: "",
   });
   const [careerInterests, setCareerInterests] = useState<string[]>([]);
 
@@ -209,6 +213,7 @@ export default function CvBankForm() {
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
       errs.email = "Enter a valid email address.";
     if (!form.phone.trim()) errs.phone = "Phone number is required.";
+    if (!form.universityId.trim()) errs.universityId = "University ID is required.";
     if (!form.department) errs.department = "Please select your department.";
     if (!form.yearOfStudy) errs.yearOfStudy = "Please select your year of study.";
     if (!form.batch.trim()) errs.batch = "Batch / session is required.";
@@ -233,6 +238,7 @@ export default function CvBankForm() {
           ...form,
           skills: form.skills.trim() ? [form.skills.trim()] : [],
           careerInterests,
+          eca: form.eca.trim() || null,
           cvUrl,
         }),
       });
@@ -310,6 +316,15 @@ export default function CvBankForm() {
               value={form.phone}
               onChange={(e) => set("phone", e.target.value)}
               className={inputCls(errors.phone)}
+            />
+          </Field>
+          <Field label="University ID" required error={errors.universityId}>
+            <input
+              type="text"
+              placeholder="22xxxxxxxx"
+              value={form.universityId}
+              onChange={(e) => set("universityId", e.target.value)}
+              className={inputCls(errors.universityId)}
             />
           </Field>
           <Field label="CGPA" error={errors.cgpa} hint="Optional — e.g. 3.75 / 4.00">
@@ -461,6 +476,26 @@ export default function CvBankForm() {
                 value={form.linkedinUrl}
                 onChange={(e) => set("linkedinUrl", e.target.value)}
                 className={inputCls(errors.linkedinUrl)}
+              />
+            </Field>
+          </div>
+          <div className="sm:col-span-2">
+            <Field
+              label="Extra-Curricular Activities (ECA)"
+              error={errors.eca}
+              hint={`Optional — max 100 words (${form.eca.trim() ? form.eca.trim().split(/\s+/).filter(Boolean).length : 0}/100)`}
+            >
+              <textarea
+                rows={4}
+                placeholder="Briefly describe your extra-curricular activities, club memberships, volunteer work, etc."
+                value={form.eca}
+                onChange={(e) => {
+                  const words = e.target.value.trim().split(/\s+/).filter(Boolean);
+                  if (words.length <= 100 || e.target.value.length < form.eca.length) {
+                    set("eca", e.target.value);
+                  }
+                }}
+                className={inputCls(errors.eca) + " resize-none"}
               />
             </Field>
           </div>

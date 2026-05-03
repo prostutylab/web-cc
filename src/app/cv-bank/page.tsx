@@ -253,13 +253,39 @@ export default function CvBankPage() {
 
             <FadeIn delay={0.25} duration={0.5}>
               <p className="text-lg sm:text-xl font-medium max-w-2xl mx-auto leading-relaxed text-white/85">
-                Submit your CV once and get noticed by the recruiters who matter.
-                Completely free for every BUP student.
+                Submit your CV once and get noticed by the recruiters who
+                matter. Completely free for every BUP student.
               </p>
             </FadeIn>
           </div>
         </section>
 
+        {/* ── Submission Form ── */}
+        <section
+          id="submit-form"
+          aria-label="CV submission form"
+          className="py-16 sm:py-20 lg:py-24 bg-gray-50"
+        >
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <FadeIn direction="up">
+              <div className="text-center mb-12">
+                <h2 className="text-3xl sm:text-4xl font-bold text-[#0b2630] mb-6">
+                  Submit Your CV
+                </h2>
+                <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full mb-6" />
+                <p className="text-gray-600 text-lg leading-relaxed">
+                  Fill in your details. We&apos;ll make your profile available
+                  to verified recruiters in our network — for free, always.
+                </p>
+              </div>
+            </FadeIn>
+
+            <FadeIn direction="up" delay={0.1}>
+              <CvBankForm />
+            </FadeIn>
+          </div>
+        </section>
+ 
         {/* ── Why Submit ── */}
         <section
           aria-label="Why use the CV Bank"
@@ -292,32 +318,6 @@ export default function CvBankPage() {
                 </FadeIn>
               ))}
             </div>
-          </div>
-        </section>
-
-        {/* ── Submission Form ── */}
-        <section
-          id="submit-form"
-          aria-label="CV submission form"
-          className="py-16 sm:py-20 lg:py-24 bg-gray-50"
-        >
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <FadeIn direction="up">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl sm:text-4xl font-bold text-[#0b2630] mb-6">
-                  Submit Your CV
-                </h2>
-                <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full mb-6" />
-                <p className="text-gray-600 text-lg leading-relaxed">
-                  Fill in your details. We&apos;ll make your profile available to
-                  verified recruiters in our network — for free, always.
-                </p>
-              </div>
-            </FadeIn>
-
-            <FadeIn direction="up" delay={0.1}>
-              <CvBankForm />
-            </FadeIn>
           </div>
         </section>
 
@@ -384,7 +384,9 @@ export default function CvBankPage() {
                 <FadeIn key={faq.q} direction="up" delay={i * 0.08}>
                   <div className="bg-white rounded-xl border border-gray-100 shadow-sm px-6 py-5">
                     <dt className="font-bold text-[#0b2630] mb-2">{faq.q}</dt>
-                    <dd className="text-gray-600 leading-relaxed text-sm">{faq.a}</dd>
+                    <dd className="text-gray-600 leading-relaxed text-sm">
+                      {faq.a}
+                    </dd>
                   </div>
                 </FadeIn>
               ))}
@@ -402,8 +404,9 @@ export default function CvBankPage() {
               Your Next Opportunity Starts Here
             </h2>
             <p className="text-white/80 text-lg mb-8 leading-relaxed max-w-2xl mx-auto">
-              Hundreds of companies trust BUP Career Club to connect them with the
-              best talent on campus. Don&apos;t miss your chance to get noticed.
+              Hundreds of companies trust BUP Career Club to connect them with
+              the best talent on campus. Don&apos;t miss your chance to get
+              noticed.
             </p>
             <a
               href="#submit-form"
