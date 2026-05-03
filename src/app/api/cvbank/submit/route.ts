@@ -9,6 +9,7 @@ export async function POST(request: NextRequest) {
       fullName,
       email,
       phone,
+      universityId,
       department,
       yearOfStudy,
       batch,
@@ -17,11 +18,12 @@ export async function POST(request: NextRequest) {
       linkedinUrl,
       careerInterests,
       availability,
+      eca,
       cvUrl,
     } = body;
 
     // Validate required scalars
-    const required: Record<string, unknown> = { fullName, email, phone, department, yearOfStudy, batch, availability, cvUrl };
+    const required: Record<string, unknown> = { fullName, email, phone, universityId, department, yearOfStudy, batch, availability, cvUrl };
     for (const [field, value] of Object.entries(required)) {
       if (!value || String(value).trim() === "") {
         return NextResponse.json({ error: `${field} is required` }, { status: 400 });
@@ -51,6 +53,7 @@ export async function POST(request: NextRequest) {
         fullName: fullName.trim(),
         email: email.trim().toLowerCase(),
         phone: phone.trim(),
+        universityId: universityId.trim(),
         department,
         yearOfStudy,
         batch: batch.trim(),
@@ -59,6 +62,7 @@ export async function POST(request: NextRequest) {
         linkedinUrl: linkedinUrl?.trim() || null,
         careerInterests: careerInterests as string[],
         availability,
+        eca: eca?.trim() || null,
         cvUrl,
       },
     });
