@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Upload, X, FileText, CheckCircle } from "lucide-react";
 
 const BUP_DEPARTMENTS = [
@@ -143,6 +143,13 @@ export default function CvBankForm() {
   const [submitted, setSubmitted] = useState(false);
   const [globalError, setGlobalError] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (submitted) {
+      containerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [submitted]);
 
   const set = (field: keyof FormState, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -245,7 +252,7 @@ export default function CvBankForm() {
 
   if (submitted) {
     return (
-      <div className="bg-white rounded-2xl shadow-lg p-12 text-center flex flex-col items-center gap-5 border border-gray-100">
+      <div ref={containerRef} className="bg-white rounded-2xl shadow-lg p-12 text-center flex flex-col items-center gap-5 border border-gray-100">
         <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center">
           <CheckCircle size={40} className="text-green-600" />
         </div>
