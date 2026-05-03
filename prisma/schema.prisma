@@ -119,3 +119,21 @@ enum CouponType {
   percentage
   amount
 }
+
+model CvBank {
+  id              String   @id @default(uuid())
+  fullName        String
+  email           String
+  phone           String
+  department      String
+  yearOfStudy     String
+  batch           String
+  cgpa            String?
+  skills          String[]
+  linkedinUrl     String?
+  portfolioUrl    String?
+  careerInterests String[]
+  availability    String
+  cvUrl           String
+  createdAt       DateTime @default(now())
+}

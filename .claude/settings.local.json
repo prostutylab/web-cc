@@ -23,7 +23,8 @@
       "Bash(curl -s --connect-timeout 15 --max-time 30 -A \"Mozilla/5.0\" -L \"https://upload.wikimedia.org/wikipedia/en/b/b0/Logo_of_City_Bank_%28Bangladesh%29.svg\" -o \"E:/Code V2/cc-web/public/affiliations/signature/city-bank.svg\")",
       "Bash(python3 -c \":*)",
       "Bash(xxd)",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "Bash(npx prisma:*)"
     ]
   }
 }
