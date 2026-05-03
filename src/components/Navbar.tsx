@@ -12,6 +12,7 @@ const links = [
   { href: "/members", text: "Members" },
   { href: "/alumni", text: "Alumni" },
   { href: "/events", text: "Events" },
+  { href: "/cv-bank", text: "CV Bank" },
 ];
 
 const Navbar = () => {

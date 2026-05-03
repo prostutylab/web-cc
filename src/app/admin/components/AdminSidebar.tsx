@@ -11,6 +11,7 @@ const navItems = [
   { name: "Members", href: "/admin/members" },
   { name: "Registrations", href: "/admin/registrations" },
   { name: "Board-In", href: "/admin/boardin" },
+  { name: "CV Bank", href: "/admin/cvbank" },
   { name: "Jobs", href: "/admin/jobs" },
   { name: "Coupons", href: "/admin/coupons" },
 ];
