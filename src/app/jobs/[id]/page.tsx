@@ -1,20 +1,41 @@
 import { formatJobType, formatWorkMode } from "@/utils/jobs";
 import Link from "next/link";
-import CopyRecruiterEmail from "@/components/CopyRecruiterEmail"; // Adjust path as needed
+import CopyRecruiterEmail from "@/components/CopyRecruiterEmail";
 import prisma from "@/lib/prisma";
 import FadeIn from "@/components/FadeIn";
+import {
+  MapPin,
+  Briefcase,
+  Monitor,
+  Users,
+  Banknote,
+  ArrowLeft,
+} from "lucide-react";
 
 export type JobType = "full_time" | "part_time" | "internship" | "contract";
 export type WorkMode = "remote" | "hybrid" | "onsite";
 
 function parseJsonField(value: string | null | undefined): string[] {
-  if (!value) return [];
+  if (!value?.trim()) return [];
   try {
     const parsed = JSON.parse(value);
     return Array.isArray(parsed) ? parsed : [];
   } catch {
-    return [];
+    return value
+      .split(/[,\n]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
   }
+}
+
+// Strips any leading bullet character or number prefix that an admin may have
+// typed in the textarea (e.g. "- item", "• item", "1. item", "2) item").
+// This prevents double-markers when the renderer adds its own bullet on top.
+function stripBulletPrefix(text: string): string {
+  return text
+    .replace(/^[\s]*\d+[.)]\s*/, "")   // "1. " or "2) "
+    .replace(/^[\s]*[-•*·◦▸►]\s*/, "") // "- " or "• " or "* " etc.
+    .trim();
 }
 
 async function getJobById(id: string) {
@@ -35,16 +56,9 @@ export const generateMetadata = async ({
 }) => {
   const { id } = await params;
   const job = await getJobById(id);
-
-  if (!job) {
-    return {
-      title: "Job Not Found",
-      description: "The job you are looking for does not exist.",
-    };
-  }
-
+  if (!job) return { title: "Job Not Found" };
   return {
-    title: `${job.company} - ${job.position}`,
+    title: `${job.position} at ${job.company} — BUP Career Club`,
     description: job.description,
   };
 };
@@ -59,13 +73,16 @@ export default async function JobDetailPage({
 
   if (!job) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">
+      <div
+        className="min-h-screen flex items-center justify-center"
+        style={{ background: "var(--surface-muted)" }}
+      >
+        <div className="text-center px-4">
+          <h1 className="font-heading text-2xl font-bold mb-4 text-heading">
             Job Not Found
           </h1>
-          <Link href="/jobs" className="text-primary hover:underline">
-            Back to Career Page
+          <Link href="/jobs" className="text-sm text-primary hover:underline">
+            ← Back to Career Opportunities
           </Link>
         </div>
       </div>
@@ -73,167 +90,263 @@ export default async function JobDetailPage({
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="container mx-auto px-6 max-w-4xl">
-        <Link
-          href="/jobs"
-          className="inline-flex items-center text-primary hover:underline mb-6"
-        >
-          <svg
-            className="w-4 h-4 mr-2"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+    <div className="min-h-screen" style={{ background: "var(--surface-muted)" }}>
+      {/* ── Dark gradient header ── */}
+      <div
+        className="px-4 pt-8 pb-10"
+        style={{
+          background:
+            "linear-gradient(135deg, var(--secondary) 0%, #0d2d45 100%)",
+        }}
+      >
+        <div className="container-content">
+          {/* Back link */}
+          <Link
+            href="/jobs"
+            className="inline-flex items-center gap-1.5 text-sm text-white/50 hover:text-white transition-colors mb-7"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
-            />
-          </svg>
-          Back to Jobs
-        </Link>
+            <ArrowLeft size={14} />
+            Back to opportunities
+          </Link>
 
-        {/* First Card - Job Summary */}
-        <FadeIn direction="up">
-        <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
-          <div className="flex items-center">
-            <div className="w-32 bg-gray-900 text-white rounded-lg flex items-center justify-center font-bold text-2xl">
-              <img src={job.companyImage} alt={job.position} />
-            </div>
-            <div className="ml-4">
-              <h1 className="text-3xl font-bold text-gray-900">
-                {job.company}
-              </h1>
-              <h2 className="text-xl text-primary font-semibold mt-1">
-                Designation: {job.position}
-              </h2>
-            </div>
-          </div>
-
-          <div className="mt-6">
-            <h1 className="text-xl font-semibold">JOB SUMMARY</h1>
-            <p>{job.description}</p>
-
-            <div className="my-4">
-              <div className="text-base">
-                <span className="font-semibold">Location:</span> {job.location}
+          <FadeIn direction="up">
+            {/* On mobile: stacks vertically. On desktop: flex row. */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+              {/* Company logo — white rounded box */}
+              <div className="flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white flex items-center justify-center p-2.5 sm:p-3 shadow-md">
+                <img
+                  src={job.companyImage}
+                  alt={job.company}
+                  className="max-h-full max-w-full object-contain"
+                />
               </div>
-              {job.vacancy && (
-                <div className="text-base">
-                  <span className="font-semibold">Vacancy:</span> {job.vacancy}
-                </div>
-              )}
-              {job.salary && (
-                <div className="text-base">
-                  <span className="font-semibold">Salary:</span> {job.salary}
-                </div>
-              )}
-            </div>
 
-            <div className="flex gap-2">
-              <span className="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                <svg
-                  className="w-3 h-3"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
+              {/* Title + meta */}
+              <div className="flex-1 min-w-0">
+                <p className="text-white/50 text-xs sm:text-sm mb-1">
+                  {job.company}
+                </p>
+                <h1
+                  className="font-heading font-bold text-white leading-tight mb-3"
+                  style={{ fontSize: "clamp(1.35rem, 3.5vw, 2rem)" }}
                 >
-                  <path
-                    fillRule="evenodd"
-                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                {formatWorkMode(job.workMode)}
-              </span>
-              <span className="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
-                <svg
-                  className="w-3 h-3"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                {formatJobType(job.type)}
-              </span>
-            </div>
-          </div>
-        </div>
-        </FadeIn>
+                  {job.position}
+                </h1>
 
-        {/* Second Card - Responsibilities, Requirements, Skills */}
-        <FadeIn direction="up" delay={0.1}>
-        <div className="bg-white rounded-xl shadow-lg p-8">
-          {job.responsibilities?.length > 0 && (
-            <section className="mb-8">
-              <h3 className="text-2xl font-bold text-primary mb-4">
-                Key Responsibilities
-              </h3>
-              <ul className="list-disc list-inside text-gray-700 space-y-2">
-                {job.responsibilities.map((item: string, index: number) => (
-                  <li key={index}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {job.requirements?.length > 0 && (
-            <section className="mb-6">
-              <h3 className="text-2xl font-bold text-primary mb-4">
-                Qualifications and Requirements
-              </h3>
-              <ul className="list-disc list-inside text-gray-700 space-y-2">
-                {job.requirements.map((item: string, index: number) => (
-                  <li key={index}>{item}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-
-          {job.recruiterMail && (
-            <div className="mb-6 flex flex-col md:flex-row items-start gap-2">
-              <span className="text-gray-700 font-medium">
-                Recruiter Email:{" "}
-              </span>
-              <CopyRecruiterEmail email={job.recruiterMail} />
-            </div>
-          )}
-
-          {job.skills?.length > 0 && (
-            <section>
-              <h3 className="text-2xl font-bold text-primary mb-4">
-                Skills & Expertise
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {job.skills.map((skill: string, index: number) => (
-                  <span
-                    key={index}
-                    className="bg-blue-100 text-primary px-4 py-2 rounded-full font-medium"
-                  >
-                    {skill}
+                {/* Meta chips */}
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                  {job.location && (
+                    <span className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-white/80">
+                      <MapPin size={10} />
+                      {job.location}
+                    </span>
+                  )}
+                  <span className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-white/80">
+                    <Briefcase size={10} />
+                    {formatJobType(job.type)}
                   </span>
-                ))}
+                  {job.workMode && (
+                    <span className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-white/80">
+                      <Monitor size={10} />
+                      {formatWorkMode(job.workMode)}
+                    </span>
+                  )}
+                  {job.vacancy && (
+                    <span className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-white/80">
+                      <Users size={10} />
+                      {job.vacancy}{" "}
+                      {job.vacancy === "1" ? "vacancy" : "vacancies"}
+                    </span>
+                  )}
+                  {job.salary && (
+                    <span className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-white/80">
+                      <Banknote size={10} />
+                      {job.salary}
+                    </span>
+                  )}
+                </div>
+
+                {/* Apply button — visible on mobile INSIDE the header so it's
+                    immediately reachable. On desktop it shows at the right end
+                    of the flex row (below). */}
+                {job.recruitingUrl && (
+                  <div className="mt-5 sm:hidden">
+                    <Link
+                      href={job.recruitingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors duration-200"
+                    >
+                      Apply Now →
+                    </Link>
+                  </div>
+                )}
               </div>
-            </section>
+
+              {/* Apply button — desktop only (right side of row) */}
+              {job.recruitingUrl && (
+                <div className="hidden sm:block flex-shrink-0">
+                  <Link
+                    href={job.recruitingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors duration-200"
+                  >
+                    Apply Now →
+                  </Link>
+                </div>
+              )}
+            </div>
+          </FadeIn>
+        </div>
+      </div>
+
+      {/* ── Content area ── */}
+      <div className="container-content py-8 sm:py-10">
+        <div className="max-w-3xl mx-auto space-y-4 sm:space-y-6">
+
+          {/* About the Role */}
+          <FadeIn direction="up" delay={0.05}>
+            <div
+              className="bg-white rounded-2xl p-5 sm:p-7"
+              style={{ border: "1px solid var(--border)", boxShadow: "var(--shadow-sm)" }}
+            >
+              <h2 className="font-heading font-bold text-base sm:text-lg text-heading mb-3 sm:mb-4">
+                About the Role
+              </h2>
+              <p className="leading-relaxed text-body text-sm sm:text-base">
+                {job.description}
+              </p>
+            </div>
+          </FadeIn>
+
+          {/* Responsibilities */}
+          {job.responsibilities.length > 0 && (
+            <FadeIn direction="up" delay={0.1}>
+              <div
+                className="bg-white rounded-2xl p-5 sm:p-7"
+                style={{ border: "1px solid var(--border)", boxShadow: "var(--shadow-sm)" }}
+              >
+                <h2 className="font-heading font-bold text-base sm:text-lg text-heading mb-3 sm:mb-4">
+                  Key Responsibilities
+                </h2>
+                <ul className="space-y-2.5">
+                  {job.responsibilities.map((item, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <span className="flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white mt-0.5 bg-primary">
+                        {index + 1}
+                      </span>
+                      <span className="leading-relaxed text-body text-sm sm:text-base">
+                        {stripBulletPrefix(item)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </FadeIn>
           )}
 
-          <div className="mt-8 pt-6 border-t border-gray-200">
-            {job.recruitingUrl && (
-              <Link
-                href={job.recruitingUrl}
-                className="w-full md:w-auto bg-primary text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-colors duration-300"
+          {/* Requirements */}
+          {job.requirements.length > 0 && (
+            <FadeIn direction="up" delay={0.15}>
+              <div
+                className="bg-white rounded-2xl p-5 sm:p-7"
+                style={{ border: "1px solid var(--border)", boxShadow: "var(--shadow-sm)" }}
               >
-                Apply Now
-              </Link>
-            )}
-          </div>
+                <h2 className="font-heading font-bold text-base sm:text-lg text-heading mb-3 sm:mb-4">
+                  Qualifications &amp; Requirements
+                </h2>
+                <ul className="space-y-2.5">
+                  {job.requirements.map((item, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <span className="flex-shrink-0 w-2 h-2 rounded-full mt-2 bg-primary" />
+                      <span className="leading-relaxed text-body text-sm sm:text-base">
+                        {stripBulletPrefix(item)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </FadeIn>
+          )}
+
+          {/* Skills */}
+          {job.skills.length > 0 && (
+            <FadeIn direction="up" delay={0.2}>
+              <div
+                className="bg-white rounded-2xl p-5 sm:p-7"
+                style={{ border: "1px solid var(--border)", boxShadow: "var(--shadow-sm)" }}
+              >
+                <h2 className="font-heading font-bold text-base sm:text-lg text-heading mb-3 sm:mb-4">
+                  Skills &amp; Expertise
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {job.skills.map((skill, index) => (
+                    <span
+                      key={index}
+                      className="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-blue-50 text-primary border border-blue-100"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </FadeIn>
+          )}
+
+          {/* Apply via URL — only if recruitingUrl is present.
+              This is a separate card shown below the content. On desktop the
+              header already has the button at the top; on mobile the header
+              button is also there. This card serves as a final CTA after the
+              user has read everything, and is visible on all screen sizes.
+              There is NO duplicate — the header button is inline in the header
+              and this is the dedicated bottom CTA section. */}
+          {job.recruitingUrl && (
+            <FadeIn direction="up" delay={0.25}>
+              <div
+                className="rounded-2xl p-5 sm:p-7"
+                style={{
+                  background: "linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%)",
+                }}
+              >
+                <h2 className="font-heading font-bold text-base sm:text-lg text-white mb-1.5">
+                  Ready to Apply?
+                </h2>
+                <p className="text-white/60 text-sm mb-5">
+                  Submit your application through the company&apos;s official portal.
+                </p>
+                <Link
+                  href={job.recruitingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-white text-primary font-semibold px-6 py-3 rounded-xl text-sm hover:opacity-90 transition-opacity"
+                >
+                  Apply Now →
+                </Link>
+              </div>
+            </FadeIn>
+          )}
+
+          {/* Contact via email — separate card, always uses the light-bg
+              CopyRecruiterEmail component (no dark-background contrast issues) */}
+          {job.recruiterMail && (
+            <FadeIn direction="up" delay={job.recruitingUrl ? 0.3 : 0.25}>
+              <div
+                className="bg-white rounded-2xl p-5 sm:p-7"
+                style={{ border: "1px solid var(--border)", boxShadow: "var(--shadow-sm)" }}
+              >
+                <h2 className="font-heading font-bold text-base sm:text-lg text-heading mb-1.5">
+                  Contact the Recruiter
+                </h2>
+                <p className="text-muted text-sm mb-4">
+                  Send your CV directly to the recruiter via email.
+                </p>
+                <CopyRecruiterEmail email={job.recruiterMail} />
+              </div>
+            </FadeIn>
+          )}
+
         </div>
-        </FadeIn>
       </div>
     </div>
   );

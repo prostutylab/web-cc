@@ -25,11 +25,11 @@ model Job {
   Timestamp        DateTime
   company          String
   position         String
-  location         String
+  location         String?
   type             JobType
   salary           String?
   vacancy          String?
-  workMode         WorkMode
+  workMode         WorkMode?
   description      String
   responsibilities String?
   requirements     String?

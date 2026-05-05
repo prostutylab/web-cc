@@ -7,13 +7,22 @@ export const metadata = {
     "Explore the latest job openings and career opportunities at BUP Career Club.",
 };
 
+// Parses a DB field that may be:
+//   - a JSON array string:        '["React","Node.js"]'  → ["React", "Node.js"]
+//   - a legacy comma-separated:   'React, Node.js'       → ["React", "Node.js"]
+//   - a legacy newline-separated: 'React\nNode.js'       → ["React", "Node.js"]
+//   - null / empty                                        → []
 function parseJsonField(value: string | null | undefined): string[] {
-  if (!value) return [];
+  if (!value?.trim()) return [];
   try {
     const parsed = JSON.parse(value);
     return Array.isArray(parsed) ? parsed : [];
   } catch {
-    return [];
+    // Fallback: split by comma or newline for legacy plain-text data
+    return value
+      .split(/[,\n]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
   }
 }
 
