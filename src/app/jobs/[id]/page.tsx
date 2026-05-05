@@ -93,7 +93,7 @@ export default async function JobDetailPage({
     <div className="min-h-screen" style={{ background: "var(--surface-muted)" }}>
       {/* ── Dark gradient header ── */}
       <div
-        className="px-4 pt-8 pb-10"
+        className="px-4 pt-20 pb-14 sm:pt-24 sm:pb-16"
         style={{
           background:
             "linear-gradient(135deg, var(--secondary) 0%, #0d2d45 100%)",
@@ -166,36 +166,7 @@ export default async function JobDetailPage({
                   )}
                 </div>
 
-                {/* Apply button — visible on mobile INSIDE the header so it's
-                    immediately reachable. On desktop it shows at the right end
-                    of the flex row (below). */}
-                {job.recruitingUrl && (
-                  <div className="mt-5 sm:hidden">
-                    <Link
-                      href={job.recruitingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors duration-200"
-                    >
-                      Apply Now →
-                    </Link>
-                  </div>
-                )}
               </div>
-
-              {/* Apply button — desktop only (right side of row) */}
-              {job.recruitingUrl && (
-                <div className="hidden sm:block flex-shrink-0">
-                  <Link
-                    href={job.recruitingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white font-semibold text-sm px-6 py-3 rounded-xl transition-colors duration-200"
-                  >
-                    Apply Now →
-                  </Link>
-                </div>
-              )}
             </div>
           </FadeIn>
         </div>
