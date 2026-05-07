@@ -10,7 +10,7 @@ const EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
 const highlights = [
   { icon: FileText, value: "Free", label: "Always free for BUP students" },
   { icon: Users, label: "All 20 departments welcome", value: "20+" },
-  { icon: Building2, label: "Partner recruiters in network", value: "100+" },
+  { icon: Building2, label: "Students Placement Completed", value: "2000+" },
 ];
 
 export default function CvBankPromo() {
@@ -45,7 +45,7 @@ export default function CvBankPromo() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.45, delay: 0.1, ease: EASE }}
             >
-              BUP Career Club · CV Bank
+              BUP Career Club · Talent Hub
             </motion.p>
 
             <motion.h2
@@ -75,7 +75,7 @@ export default function CvBankPromo() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.45, delay: 0.22, ease: EASE }}
             >
-              Submit your CV once to the BUP Career Club CV Bank and let
+              Submit your CV once to the BUP Career Club Talent Hub and let
               verified recruiters find you. No repeated applications — one
               submission, endless possibilities.
             </motion.p>

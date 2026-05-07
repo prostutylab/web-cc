@@ -2,13 +2,6 @@ import prisma from "@/lib/prisma";
 import Link from "next/link";
 import { ExternalLink, Download } from "lucide-react";
 
-const AVAILABILITY_LABELS: Record<string, string> = {
-  immediately: "Immediately",
-  "1_month": "Within 1 Month",
-  "3_months": "Within 3 Months",
-  "6_months": "Within 6 Months",
-};
-
 export default async function CvBankAdminPage() {
   const entries = await prisma.cvBank.findMany({
     orderBy: { createdAt: "desc" },
@@ -16,7 +9,6 @@ export default async function CvBankAdminPage() {
 
   const total = entries.length;
 
-  // Stats breakdown
   const byDepartment = entries.reduce<Record<string, number>>((acc, e) => {
     acc[e.department] = (acc[e.department] ?? 0) + 1;
     return acc;
@@ -32,19 +24,15 @@ export default async function CvBankAdminPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold">CV Bank</h1>
+        <h1 className="text-3xl font-bold">Talent Hub</h1>
         <span className="text-sm text-gray-500">{total} submission{total !== 1 ? "s" : ""}</span>
       </div>
 
       {/* ── Stats ── */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
         <StatCard label="Total CVs" value={total} />
         <StatCard label="Departments" value={Object.keys(byDepartment).length} />
         <StatCard label="Top Department" value={topDept?.[0] ?? "—"} small />
-        <StatCard
-          label="Immediately Available"
-          value={entries.filter((e) => e.availability === "immediately").length}
-        />
       </div>
 
       {/* ── Year breakdown ── */}
@@ -82,7 +70,6 @@ export default async function CvBankAdminPage() {
                   <th className="text-left px-4 py-3 font-semibold text-gray-600">Year</th>
                   <th className="text-left px-4 py-3 font-semibold text-gray-600">Batch</th>
                   <th className="text-left px-4 py-3 font-semibold text-gray-600">Career Interest</th>
-                  <th className="text-left px-4 py-3 font-semibold text-gray-600">Availability</th>
                   <th className="text-left px-4 py-3 font-semibold text-gray-600">CV</th>
                   <th className="text-left px-4 py-3 font-semibold text-gray-600">Submitted</th>
                   <th className="px-4 py-3" />
@@ -106,17 +93,6 @@ export default async function CvBankAdminPage() {
                           </span>
                         ))}
                       </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-xs font-medium ${
-                          entry.availability === "immediately"
-                            ? "bg-green-100 text-green-700"
-                            : "bg-blue-50 text-blue-600"
-                        }`}
-                      >
-                        {AVAILABILITY_LABELS[entry.availability] ?? entry.availability}
-                      </span>
                     </td>
                     <td className="px-4 py-3">
                       <a

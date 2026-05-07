@@ -3,12 +3,6 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Download, ExternalLink } from "lucide-react";
 
-const AVAILABILITY_LABELS: Record<string, string> = {
-  immediately: "Immediately Available",
-  "1_month": "Within 1 Month",
-  "3_months": "Within 3 Months",
-  "6_months": "Within 6 Months",
-};
 
 export default async function CvBankDetailPage({
   params,
@@ -72,11 +66,6 @@ export default async function CvBankDetailPage({
               </div>
             </DetailRow>
           </div>
-          <DetailRow
-            label="Availability"
-            value={AVAILABILITY_LABELS[entry.availability] ?? entry.availability}
-          />
-
           {entry.linkedinUrl && (
             <DetailRow label="LinkedIn">
               <a

@@ -134,7 +134,6 @@ model CvBank {
   linkedinUrl     String?
   portfolioUrl    String?
   careerInterests String[]
-  availability    String
   eca             String?
   cvUrl           String
   createdAt       DateTime @default(now())

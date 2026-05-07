@@ -203,12 +203,12 @@ const steps = [
 
 const faqs = [
   {
-    q: "Who can submit to the CV Bank?",
+    q: "Who can submit to Talent Hub?",
     a: "All current students and recent graduates of Bangladesh University of Professionals (BUP) across all departments.",
   },
   {
     q: "Is it free?",
-    a: "Yes — submitting to the CV Bank is completely free for every BUP student, always.",
+    a: "Yes — submitting to Talent Hub is completely free for every BUP student, always.",
   },
   {
     q: "Who will see my CV?",
@@ -241,7 +241,7 @@ export default function CvBankPage() {
                 BUP Career Club
               </p>
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6">
-                CV Bank
+                Talent Hub
               </h1>
             </FadeIn>
 
@@ -295,7 +295,7 @@ export default function CvBankPage() {
             <FadeIn direction="up">
               <div className="text-center mb-16">
                 <h2 className="text-3xl sm:text-4xl font-bold text-[#0b2630] mb-6">
-                  Why the CV Bank?
+                  Why Talent Hub?
                 </h2>
                 <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full" />
                 <p className="text-gray-600 mt-6 text-lg max-w-2xl mx-auto">
@@ -305,10 +305,10 @@ export default function CvBankPage() {
               </div>
             </FadeIn>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-8 items-stretch">
               {benefits.map((b, i) => (
-                <FadeIn key={b.title} direction="up" delay={i * 0.1}>
-                  <article className="bg-gradient-to-br from-[#1877f2] to-[#0b2630] rounded-xl p-8 text-white text-center hover:-translate-y-1 transition-all">
+                <FadeIn key={b.title} direction="up" delay={i * 0.1} className="h-full">
+                  <article className="h-full bg-gradient-to-br from-[#1877f2] to-[#0b2630] rounded-xl p-8 text-white text-center hover:-translate-y-1 transition-all">
                     <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
                       <b.icon className="w-8 h-8" aria-hidden="true" />
                     </div>
