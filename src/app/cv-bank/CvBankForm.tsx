@@ -32,13 +32,6 @@ const YEAR_OPTIONS = [
   "Masters / Post-Graduate",
 ];
 
-const AVAILABILITY_OPTIONS = [
-  { value: "immediately", label: "Immediately Available" },
-  { value: "1_month", label: "Within 1 Month" },
-  { value: "3_months", label: "Within 3 Months" },
-  { value: "6_months", label: "Within 6 Months" },
-];
-
 const CAREER_INTEREST_OPTIONS = [
   "Banking & Finance",
   "Marketing & Branding",
@@ -69,7 +62,6 @@ interface FormState {
   cgpa: string;
   skills: string;
   linkedinUrl: string;
-  availability: string;
   eca: string;
 }
 
@@ -133,7 +125,6 @@ export default function CvBankForm() {
     cgpa: "",
     skills: "",
     linkedinUrl: "",
-    availability: "",
     eca: "",
   });
   const [careerInterests, setCareerInterests] = useState<string[]>([]);
@@ -218,7 +209,6 @@ export default function CvBankForm() {
     if (!form.yearOfStudy) errs.yearOfStudy = "Please select your year of study.";
     if (!form.batch.trim()) errs.batch = "Batch / session is required.";
     if (careerInterests.length === 0) errs.careerInterests = "Select at least one career interest.";
-    if (!form.availability) errs.availability = "Please select your availability.";
     if (!cvUrl) errs.cv = "Please upload your CV (PDF, max 1MB).";
     setErrors(errs);
     return Object.keys(errs).length === 0;
@@ -279,14 +269,6 @@ export default function CvBankForm() {
       className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden"
       noValidate
     >
-      {globalError && (
-        <div className="px-8 pt-6">
-          <div className="px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-sm font-medium text-red-600">
-            {globalError}
-          </div>
-        </div>
-      )}
-
       {/* ── 1. Personal Information ── */}
       <div className="px-8 pt-8 pb-6">
         <SectionHeader number="1" title="Personal Information" />
@@ -439,18 +421,6 @@ export default function CvBankForm() {
         </div>
 
         <div className="grid sm:grid-cols-2 gap-5">
-          <Field label="Availability" required error={errors.availability}>
-            <select
-              value={form.availability}
-              onChange={(e) => set("availability", e.target.value)}
-              className={inputCls(errors.availability)}
-            >
-              <option value="">When are you available?</option>
-              {AVAILABILITY_OPTIONS.map((a) => (
-                <option key={a.value} value={a.value}>{a.label}</option>
-              ))}
-            </select>
-          </Field>
           <Field
             label="Skills"
             error={errors.skills}
@@ -583,6 +553,11 @@ export default function CvBankForm() {
 
       {/* ── Submit ── */}
       <div className="px-8 pb-8">
+        {globalError && (
+          <div className="mb-4 px-4 py-3 bg-red-50 border border-red-200 rounded-xl text-sm font-medium text-red-600">
+            {globalError}
+          </div>
+        )}
         <button
           type="submit"
           disabled={submitting || uploading}

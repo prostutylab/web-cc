@@ -211,7 +211,7 @@ export default function JobList({
                 {/* View Details — outlined button inside card with margin */}
                 <div className="px-4 pb-4">
                   <Link href={`/jobs/${job.id}`} className="block">
-                    <div className="py-3.5 text-center text-sm font-semibold tracking-wide border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-xl transition-all duration-200">
+                    <div className="py-3.5 text-center text-sm font-semibold tracking-wide border-2 border-primary text-primary hover:bg-primary active:bg-primary/80 active:text-white active:scale-95 hover:text-white rounded-xl transition-all duration-200">
                       View Details →
                     </div>
                   </Link>

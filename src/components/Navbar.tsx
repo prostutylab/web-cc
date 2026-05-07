@@ -12,7 +12,6 @@ const links = [
   { href: "/members", text: "Members" },
   { href: "/alumni", text: "Alumni" },
   { href: "/events", text: "Events" },
-  { href: "/cv-bank", text: "CV Bank" },
 ];
 
 const Navbar = () => {
@@ -83,6 +82,13 @@ const Navbar = () => {
           {/* Right side */}
           <div className="flex items-center gap-2">
             <Link
+              href="/cv-bank"
+              className="hidden sm:inline-flex items-center text-white text-[13px] font-semibold px-5 py-[7px] rounded-full transition-all duration-200 hover:brightness-110 active:scale-95 whitespace-nowrap"
+              style={{ backgroundColor: "#1e5fe0" }}
+            >
+              Talent Hub
+            </Link>
+            <Link
               href="/jobs"
               className="hidden sm:inline-flex items-center text-white text-[13px] font-semibold px-5 py-[7px] rounded-full transition-all duration-200 hover:brightness-110 active:scale-95 whitespace-nowrap"
               style={{ backgroundColor: "#1e5fe0" }}
@@ -126,8 +132,16 @@ const Navbar = () => {
               );
             })}
             <Link
-              href="/jobs"
+              href="/cv-bank"
               className="mt-2 text-center text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-200 hover:brightness-110 active:scale-95"
+              style={{ backgroundColor: "#1e5fe0" }}
+              onClick={() => setMobileOpen(false)}
+            >
+              Talent Hub
+            </Link>
+            <Link
+              href="/jobs"
+              className="mt-1 text-center text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-200 hover:brightness-110 active:scale-95"
               style={{ backgroundColor: "#1e5fe0" }}
               onClick={() => setMobileOpen(false)}
             >

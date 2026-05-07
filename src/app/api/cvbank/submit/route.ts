@@ -17,13 +17,12 @@ export async function POST(request: NextRequest) {
       skills,
       linkedinUrl,
       careerInterests,
-      availability,
       eca,
       cvUrl,
     } = body;
 
     // Validate required scalars
-    const required: Record<string, unknown> = { fullName, email, phone, universityId, department, yearOfStudy, batch, availability, cvUrl };
+    const required: Record<string, unknown> = { fullName, email, phone, universityId, department, yearOfStudy, batch, cvUrl };
     for (const [field, value] of Object.entries(required)) {
       if (!value || String(value).trim() === "") {
         return NextResponse.json({ error: `${field} is required` }, { status: 400 });
@@ -40,14 +39,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
     }
 
-    const existing = await prisma.cvBank.findFirst({ where: { email: email.trim().toLowerCase() } });
-    if (existing) {
-      return NextResponse.json(
-        { error: "A CV has already been submitted with this email address" },
-        { status: 409 }
-      );
-    }
-
     const entry = await prisma.cvBank.create({
       data: {
         fullName: fullName.trim(),
@@ -61,7 +52,6 @@ export async function POST(request: NextRequest) {
         skills: Array.isArray(skills) ? skills : [],
         linkedinUrl: linkedinUrl?.trim() || null,
         careerInterests: careerInterests as string[],
-        availability,
         eca: eca?.trim() || null,
         cvUrl,
       },

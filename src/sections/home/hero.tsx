@@ -14,11 +14,11 @@ const cards = [
     href: "/events",
   },
   {
-    title: "Industry Exposure",
+    title: "Get Noticed by Recruiters",
     description:
-      "Corporate visits, live panels, and networking events that open real doors and bridge academia with industry.",
-    cta: "Sponsor Event",
-    href: "/events",
+      "Submit your CV once to our Talent Hub and let verified recruiters from top companies find you — completely free for every BUP student.",
+    cta: "Join Talent Hub",
+    href: "/cv-bank",
   },
   {
     title: "Career Placement",
