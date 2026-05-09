@@ -24,6 +24,8 @@ const BUP_DEPARTMENTS = [
   "Department of Peace, Conflict & Human Rights (PCHR)",
 ];
 
+const BATCH_OPTIONS = ["2026", "2025", "2024", "2023", "2022", "2021", "2020"];
+
 const YEAR_OPTIONS = [
   "1st Year",
   "2nd Year",
@@ -142,7 +144,10 @@ export default function CvBankForm() {
 
   useEffect(() => {
     if (submitted) {
-      containerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      containerRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
     }
   }, [submitted]);
 
@@ -153,7 +158,9 @@ export default function CvBankForm() {
 
   const toggleInterest = (interest: string) => {
     setCareerInterests((prev) =>
-      prev.includes(interest) ? prev.filter((i) => i !== interest) : [...prev, interest]
+      prev.includes(interest)
+        ? prev.filter((i) => i !== interest)
+        : [...prev, interest],
     );
     setErrors((prev) => ({ ...prev, careerInterests: "" }));
   };
@@ -180,7 +187,10 @@ export default function CvBankForm() {
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
       fd.append("fileName", `${Date.now()}_${safeName}`);
 
-      const res = await fetch("/api/cvbank/upload", { method: "POST", body: fd });
+      const res = await fetch("/api/cvbank/upload", {
+        method: "POST",
+        body: fd,
+      });
       const data = await res.json();
 
       if (!res.ok) {
@@ -204,11 +214,18 @@ export default function CvBankForm() {
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
       errs.email = "Enter a valid email address.";
     if (!form.phone.trim()) errs.phone = "Phone number is required.";
-    if (!form.universityId.trim()) errs.universityId = "University ID is required.";
+    else if (form.phone.trim().length < 9)
+      errs.phone = "Phone number must be at least 9 characters.";
+    if (!form.universityId.trim())
+      errs.universityId = "University ID is required.";
+    else if (form.universityId.trim().length < 9)
+      errs.universityId = "University ID must be at least 9 characters.";
     if (!form.department) errs.department = "Please select your department.";
-    if (!form.yearOfStudy) errs.yearOfStudy = "Please select your year of study.";
+    if (!form.yearOfStudy)
+      errs.yearOfStudy = "Please select your year of study.";
     if (!form.batch.trim()) errs.batch = "Batch / session is required.";
-    if (careerInterests.length === 0) errs.careerInterests = "Select at least one career interest.";
+    if (careerInterests.length === 0)
+      errs.careerInterests = "Select at least one career interest.";
     if (!cvUrl) errs.cv = "Please upload your CV (PDF, max 1MB).";
     setErrors(errs);
     return Object.keys(errs).length === 0;
@@ -248,15 +265,18 @@ export default function CvBankForm() {
 
   if (submitted) {
     return (
-      <div ref={containerRef} className="bg-white rounded-2xl shadow-lg p-12 text-center flex flex-col items-center gap-5 border border-gray-100">
+      <div
+        ref={containerRef}
+        className="bg-white rounded-2xl shadow-lg p-12 text-center flex flex-col items-center gap-5 border border-gray-100"
+      >
         <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center">
           <CheckCircle size={40} className="text-green-600" />
         </div>
         <h2 className="text-2xl font-bold text-[#0b2630]">CV Submitted!</h2>
         <p className="text-gray-600 max-w-md leading-relaxed">
-          Thank you! Your CV is now part of the BUP Career Club CV Bank. Verified
-          recruiters in our network will be able to discover your profile. We&apos;ll
-          be in touch if there&apos;s a match.
+          Thank you! Your CV is now part of the BUP Career Club Talent Hub.
+          Verified recruiters in our network will be able to discover your
+          profile. We&apos;ll be in touch if there&apos;s a match.
         </p>
       </div>
     );
@@ -294,7 +314,7 @@ export default function CvBankForm() {
           <Field label="Phone Number" required error={errors.phone}>
             <input
               type="tel"
-              placeholder="+880 1X XXXX XXXX"
+              placeholder="01XXXXXXXXX"
               value={form.phone}
               onChange={(e) => set("phone", e.target.value)}
               className={inputCls(errors.phone)}
@@ -303,13 +323,17 @@ export default function CvBankForm() {
           <Field label="University ID" required error={errors.universityId}>
             <input
               type="text"
-              placeholder="22xxxxxxxx"
+              placeholder="e.g. 24XXXXXXX"
               value={form.universityId}
               onChange={(e) => set("universityId", e.target.value)}
               className={inputCls(errors.universityId)}
             />
           </Field>
-          <Field label="CGPA" error={errors.cgpa} hint="Optional — e.g. 3.75 / 4.00">
+          <Field
+            label="CGPA"
+            error={errors.cgpa}
+            hint="Optional - e.g. 3.25 / 3.75"
+          >
             <input
               type="text"
               placeholder="e.g. 3.75 / 4.00"
@@ -336,7 +360,9 @@ export default function CvBankForm() {
               >
                 <option value="">Select your department</option>
                 {BUP_DEPARTMENTS.map((d) => (
-                  <option key={d} value={d}>{d}</option>
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
                 ))}
               </select>
             </Field>
@@ -349,23 +375,25 @@ export default function CvBankForm() {
             >
               <option value="">Select year</option>
               {YEAR_OPTIONS.map((y) => (
-                <option key={y} value={y}>{y}</option>
+                <option key={y} value={y}>
+                  {y}
+                </option>
               ))}
             </select>
           </Field>
-          <Field
-            label="Batch / Session"
-            required
-            error={errors.batch}
-            hint="e.g. 2024, 2023"
-          >
-            <input
-              type="text"
-              placeholder="e.g. 2022, 2023"
+          <Field label="Batch / Session" required error={errors.batch}>
+            <select
               value={form.batch}
               onChange={(e) => set("batch", e.target.value)}
               className={inputCls(errors.batch)}
-            />
+            >
+              <option value="">Select batch / session</option>
+              {BATCH_OPTIONS.map((b) => (
+                <option key={b} value={b}>
+                  {b}
+                </option>
+              ))}
+            </select>
           </Field>
         </div>
       </div>
@@ -398,7 +426,9 @@ export default function CvBankForm() {
                   key={interest}
                   className={[
                     "flex items-center gap-3 px-4 py-2.5 cursor-pointer select-none transition-colors text-sm",
-                    idx !== CAREER_INTEREST_OPTIONS.length - 1 ? "border-b border-gray-100" : "",
+                    idx !== CAREER_INTEREST_OPTIONS.length - 1
+                      ? "border-b border-gray-100"
+                      : "",
                     active ? "bg-blue-50" : "hover:bg-gray-50",
                   ].join(" ")}
                 >
@@ -408,7 +438,11 @@ export default function CvBankForm() {
                     onChange={() => toggleInterest(interest)}
                     className="w-4 h-4 rounded accent-[#1877f2] shrink-0"
                   />
-                  <span className={active ? "text-[#1877f2] font-medium" : "text-gray-700"}>
+                  <span
+                    className={
+                      active ? "text-[#1877f2] font-medium" : "text-gray-700"
+                    }
+                  >
                     {interest}
                   </span>
                 </label>
@@ -416,7 +450,9 @@ export default function CvBankForm() {
             })}
           </div>
           {errors.careerInterests && (
-            <p className="text-xs text-red-500 mt-1">{errors.careerInterests}</p>
+            <p className="text-xs text-red-500 mt-1">
+              {errors.careerInterests}
+            </p>
           )}
         </div>
 
@@ -460,8 +496,14 @@ export default function CvBankForm() {
                 placeholder="Briefly describe your extra-curricular activities, club memberships, volunteer work, etc."
                 value={form.eca}
                 onChange={(e) => {
-                  const words = e.target.value.trim().split(/\s+/).filter(Boolean);
-                  if (words.length <= 100 || e.target.value.length < form.eca.length) {
+                  const words = e.target.value
+                    .trim()
+                    .split(/\s+/)
+                    .filter(Boolean);
+                  if (
+                    words.length <= 100 ||
+                    e.target.value.length < form.eca.length
+                  ) {
                     set("eca", e.target.value);
                   }
                 }}
@@ -489,11 +531,15 @@ export default function CvBankForm() {
             }}
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => e.key === "Enter" && fileInputRef.current?.click()}
+            onKeyDown={(e) =>
+              e.key === "Enter" && fileInputRef.current?.click()
+            }
             className={[
               "flex flex-col items-center justify-center gap-3 border-2 border-dashed cursor-pointer rounded-xl p-10",
               "transition-colors hover:border-[#1877f2] hover:bg-blue-50/30",
-              errors.cv ? "border-red-400 bg-red-50/30" : "border-gray-300 bg-gray-50",
+              errors.cv
+                ? "border-red-400 bg-red-50/30"
+                : "border-gray-300 bg-gray-50",
             ].join(" ")}
           >
             <div className="w-14 h-14 rounded-full bg-[#1877f2]/10 flex items-center justify-center">
@@ -516,9 +562,15 @@ export default function CvBankForm() {
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-[#0b2630] truncate">{cvFile.name}</p>
+              <p className="text-sm font-semibold text-[#0b2630] truncate">
+                {cvFile.name}
+              </p>
               <p className="text-xs text-gray-400 mt-0.5">
-                {uploading ? "Uploading…" : cvUrl ? "Uploaded successfully" : "Processing…"}
+                {uploading
+                  ? "Uploading…"
+                  : cvUrl
+                    ? "Uploaded successfully"
+                    : "Processing…"}
               </p>
             </div>
             {!uploading && (
@@ -547,7 +599,9 @@ export default function CvBankForm() {
         />
 
         {(errors.cv || uploadError) && (
-          <p className="text-xs text-red-500 mt-2">{errors.cv || uploadError}</p>
+          <p className="text-xs text-red-500 mt-2">
+            {errors.cv || uploadError}
+          </p>
         )}
       </div>
 
@@ -566,8 +620,8 @@ export default function CvBankForm() {
           {submitting ? "Submitting…" : "Submit"}
         </button>
         <p className="text-center text-xs text-gray-400 mt-4">
-          By submitting, you agree to have your CV shared with verified recruiters
-          in the BUP Career Club network.
+          By submitting, you agree to have your CV shared with verified
+          recruiters in the BUP Career Club network.
         </p>
       </div>
     </form>

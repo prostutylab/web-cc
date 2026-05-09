@@ -34,9 +34,22 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "At least one career interest is required" }, { status: 400 });
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    const emailRegex = /^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(String(email).trim())) {
       return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
+    }
+
+    if (String(phone).trim().length < 9) {
+      return NextResponse.json({ error: "Phone number must be at least 9 characters" }, { status: 400 });
+    }
+
+    if (String(universityId).trim().length < 9) {
+      return NextResponse.json({ error: "University ID must be at least 9 characters" }, { status: 400 });
+    }
+
+    const validBatches = ["2026", "2025", "2024", "2023", "2022", "2021", "2020"];
+    if (!validBatches.includes(String(batch).trim())) {
+      return NextResponse.json({ error: "Invalid batch / session" }, { status: 400 });
     }
 
     const entry = await prisma.cvBank.create({
