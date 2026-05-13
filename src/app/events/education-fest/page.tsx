@@ -1,24 +1,21 @@
-import BoothSection from "@/sections/fests/career-fest/Booth";
-import CountdownSection from "@/sections/fests/career-fest/Countdown";
-import HeroSection from "@/sections/fests/career-fest/Hero";
-import PartnersSection from "@/sections/fests/career-fest/Partners";
-import ScheduleSection from "@/sections/fests/career-fest/Schedulesection";
+import HeroSection from "@/sections/fests/education-fest/Hero";
+import CountdownSection from "@/sections/fests/education-fest/Countdown";
+import SeminarsSection from "@/sections/fests/education-fest/Seminars";
+import ScheduleSection from "@/sections/fests/education-fest/Schedule";
+import TalentHubSection from "@/sections/fests/education-fest/TalentHub";
+import ParticipantsSection from "@/sections/fests/education-fest/Participants";
 
-import PanelistSection from "@/sections/fests/career-fest/Panelists";
-import LiveSessionsSection from "@/sections/fests/career-fest/LiveSession";
-
-const CareerFest = () => {
+const EducationFest = () => {
   return (
     <>
       <HeroSection />
       <CountdownSection />
-      <LiveSessionsSection />
-      <PanelistSection />
+      <TalentHubSection />
+      <SeminarsSection />
       <ScheduleSection />
-      <BoothSection />
-      <PartnersSection />
+      <ParticipantsSection />
     </>
   );
 };
 
-export default CareerFest;
+export default EducationFest;
