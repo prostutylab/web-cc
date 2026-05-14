@@ -10,7 +10,7 @@ const events = [
     title: "Career & Education Fest",
     description: `This is the largest job fest of Bangladesh University Of Professionals`,
     image:
-      "https://ik.imagekit.io/byifopar1n/utilities/career-fest.jpg?updatedAt=1750449400021",
+      "/events/fest-banner.webp",
     href: "/events/education-fest",
   },
   {

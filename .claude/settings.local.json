@@ -76,7 +76,8 @@
       "WebFetch(domain:bupcareerclub.com)",
       "WebFetch(domain:is1-ssl.mzstatic.com)",
       "WebFetch(domain:www.bupcareerclub.com)",
-      "WebFetch(domain:media.licdn.com)"
+      "WebFetch(domain:media.licdn.com)",
+      "Bash(node -e \":*)"
     ]
   }
 }
