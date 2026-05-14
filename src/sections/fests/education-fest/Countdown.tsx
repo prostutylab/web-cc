@@ -1,7 +1,7 @@
 import CountdownTimer from "@/components/CountdownTimer";
 
 export default function CountdownSection() {
-  const eventStartDate = "2026-05-17T09:30:00";
+  const eventStartDate = "2026-05-17T08:30:00";
   const eventEndDate = "2026-05-21T14:00:00";
 
   return (

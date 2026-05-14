@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FileText, ArrowRight, Users, Building2 } from "lucide-react";
+import FadeIn from "@/components/FadeIn";
 
 export default function TalentHubSection() {
   return (
@@ -10,6 +11,7 @@ export default function TalentHubSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left: Text */}
+          <FadeIn direction="left">
           <div>
             <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-heading font-heading leading-tight mb-6">
               TALENT <span className="text-primary">HUB</span>
@@ -66,16 +68,20 @@ export default function TalentHubSection() {
               ))}
             </div>
 
-            <Link
-              href="/cv-bank"
-              className="inline-flex items-center gap-3 btn-primary text-lg px-8 py-4 group"
-            >
-              Visit the Talent Hub
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
+            <div className="flex justify-center lg:justify-start">
+              <Link
+                href="/cv-bank"
+                className="inline-flex items-center gap-3 btn-primary text-lg px-8 group"
+              >
+                Visit the Talent Hub
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
           </div>
+          </FadeIn>
 
           {/* Right: Visual Card */}
+          <FadeIn direction="right" delay={0.1}>
           <div className="relative">
             <div
               className="rounded-2xl p-8 lg:p-10 text-white relative overflow-hidden"
@@ -135,6 +141,7 @@ export default function TalentHubSection() {
               Submit Your CV
             </div>
           </div>
+          </FadeIn>
         </div>
       </div>
     </section>

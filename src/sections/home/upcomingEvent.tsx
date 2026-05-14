@@ -5,7 +5,7 @@ import { Building2, Clock, Target, Users } from "lucide-react";
 import { motion, useInView, type Variants } from "framer-motion";
 
 // ── Event date constants ──────────────────────────────────────────────────────
-const EVENT_START = new Date("2026-05-17T00:00:00");
+const EVENT_START = new Date("2026-05-17T08:30:00");
 const EVENT_END   = new Date("2026-05-21T23:59:59");
 
 // ── Types ─────────────────────────────────────────────────────────────────────

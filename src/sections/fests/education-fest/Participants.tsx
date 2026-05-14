@@ -1,4 +1,5 @@
 import ScrollingRow from "@/components/ScrollingRow";
+import FadeIn from "@/components/FadeIn";
 
 const row1: { name: string; logo: string }[] = [
   { name: "City Bank PLC",           logo: "/affiliations/signature/city-bank.svg" },
@@ -81,7 +82,7 @@ export default function ParticipantsSection() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
 
         {/* ── Section header — centred ─────────────────────────────── */}
-        <div className="text-center mb-12 lg:mb-16">
+        <FadeIn direction="up" className="text-center mb-12 lg:mb-16">
           <span className="section-label mb-4 block text-center">
             Est. Participants
           </span>
@@ -94,13 +95,13 @@ export default function ParticipantsSection() {
             Career &amp; Education Fest 2026 — spanning banking, telecom, FMCG,
             pharma, fintech, NGO, and more.
           </p>
-        </div>
+        </FadeIn>
 
         {/* ── Sponsors ─────────────────────────────────────────────── */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-14">
           {sponsors.map((s, i) => (
+            <FadeIn key={i} direction="up" delay={0.1 + i * 0.1}>
             <div
-              key={i}
               className={`rounded-2xl p-6 border flex flex-col items-center text-center transition-colors hover:border-blue-500/50 ${
                 s.dark
                   ? "bg-white/5 border-white/10"
@@ -129,6 +130,7 @@ export default function ParticipantsSection() {
                 {s.name}
               </p>
             </div>
+            </FadeIn>
           ))}
         </div>
 
