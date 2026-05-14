@@ -21,8 +21,7 @@ interface TimeLeft {
 export default function CountdownTimer({
   targetDate,
   endDate,
-  title = "The countdown to BUP Career and Education Fest 2025 is on!",
-  description = "As one of the most awaited events at BUP, it offers a valuable chance to connect with 35+ renowned organizations through walk-in interviews, seminars, and meaningful interactions.With just a few days to go, the stage is set for you to explore what’s out there, and take a step closer to what’s next!",
+  title = "The countdown to BUP Career and Education Fest 2026 is on!",
   buttonText = "Register",
 }: CountdownTimerProps) {
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
@@ -103,9 +102,8 @@ export default function CountdownTimer({
       default:
         return {
           title,
-          description,
           buttonText,
-          countdownLabel: "Event starts in: 23 June, 2025",
+          countdownLabel: "Event starts in: 17 May, 2026",
           showCountdown: true,
         };
     }
@@ -119,18 +117,16 @@ export default function CountdownTimer({
         eventStatus === "ongoing"
           ? "bg-gradient-to-br from-green-500 via-green-600 to-green-700"
           : eventStatus === "finished"
-          ? "bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800"
-          : "bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700"
+            ? "bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800"
+            : "bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700"
       }`}
     >
       {/* Header Section */}
       <div className="mb-8">
-        <h2 className="text-3xl lg:text-4xl font-bold mb-4 leading-tight">
+        <h2 className="text-3xl lg:text-4xl font-bold text-center mb-4 leading-tight">
           {content.title}
         </h2>
-        <p className="text-white/90 text-lg leading-relaxed ">
-          {content.description}
-        </p>
+      
       </div>
 
       {/* Content Section */}
@@ -147,7 +143,7 @@ export default function CountdownTimer({
                 {content.countdownLabel}
               </p>
             </div>
-            <div className="grid gap-4 lg:gap-6 grid-cols-2 sm:grid-cols-4">
+            <div className="grid gap-4 lg:gap-6 grid-cols-4 mx-auto">
               <div className="text-center">
                 <div className="bg-black/20 backdrop-blur-sm rounded-xl px-4 py-6 lg:px-6 lg:py-8 min-w-[80px] lg:min-w-[100px]">
                   <div className="text-4xl lg:text-5xl xl:text-8xl font-bold tabular-nums">

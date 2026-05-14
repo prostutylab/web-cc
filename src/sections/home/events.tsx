@@ -12,8 +12,8 @@ const events = [
     description:
       "The Biggest flagship event where we connect students with top companies and educational institutions.",
     image:
-      "https://ik.imagekit.io/byifopar1n/utilities/career-fest.jpg?updatedAt=1750449400021",
-    href: "/events/career-fest",
+      "/events/fest-banner.webp",
+    href: "/events/education-fest",
   },
   {
     title: "Career Edge",
