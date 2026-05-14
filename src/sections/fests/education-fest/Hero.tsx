@@ -1,3 +1,5 @@
+import FadeIn from "@/components/FadeIn";
+
 export default function HeroSection() {
 
   return (
@@ -76,7 +78,7 @@ export default function HeroSection() {
 
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-16 lg:py-20">
           {/* Description */}
-          <div className="mb-16 lg:mb-20 max-w-4xl">
+          <FadeIn direction="up" className="mb-16 lg:mb-20 max-w-4xl">
             <span className="section-label mb-4 block">About the Fest</span>
             <p className="text-gray-300 text-sm lg:text-lg leading-relaxed mb-5">
               BUP Career Club proudly unveils the{" "}
@@ -96,16 +98,18 @@ export default function HeroSection() {
               It will foster a professional environment where engagement, career
               exploration, and tangible opportunities converge seamlessly.
             </p>
-          </div>
+          </FadeIn>
 
           {/* What You Can Expect */}
           <div>
-            <div className="flex items-center gap-4 mb-12">
-              <div className="flex-grow h-1 bg-white" />
-              <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white font-heading whitespace-nowrap">
-                WHAT YOU CAN EXPECT?
-              </h2>
-            </div>
+            <FadeIn direction="right" delay={0.05}>
+              <div className="flex items-center gap-4 mb-12">
+                <div className="flex-grow h-1 bg-white" />
+                <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white font-heading whitespace-nowrap">
+                  WHAT YOU CAN EXPECT?
+                </h2>
+              </div>
+            </FadeIn>
 
             {/* Statistics */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 my-12">
@@ -115,14 +119,16 @@ export default function HeroSection() {
                 { value: "3", label: "Days" },
                 { value: "5+", label: "Seminars & Sessions" },
               ].map((stat, i) => (
-                <div key={i} className="text-center">
-                  <div className="text-4xl lg:text-6xl xl:text-7xl font-bold text-white mb-2 font-heading">
-                    {stat.value}
+                <FadeIn key={i} direction="up" delay={0.1 + i * 0.08}>
+                  <div className="text-center">
+                    <div className="text-4xl lg:text-6xl xl:text-7xl font-bold text-white mb-2 font-heading">
+                      {stat.value}
+                    </div>
+                    <div className="text-blue-400 text-lg lg:text-2xl font-medium">
+                      {stat.label}
+                    </div>
                   </div>
-                  <div className="text-blue-400 text-lg lg:text-2xl font-medium">
-                    {stat.label}
-                  </div>
-                </div>
+                </FadeIn>
               ))}
             </div>
 
@@ -148,23 +154,22 @@ export default function HeroSection() {
                   desc: "A formal ceremony celebrating participation and collaboration, with crest presentations recognizing partner organizations and stakeholders.",
                 },
               ].map((card, i) => (
-                <div
-                  key={i}
-                  className="card-glass p-6 rounded-2xl border border-blue-500/20 hover:border-blue-400/50 transition-all duration-300 hover:-translate-y-1"
-                >
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">
-                      {card.day}
-                    </span>
-                    <span className="text-blue-300 text-sm">{card.date}</span>
+                <FadeIn key={i} direction="up" delay={0.1 + i * 0.1}>
+                  <div className="card-glass p-6 rounded-2xl border border-blue-500/20 hover:border-blue-400/50 transition-all duration-300 hover:-translate-y-1">
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                        {card.day}
+                      </span>
+                      <span className="text-blue-300 text-sm">{card.date}</span>
+                    </div>
+                    <h3 className="text-white font-bold text-lg mb-3 font-heading">
+                      {card.title}
+                    </h3>
+                    <p className="text-gray-400 text-sm leading-relaxed">
+                      {card.desc}
+                    </p>
                   </div>
-                  <h3 className="text-white font-bold text-lg mb-3 font-heading">
-                    {card.title}
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">
-                    {card.desc}
-                  </p>
-                </div>
+                </FadeIn>
               ))}
             </div>
           </div>
