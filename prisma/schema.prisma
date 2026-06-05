@@ -146,10 +146,11 @@ model AffiliatedCompany {
   logoUrl        String
   website        String?
   category       String?
-  content        Json     // Array of ContentBlock objects
+  content        Json
   tags           String[]
   seoTitle       String?
   seoDescription String?
+  sortOrder      Int      @default(0)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 }
