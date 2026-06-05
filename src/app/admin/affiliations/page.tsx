@@ -4,6 +4,8 @@ import { ExternalLink, Pencil, Plus, ChevronUp, ChevronDown } from "lucide-react
 import DeleteAffiliationButton from "./DeleteAffiliationButton";
 import { moveAffiliation } from "./actions";
 
+export const dynamic = "force-dynamic";
+
 export default async function AffiliationsAdminPage() {
   const companies = await prisma.affiliatedCompany.findMany({
     orderBy: { sortOrder: "asc" },
