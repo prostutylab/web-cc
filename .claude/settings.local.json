@@ -77,7 +77,15 @@
       "WebFetch(domain:is1-ssl.mzstatic.com)",
       "WebFetch(domain:www.bupcareerclub.com)",
       "WebFetch(domain:media.licdn.com)",
-      "Bash(node -e \":*)"
+      "Bash(node -e \":*)",
+      "Bash(node -e \"require\\(''imagekit''\\); console.log\\(''imagekit ok''\\)\")",
+      "Bash(node -e \"require\\(''sharp''\\); console.log\\(''sharp ok''\\)\")",
+      "Bash(node -e \"require\\(''@tiptap/react''\\); console.log\\(''tiptap ok''\\)\")",
+      "Bash(node -e \"const r = require\\(''@tiptap/react''\\); console.log\\(Object.keys\\(r\\).filter\\(k => k.toLowerCase\\(\\).includes\\(''bubble''\\) || k.toLowerCase\\(\\).includes\\(''menu''\\)\\)\\)\")",
+      "Bash(node -e \"const d=require\\(''''/dev/stdin''''\\); console.log\\(d.version\\)\")",
+      "Bash(node -e \"const p=require\\(''''./node_modules/@tiptap/react/package.json''''\\); console.log\\(p.version\\)\")",
+      "Bash(node -e \"const r = require\\(''@tiptap/react''\\); console.log\\(Object.keys\\(r\\)\\)\")",
+      "Bash(node -e \"const r = require\\(''@tiptap/extension-bubble-menu''\\); console.log\\(Object.keys\\(r\\)\\)\")"
     ]
   }
 }

@@ -138,3 +138,18 @@ model CvBank {
   cvUrl           String
   createdAt       DateTime @default(now())
 }
+
+model AffiliatedCompany {
+  id             String   @id @default(uuid())
+  name           String
+  slug           String   @unique
+  logoUrl        String
+  website        String?
+  category       String?
+  content        Json     // Array of ContentBlock objects
+  tags           String[]
+  seoTitle       String?
+  seoDescription String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}

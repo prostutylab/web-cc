@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
           {/* Left Section - Main Heading */}
           <div className="space-y-6">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl text-white font-bold leading-tight">
               EMPOWERING
               <br />
               THE FUTURE

@@ -8,7 +8,7 @@
    appears more than once must live here.
    ============================================================ */
 
-/* ── 1. CSS Custom Properties (raw tokens) ── */
+/* ── 1. CSS Custom Properties — Light Mode (default) ── */
 :root {
   /* Background / Foreground */
   --background: #ffffff;
@@ -69,10 +69,55 @@
   --container-max: 1280px;
 }
 
+/* ── 1b. Dark Mode Token Overrides ──
+   Applied when <html data-theme="dark"> is set.
+   Only surface / text / border tokens change;
+   brand colours (primary, secondary) remain identical.
+   ──────────────────────────────────────────────────── */
+[data-theme="dark"] {
+  /* Background / Foreground */
+  --background: #060d1a;
+  --foreground: #e2e8f0;
+
+  /* Surface */
+  --surface:          #0e1726;
+  --surface-muted:    #141f30;
+  --surface-subtle:   #1a2740;
+
+  /* Text */
+  --text-heading:     #f1f5f9;
+  --text-body:        #cbd5e1;
+  --text-muted:       #94a3b8;
+  --text-subtle:      #64748b;
+
+  /* Border */
+  --border:           #1e2d45;
+  --border-muted:     #141f30;
+
+  /* Shadows — stronger in dark to create depth */
+  --shadow-sm:  0 1px 3px 0 rgba(0,0,0,0.35), 0 1px 2px -1px rgba(0,0,0,0.25);
+  --shadow-md:  0 4px 12px -2px rgba(0,0,0,0.45), 0 2px 6px -2px rgba(0,0,0,0.30);
+  --shadow-lg:  0 10px 30px -4px rgba(0,0,0,0.55), 0 4px 10px -4px rgba(0,0,0,0.35);
+  --shadow-xl:  0 20px 50px -8px rgba(0,0,0,0.65), 0 8px 20px -6px rgba(0,0,0,0.45);
+
+  /* Tailwind utility overrides (--color-* mirrors @theme below) */
+  --color-surface:        #0e1726;
+  --color-surface-muted:  #141f30;
+  --color-surface-subtle: #1a2740;
+  --color-heading:        #f1f5f9;
+  --color-body:           #cbd5e1;
+  --color-muted:          #94a3b8;
+  --color-subtle:         #64748b;
+  --color-border:         #1e2d45;
+  --color-border-muted:   #141f30;
+}
+
 /* ── 2. Tailwind v4 Theme Tokens ──
    These become Tailwind utility classes:
    text-primary, bg-surface, font-heading, etc.
-   ────────────────────────────────────────── */
+   In Tailwind v4 these emit as CSS custom properties,
+   so [data-theme="dark"] overrides above take effect.
+   ────────────────────────────────────────────────── */
 @theme {
   /* Fonts */
   --font-sans:    "Geist", sans-serif;
@@ -80,14 +125,14 @@
   --font-display: "Raleway", sans-serif;
   --font-system:  -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
 
-  /* Brand colors (mirror :root for Tailwind utilities) */
+  /* Brand colors */
   --color-primary:         #1877f2;
   --color-primary-hover:   #1456c4;
   --color-primary-light:   #4a9eff;
   --color-secondary:       #0b2630;
   --color-secondary-light: #0d2040;
 
-  /* Surface */
+  /* Surface — static defaults; dark mode overrides via [data-theme="dark"] */
   --color-surface:        #ffffff;
   --color-surface-muted:  #f8fafc;
   --color-surface-subtle: #f1f5f9;
@@ -112,10 +157,15 @@
 }
 
 /* ── 3. Typography Base ──
-   Geist    → body, UI labels, navigation, captions
+   Geist      → body, UI labels, navigation, captions
    Montserrat → section headings, card titles (h1–h6)
-   Raleway  → hero display text (use class="font-display")
-   ─────────────────────────────────────────────────── */
+   Raleway    → hero display text (use class="font-display")
+
+   IMPORTANT: heading colour lives in @layer base so that Tailwind
+   utilities (text-white, text-primary, …) can always override it.
+   Unlayered CSS beats @layer utilities, so never put colour rules
+   for headings outside a layer.
+   ──────────────────────────────────────────────────────────────── */
 body {
   font-family: "Geist", sans-serif;
   color: var(--foreground);
@@ -123,21 +173,16 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
+  transition: background var(--transition-base), color var(--transition-base);
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: "Montserrat", sans-serif;
-  line-height: 1.15;
-  font-weight: 700;
-}
-
-.hero-section h1,
-.hero-section h2,
-.hero-section h3,
-.hero-section h4,
-.hero-section h5,
-.hero-section h6 {
-  color: inherit;
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Montserrat", sans-serif;
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--text-heading);
+  }
 }
 
 /* Hero / display headings — apply font-display class manually */
@@ -196,7 +241,7 @@ h1, h2, h3, h4, h5, h6 {
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
-  transition: box-shadow var(--transition-base), transform var(--transition-base);
+  transition: box-shadow var(--transition-base), transform var(--transition-base), background var(--transition-base), border-color var(--transition-base);
 }
 
 .card:hover {
@@ -252,7 +297,226 @@ h1, h2, h3, h4, h5, h6 {
   color: #ffffff;
 }
 
-/* ── 6. Scrolling Row Animations ── */
+/* ── 6. Rich Text Editor (Tiptap) — admin prose styles ── */
+
+/* Placeholder */
+.tiptap.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #94a3b8;
+  float: left;
+  height: 0;
+  pointer-events: none;
+  white-space: pre-line;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+/* Editor content typography */
+.rte-body {
+  font-family: "Geist", sans-serif;
+  font-size: 0.9375rem;   /* 15px */
+  line-height: 1.75;
+  color: #1e293b;
+  caret-color: #1877f2;
+}
+
+.rte-body > * + * { margin-top: 1rem; }
+
+.rte-body h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #0f172a;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+.rte-body h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0f172a;
+  margin-top: 1.75rem;
+  margin-bottom: 0.4rem;
+}
+.rte-body h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0f172a;
+  margin-top: 1.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.rte-body strong { font-weight: 700; color: #0f172a; }
+.rte-body em { font-style: italic; }
+.rte-body u { text-decoration: underline; text-underline-offset: 3px; }
+.rte-body s { text-decoration: line-through; }
+.rte-body mark { background: #fef08a; color: inherit; border-radius: 3px; padding: 0 2px; }
+
+.rte-body a.rte-link {
+  color: #1877f2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(24,119,242,0.4);
+  transition: text-decoration-color 150ms;
+}
+.rte-body a.rte-link:hover { text-decoration-color: #1877f2; }
+
+.rte-body code:not(.rte-codeblock code) {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-radius: 5px;
+  padding: 0.1em 0.4em;
+  font-size: 0.85em;
+  font-family: "SF Mono", "Fira Code", ui-monospace, monospace;
+}
+
+.rte-body pre.rte-codeblock {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  font-family: "SF Mono", "Fira Code", ui-monospace, monospace;
+  line-height: 1.6;
+  margin: 1.25rem 0;
+}
+
+.rte-body blockquote.rte-blockquote {
+  border-left: 3px solid #1877f2;
+  padding-left: 1.25rem;
+  color: #475569;
+  font-style: italic;
+  margin: 1.25rem 0;
+}
+
+.rte-body ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+}
+.rte-body ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.75rem 0;
+}
+.rte-body li + li { margin-top: 0.35rem; }
+
+.rte-body hr {
+  border: none;
+  border-top: 2px solid #e2e8f0;
+  margin: 2rem 0;
+}
+
+/* ── 7. Public article prose (companies/[slug]) ── */
+.article-prose {
+  font-family: "Geist", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--text-body);
+}
+.article-prose > * + * { margin-top: 1.1rem; }
+
+.article-prose h1 {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-heading);
+  margin-top: 2.5rem;
+  margin-bottom: 0.6rem;
+}
+.article-prose h2 {
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-heading);
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+}
+.article-prose h3 {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-top: 1.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.article-prose strong { font-weight: 700; color: var(--text-heading); }
+.article-prose em { font-style: italic; }
+.article-prose u { text-decoration: underline; text-underline-offset: 3px; }
+.article-prose s { text-decoration: line-through; color: var(--text-muted); }
+.article-prose mark { background: #fef08a; color: #1e293b; border-radius: 3px; padding: 0 3px; }
+
+.article-prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(24,119,242,0.35);
+  transition: text-decoration-color 150ms;
+}
+.article-prose a:hover { text-decoration-color: var(--primary); }
+
+.article-prose code {
+  background: var(--surface-subtle);
+  color: var(--text-heading);
+  border-radius: 5px;
+  padding: 0.1em 0.45em;
+  font-size: 0.875em;
+  font-family: "SF Mono", "Fira Code", ui-monospace, monospace;
+  border: 1px solid var(--border);
+}
+
+.article-prose pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  font-family: "SF Mono", "Fira Code", ui-monospace, monospace;
+  line-height: 1.65;
+  margin: 1.5rem 0;
+}
+.article-prose pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.article-prose blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 1.5rem 0;
+}
+
+.article-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.85rem 0;
+}
+.article-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.85rem 0;
+}
+.article-prose li + li { margin-top: 0.4rem; }
+.article-prose li::marker { color: var(--primary); }
+
+.article-prose hr {
+  border: none;
+  border-top: 2px solid var(--border);
+  margin: 2.5rem 0;
+}
+
+/* ── 8. Scrolling Row Animations ── */
 @keyframes scroll-left {
   0%   { transform: translateX(0); }
   100% { transform: translateX(-33.333%); }
@@ -262,4 +526,3 @@ h1, h2, h3, h4, h5, h6 {
   0%   { transform: translateX(-33.333%); }
   100% { transform: translateX(0); }
 }
-

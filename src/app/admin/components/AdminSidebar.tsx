@@ -14,6 +14,7 @@ const navItems = [
   { name: "CV Bank", href: "/admin/cvbank" },
   { name: "Jobs", href: "/admin/jobs" },
   { name: "Coupons", href: "/admin/coupons" },
+  { name: "Affiliations", href: "/admin/affiliations" },
 ];
 
 export default function AdminSidebar() {

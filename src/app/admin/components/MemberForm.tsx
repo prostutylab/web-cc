@@ -3,8 +3,8 @@
 
 import Link from "next/link";
 import { useFormStatus } from "react-dom";
+import ImageUpload from "./ImageUpload";
 
-// Define types to avoid importing Prisma in client component
 type Member = {
   id: string;
   name: string;
@@ -22,7 +22,6 @@ interface MemberFormProps {
   action: (formData: FormData) => Promise<void>;
 }
 
-// Define enums directly
 const Panel = {
   executive: "executive",
   sub_executive: "sub_executive",
@@ -36,16 +35,18 @@ const Status = {
   alumni: "alumni",
 } as const;
 
+const inputClass =
+  "w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm";
+
 function SubmitButton() {
   const { pending } = useFormStatus();
-
   return (
     <button
       type="submit"
       disabled={pending}
-      className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+      className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 text-sm font-semibold transition-colors"
     >
-      {pending ? "Saving..." : "Save Member"}
+      {pending ? "Saving…" : "Save Member"}
     </button>
   );
 }
@@ -63,7 +64,7 @@ export default function MemberForm({ member, action }: MemberFormProps) {
             name="name"
             defaultValue={member?.name}
             required
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className={inputClass}
           />
         </div>
 
@@ -74,21 +75,8 @@ export default function MemberForm({ member, action }: MemberFormProps) {
           <input
             type="text"
             name="designation"
-            defaultValue={member?.designation || ""}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-2">
-            Image URL *
-          </label>
-          <input
-            type="url"
-            name="imageUrl"
-            defaultValue={member?.imageUrl}
-            required
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            defaultValue={member?.designation ?? ""}
+            className={inputClass}
           />
         </div>
 
@@ -101,7 +89,7 @@ export default function MemberForm({ member, action }: MemberFormProps) {
             name="batch"
             defaultValue={member?.batch}
             required
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className={inputClass}
           />
         </div>
 
@@ -113,7 +101,7 @@ export default function MemberForm({ member, action }: MemberFormProps) {
             name="panel"
             defaultValue={member?.panel}
             required
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className={inputClass}
           >
             <option value={Panel.executive}>Executive</option>
             <option value={Panel.sub_executive}>Sub Executive</option>
@@ -131,7 +119,7 @@ export default function MemberForm({ member, action }: MemberFormProps) {
             name="status"
             defaultValue={member?.status}
             required
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className={inputClass}
           >
             <option value={Status.current}>Current</option>
             <option value={Status.alumni}>Alumni</option>
@@ -145,8 +133,8 @@ export default function MemberForm({ member, action }: MemberFormProps) {
           <input
             type="url"
             name="facebookUrl"
-            defaultValue={member?.facebookUrl || ""}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            defaultValue={member?.facebookUrl ?? ""}
+            className={inputClass}
           />
         </div>
 
@@ -157,17 +145,31 @@ export default function MemberForm({ member, action }: MemberFormProps) {
           <input
             type="url"
             name="linkedinUrl"
-            defaultValue={member?.linkedinUrl || ""}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            defaultValue={member?.linkedinUrl ?? ""}
+            className={inputClass}
           />
         </div>
       </div>
 
-      <div className="flex gap-4">
+      {/* Photo upload — spans full width */}
+      <div>
+        <label className="block text-sm font-medium text-gray-700 mb-2">
+          Member Photo *
+        </label>
+        <ImageUpload
+          name="imageUrl"
+          defaultValue={member?.imageUrl}
+          folder="/cc-web/members"
+          required
+          hint="Square photos work best (1:1). Auto-converted to WebP."
+        />
+      </div>
+
+      <div className="flex gap-4 pt-2">
         <SubmitButton />
         <Link
           href="/admin/members"
-          className="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300"
+          className="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 text-sm font-medium transition-colors"
         >
           Cancel
         </Link>
