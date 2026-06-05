@@ -37,12 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export async function generateStaticParams() {
-  const companies = await prisma.affiliatedCompany.findMany({ select: { slug: true } });
-  return companies.map((c) => ({ slug: c.slug }));
-}
-
-export const revalidate = 3600;
+export const revalidate = 0;
 
 function readingTime(html: string): number {
   const text = html.replace(/<[^>]*>/g, " ").trim();
