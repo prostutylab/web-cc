@@ -49,7 +49,7 @@ export default function CvBankPromo() {
             </motion.p>
 
             <motion.h2
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold uppercase tracking-tight leading-tight mb-4"
+              className="text-3xl sm:text-4xl lg:text-5xl text-white font-extrabold uppercase tracking-tight leading-tight mb-4"
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.15, ease: EASE }}

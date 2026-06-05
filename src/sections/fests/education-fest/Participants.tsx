@@ -6,7 +6,7 @@ const row1: { name: string; logo: string }[] = [
   { name: "Trust Bank PLC",          logo: "/affiliations/signature/trust-bank.png" },
   { name: "BMTF",                    logo: "/affiliations/signature/bmtf.png" },
   { name: "Robi",                    logo: "/affiliations/robi.svg" },
-  { name: "The Business Standard",   logo: "/affiliations/tbs.svg" },
+  { name: "The Business Standard",   logo: "/affiliations/tbs.png" },
   { name: "Aarong",                  logo: "/affiliations/aarong.svg" },
   { name: "Marico",                  logo: "/affiliations/marico.svg" },
   { name: "bKash",                   logo: "/affiliations/bkash.svg" },
@@ -17,9 +17,9 @@ const row1: { name: string; logo: string }[] = [
   { name: "IPDC",                    logo: "/affiliations/ipdc.svg" },
   { name: "MetLife",                 logo: "/affiliations/metlife.svg" },
   { name: "Chevron Bangladesh",      logo: "/affiliations/chevron.svg" },
-  { name: "Singer Bangladesh",       logo: "/affiliations/singer.svg" },
+  { name: "Singer Bangladesh",       logo: "/affiliations/singer.png" },
   { name: "Avery Dennison",          logo: "/affiliations/avery-dennison.png" },
-  { name: "Guardian Life Insurance", logo: "/affiliations/guardian-life.svg" },
+  { name: "Guardian Life Insurance", logo: "/affiliations/guardian-life.png" },
   { name: "Ispahani Tea",            logo: "/affiliations/ispahani.png" },
   { name: "PRAN",                    logo: "/affiliations/pran.png" },
   { name: "Akij Resource",           logo: "/affiliations/akij-resource.jpg" },
@@ -50,7 +50,6 @@ const row2: { name: string; logo: string }[] = [
   { name: "Edison Real Estate",      logo: "https://ik.imagekit.io/byifopar1n/companies/EDISON.png?updatedAt=1750457501037" },
   { name: "Marks The Headlines",     logo: "/affiliations/marks.png" },
   { name: "Shutter Lens",            logo: "/affiliations/shutter-lens.png" },
-  { name: "CPC",                     logo: "/affiliations/cpc.png" },
 ];
 
 const sponsors = [
