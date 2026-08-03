@@ -6,7 +6,15 @@ import {
   getSubExecutiveRolePriority,
 } from "@/lib/members";
 
+const isSeniorExecutive = (designation: string | null): boolean =>
+  designation?.toLowerCase().trim() === "senior executive";
+
 const compareSubExecutive = (a: Member, b: Member): number => {
+  const aIsSenior = isSeniorExecutive(a.designation);
+  const bIsSenior = isSeniorExecutive(b.designation);
+  if (aIsSenior && !bIsSenior) return 1;
+  if (!aIsSenior && bIsSenior) return -1;
+
   const deptA = getSubExecutiveDepartment(a.designation);
   const deptB = getSubExecutiveDepartment(b.designation);
   const deptCmp = deptA.localeCompare(deptB);
