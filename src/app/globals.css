@@ -8,7 +8,7 @@
    appears more than once must live here.
    ============================================================ */
 
-/* ── 1. CSS Custom Properties — Light Mode (default) ── */
+/* ── 1. CSS Custom Properties ── */
 :root {
   /* Background / Foreground */
   --background: #ffffff;
@@ -69,54 +69,9 @@
   --container-max: 1280px;
 }
 
-/* ── 1b. Dark Mode Token Overrides ──
-   Applied when <html data-theme="dark"> is set.
-   Only surface / text / border tokens change;
-   brand colours (primary, secondary) remain identical.
-   ──────────────────────────────────────────────────── */
-[data-theme="dark"] {
-  /* Background / Foreground */
-  --background: #060d1a;
-  --foreground: #e2e8f0;
-
-  /* Surface */
-  --surface:          #0e1726;
-  --surface-muted:    #141f30;
-  --surface-subtle:   #1a2740;
-
-  /* Text */
-  --text-heading:     #f1f5f9;
-  --text-body:        #cbd5e1;
-  --text-muted:       #94a3b8;
-  --text-subtle:      #64748b;
-
-  /* Border */
-  --border:           #1e2d45;
-  --border-muted:     #141f30;
-
-  /* Shadows — stronger in dark to create depth */
-  --shadow-sm:  0 1px 3px 0 rgba(0,0,0,0.35), 0 1px 2px -1px rgba(0,0,0,0.25);
-  --shadow-md:  0 4px 12px -2px rgba(0,0,0,0.45), 0 2px 6px -2px rgba(0,0,0,0.30);
-  --shadow-lg:  0 10px 30px -4px rgba(0,0,0,0.55), 0 4px 10px -4px rgba(0,0,0,0.35);
-  --shadow-xl:  0 20px 50px -8px rgba(0,0,0,0.65), 0 8px 20px -6px rgba(0,0,0,0.45);
-
-  /* Tailwind utility overrides (--color-* mirrors @theme below) */
-  --color-surface:        #0e1726;
-  --color-surface-muted:  #141f30;
-  --color-surface-subtle: #1a2740;
-  --color-heading:        #f1f5f9;
-  --color-body:           #cbd5e1;
-  --color-muted:          #94a3b8;
-  --color-subtle:         #64748b;
-  --color-border:         #1e2d45;
-  --color-border-muted:   #141f30;
-}
-
 /* ── 2. Tailwind v4 Theme Tokens ──
    These become Tailwind utility classes:
    text-primary, bg-surface, font-heading, etc.
-   In Tailwind v4 these emit as CSS custom properties,
-   so [data-theme="dark"] overrides above take effect.
    ────────────────────────────────────────────────── */
 @theme {
   /* Fonts */
@@ -173,7 +128,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
-  transition: background var(--transition-base), color var(--transition-base);
 }
 
 @layer base {
