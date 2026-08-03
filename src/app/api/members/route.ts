@@ -2,7 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import type { Prisma, Status, Panel } from "../../../generated/prisma/client";
 
-import { getDesignationPriority, getPanelPriority } from "../../../lib/members";
+import {
+  getDesignationPriority,
+  getPanelPriority,
+  getSubExecutiveDepartment,
+  getSubExecutiveRolePriority,
+} from "../../../lib/members";
 
 export async function GET(request: NextRequest) {
   try {
@@ -39,26 +44,35 @@ export async function GET(request: NextRequest) {
         // Primary sort: Panel hierarchy
         const panelPriorityA = getPanelPriority(a.panel);
         const panelPriorityB = getPanelPriority(b.panel);
-
         if (panelPriorityA !== panelPriorityB) {
           return panelPriorityA - panelPriorityB;
         }
       }
 
-      // Secondary sort: Designation hierarchy
+      // Sub-executive: sort by department (A→Z) then role level (Head → Deputy → Assistant)
+      if (a.panel === "sub_executive" && b.panel === "sub_executive") {
+        const deptCmp = getSubExecutiveDepartment(a.designation).localeCompare(
+          getSubExecutiveDepartment(b.designation)
+        );
+        if (deptCmp !== 0) return deptCmp;
+        const roleCmp =
+          getSubExecutiveRolePriority(a.designation) -
+          getSubExecutiveRolePriority(b.designation);
+        if (roleCmp !== 0) return roleCmp;
+        return a.name.localeCompare(b.name);
+      }
+
+      // All other panels: designation hierarchy
       const designationPriorityA = getDesignationPriority(a.designation);
       const designationPriorityB = getDesignationPriority(b.designation);
-
       if (designationPriorityA !== designationPriorityB) {
         return designationPriorityA - designationPriorityB;
       }
 
-      // Fallback: Alphabetical by designation
       const dA = a.designation || "";
       const dB = b.designation || "";
       if (dA !== dB) return dA.localeCompare(dB);
 
-      // Final fallback: Alphabetical by name
       return a.name.localeCompare(b.name);
     });
 

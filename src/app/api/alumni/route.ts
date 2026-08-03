@@ -22,6 +22,17 @@ export async function GET(request: NextRequest) {
       where.batch = parseInt(batch) as number;
     }
 
+    // Fetch distinct batch values across all alumni (for filter UI)
+    const batchRows = await prisma.member.findMany({
+      where: { status: "alumni" },
+      select: { batch: true },
+      distinct: ["batch"],
+      orderBy: { batch: "desc" },
+    });
+    const availableBatches = batchRows
+      .map((r) => r.batch)
+      .filter((b): b is number => b !== null && b !== undefined);
+
     // Fetch all alumni matching the criteria
     const allAlumni = await prisma.member.findMany({ where });
 
@@ -77,6 +88,7 @@ export async function GET(request: NextRequest) {
       totalPages,
       hasNextPage: pageNumber < totalPages,
       hasPrevPage: pageNumber > 1,
+      availableBatches,
     });
   } catch (error) {
     console.error("Error fetching alumni:", error);

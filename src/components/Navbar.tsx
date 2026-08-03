@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Sun, Moon } from "lucide-react";
-import { useTheme } from "@/components/ThemeProvider";
+import { Menu, X } from "lucide-react";
 
 const links = [
   { href: "/", text: "Home" },
@@ -18,7 +17,6 @@ const links = [
 
 const Navbar = () => {
   const pathname = usePathname();
-  const { theme, toggle } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -84,19 +82,6 @@ const Navbar = () => {
 
           {/* Right side */}
           <div className="flex items-center gap-2">
-            {/* Dark mode toggle
-            <button
-              onClick={toggle}
-              aria-label="Toggle dark mode"
-              className="p-1.5 rounded-lg text-white/55 hover:text-white hover:bg-white/[0.07] transition-all"
-            >
-              {theme === "dark" ? (
-                <Sun className="w-[17px] h-[17px]" />
-              ) : (
-                <Moon className="w-[17px] h-[17px]" />
-              )}
-            </button> */}
-
             <Link
               href="/cv-bank"
               className="hidden sm:inline-flex items-center text-white text-[13px] font-semibold px-5 py-[7px] rounded-full transition-all duration-200 hover:brightness-110 active:scale-95 whitespace-nowrap"

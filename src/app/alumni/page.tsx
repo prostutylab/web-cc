@@ -63,6 +63,7 @@ const AlumniPage = () => {
   const [hasNextPage, setHasNextPage] = useState(false);
   const [hasPrevPage, setHasPrevPage] = useState(false);
   const [selectedBatch, setSelectedBatch] = useState("all");
+  const [availableBatches, setAvailableBatches] = useState<number[]>([]);
 
   const heroRef = useRef<HTMLDivElement>(null);
   const heroInView = useInView(heroRef, { once: true });
@@ -82,6 +83,9 @@ const AlumniPage = () => {
         setCurrentPage(response.page);
         setHasNextPage(response.hasNextPage);
         setHasPrevPage(response.hasPrevPage);
+        if (response.availableBatches) {
+          setAvailableBatches(response.availableBatches);
+        }
       }
     } catch (error) {
       console.error("Error fetching alumni:", error);
@@ -106,12 +110,9 @@ const AlumniPage = () => {
     setSelectedBatch(batch);
   };
 
-  // Define your batch categories here
   const batches = [
     { id: "all", label: "All Batches" },
-    { id: "2021", label: "Batch 2021" },
-    { id: "2020", label: "Batch 2020" },
-    // Add more batches as needed
+    ...availableBatches.map((b) => ({ id: String(b), label: `Batch ${b}` })),
   ];
 
   return (
@@ -122,7 +123,7 @@ const AlumniPage = () => {
       >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.h1
-            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6"
+            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6 text-white"
             initial={{ opacity: 0, y: 24 }}
             animate={heroInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, ease: [0.22, 0.61, 0.36, 1] }}

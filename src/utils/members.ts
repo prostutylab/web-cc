@@ -1,5 +1,23 @@
 import { Member } from "@/types";
-import { getDesignationPriority, getPanelPriority } from "@/lib/members";
+import {
+  getDesignationPriority,
+  getPanelPriority,
+  getSubExecutiveDepartment,
+  getSubExecutiveRolePriority,
+} from "@/lib/members";
+
+const compareSubExecutive = (a: Member, b: Member): number => {
+  const deptA = getSubExecutiveDepartment(a.designation);
+  const deptB = getSubExecutiveDepartment(b.designation);
+  const deptCmp = deptA.localeCompare(deptB);
+  if (deptCmp !== 0) return deptCmp;
+
+  const roleA = getSubExecutiveRolePriority(a.designation);
+  const roleB = getSubExecutiveRolePriority(b.designation);
+  if (roleA !== roleB) return roleA - roleB;
+
+  return a.name.localeCompare(b.name);
+};
 
 export const sortMembersByDesignation = (
   members: Member[],
@@ -12,6 +30,11 @@ export const sortMembersByDesignation = (
       if (panelPriorityA !== panelPriorityB) {
         return panelPriorityA - panelPriorityB;
       }
+    }
+
+    // Sub-executive panel: sort by department (A→Z) then role level
+    if (a.panel === "sub_executive" && b.panel === "sub_executive") {
+      return compareSubExecutive(a, b);
     }
 
     const priorityA = getDesignationPriority(a.designation);

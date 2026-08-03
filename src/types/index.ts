@@ -23,4 +23,5 @@ export interface MembersApiResponse {
   totalPages: number;
   hasNextPage: boolean;
   hasPrevPage: boolean;
+  availableBatches?: number[];
 }
