@@ -57,6 +57,22 @@ model Registration {
   createdAt     DateTime @default(now())
 }
 
+model MicRegistration {
+  id            String     @id @default(uuid())
+  fullName      String
+  phone         String
+  email         String
+  institute     String
+  studentId     String
+  segment       MicSegment
+  amount        Float
+  coupon        String?
+  transactionId String     @unique
+  verified      Boolean    @default(false)
+  verifiedAt    DateTime?
+  createdAt     DateTime   @default(now())
+}
+
 model Coupon {
   id       String     @id @default(uuid())
   code     String     @unique
@@ -113,6 +129,11 @@ enum Status {
 enum Segment {
   data
   creative
+}
+
+enum MicSegment {
+  college
+  university
 }
 
 enum CouponType {

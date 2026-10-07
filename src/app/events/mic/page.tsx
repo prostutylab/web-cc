@@ -294,6 +294,12 @@ export default function MICPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
+              href="/events/mic/register"
+              className="bg-orange-500 text-white px-8 py-4 rounded-lg font-bold hover:bg-orange-600 transition-colors duration-300 inline-flex items-center justify-center"
+            >
+              Register Now <ArrowRight className="w-5 h-5 ml-2" />
+            </Link>
+            <Link
               href="/events"
               className="bg-white text-[#0b2630] px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300 inline-flex items-center justify-center"
             >
