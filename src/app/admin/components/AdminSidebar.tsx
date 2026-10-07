@@ -10,6 +10,7 @@ const navItems = [
   { name: "Dashboard", href: "/admin" },
   { name: "Members", href: "/admin/members" },
   { name: "Registrations", href: "/admin/registrations" },
+  { name: "MIC Registrations", href: "/admin/mic-registrations" },
   { name: "Board-In", href: "/admin/boardin" },
   { name: "CV Bank", href: "/admin/cvbank" },
   { name: "Jobs", href: "/admin/jobs" },
