@@ -50,11 +50,13 @@ export default function MicRegisterForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [appliedCoupon, setAppliedCoupon] = useState<AppliedCoupon | null>(
-    null
+    null,
   );
   const [couponError, setCouponError] = useState("");
   const [couponLoading, setCouponLoading] = useState(false);
   const [copiedNumber, setCopiedNumber] = useState<string | null>(null);
+  const [confirmed, setConfirmed] = useState(false);
+  const [confirmError, setConfirmError] = useState("");
 
   // Computed after mount so server HTML and client agree on the price.
   const [basePrice, setBasePrice] = useState(MIC_REGULAR_PRICE);
@@ -144,6 +146,10 @@ export default function MicRegisterForm() {
       setErrors({ transactionId: "Transaction ID is required" });
       return;
     }
+    if (!confirmed) {
+      setConfirmError("Please confirm that your information is correct");
+      return;
+    }
     setIsSubmitting(true);
     setSubmitError("");
     try {
@@ -170,7 +176,6 @@ export default function MicRegisterForm() {
         <h1 className="text-2xl sm:text-4xl font-bold text-heading mb-2">
           MIC Registration
         </h1>
-        <p className="text-muted">Make It Count 2026 — Public Speaking</p>
       </div>
 
       {/* Progress */}
@@ -209,7 +214,9 @@ export default function MicRegisterForm() {
       <div className="bg-surface rounded-lg shadow-lg p-4 sm:p-8 border border-border">
         {step === 1 ? (
           <div className="space-y-6">
-            <h2 className="text-2xl font-bold text-heading">Your Information</h2>
+            <h2 className="text-2xl font-bold text-heading">
+              Your Information
+            </h2>
 
             <InputField
               label="Full Name"
@@ -239,7 +246,7 @@ export default function MicRegisterForm() {
             />
             <InputField
               label="Institute"
-              placeholder="Your school / college / university"
+              placeholder="Your Institute Name"
               value={formData.institute}
               onChange={(e) => handleChange("institute", e.target.value)}
               error={errors.institute}
@@ -342,6 +349,48 @@ export default function MicRegisterForm() {
               )}
             </div>
 
+            {/* Coupon */}
+            <div>
+              <h3 className="font-semibold text-heading mb-2">
+                Reference (Optional)
+              </h3>
+              <div className="flex sm:flex-row flex-col gap-2">
+                <input
+                  type="text"
+                  placeholder="Use a Reference Code to get a discount"
+                  value={formData.coupon}
+                  onChange={(e) => {
+                    handleChange("coupon", e.target.value.toUpperCase());
+                    setAppliedCoupon(null);
+                    setCouponError("");
+                  }}
+                  className={`flex-1 px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 bg-background ${
+                    couponError
+                      ? "border-red-500 focus:ring-red-500"
+                      : "border-border focus:ring-primary"
+                  }`}
+                />
+                <button
+                  type="button"
+                  onClick={handleApplyCoupon}
+                  disabled={couponLoading || !formData.coupon.trim()}
+                  className="px-4 py-2 bg-primary text-white rounded-lg font-medium text-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                >
+                  {couponLoading ? "Checking..." : "Apply"}
+                </button>
+              </div>
+              {couponError && (
+                <p className="text-xs text-red-500 mt-2 font-semibold">
+                  ✗ {couponError}
+                </p>
+              )}
+              {appliedCoupon && (
+                <p className="text-xs text-green-600 mt-2 font-semibold">
+                  ✓ Coupon applied! New price: ৳{finalAmount}
+                </p>
+              )}
+            </div>
+
             {/* bKash numbers */}
             <div>
               <h3 className="font-semibold text-heading mb-1 flex items-center gap-2">
@@ -349,7 +398,7 @@ export default function MicRegisterForm() {
                 <img
                   src="https://ik.imagekit.io/byifopar1n/companies/bkash.png?updatedAt=1750625833727"
                   alt="bKash"
-                  className="h-10 w-auto object-contain"
+                  className="h-14 w-auto object-contain"
                 />
               </h3>
               <p className="text-sm text-muted mb-3">
@@ -393,45 +442,23 @@ export default function MicRegisterForm() {
               required
             />
 
-            {/* Coupon */}
             <div>
-              <h3 className="font-semibold text-heading mb-2">
-                Coupon Code (Optional)
-              </h3>
-              <div className="flex sm:flex-row flex-col gap-2">
+              <label className="flex items-start gap-3 cursor-pointer">
                 <input
-                  type="text"
-                  placeholder="Enter coupon code"
-                  value={formData.coupon}
+                  type="checkbox"
+                  checked={confirmed}
                   onChange={(e) => {
-                    handleChange("coupon", e.target.value.toUpperCase());
-                    setAppliedCoupon(null);
-                    setCouponError("");
+                    setConfirmed(e.target.checked);
+                    if (e.target.checked) setConfirmError("");
                   }}
-                  className={`flex-1 px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 bg-background ${
-                    couponError
-                      ? "border-red-500 focus:ring-red-500"
-                      : "border-border focus:ring-primary"
-                  }`}
+                  className="accent-primary w-4 h-4 mt-0.5 shrink-0"
                 />
-                <button
-                  type="button"
-                  onClick={handleApplyCoupon}
-                  disabled={couponLoading || !formData.coupon.trim()}
-                  className="px-4 py-2 bg-primary text-white rounded-lg font-medium text-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-                >
-                  {couponLoading ? "Checking..." : "Apply"}
-                </button>
-              </div>
-              {couponError && (
-                <p className="text-xs text-red-500 mt-2 font-semibold">
-                  ✗ {couponError}
-                </p>
-              )}
-              {appliedCoupon && (
-                <p className="text-xs text-green-600 mt-2 font-semibold">
-                  ✓ Coupon applied! New price: ৳{finalAmount}
-                </p>
+                <span className="text-sm text-body">
+                  I confirm that all the information given here is correct.
+                </span>
+              </label>
+              {confirmError && (
+                <p className="text-red-500 text-sm mt-1">{confirmError}</p>
               )}
             </div>
 
