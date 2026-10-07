@@ -176,7 +176,6 @@ export default function MicRegisterForm() {
         <h1 className="text-2xl sm:text-4xl font-bold text-heading mb-2">
           MIC Registration
         </h1>
-        <p className="text-muted">Make It Count 2026 — Public Speaking</p>
       </div>
 
       {/* Progress */}
