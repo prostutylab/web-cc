@@ -14,8 +14,8 @@ function parseJsonField(value: string | null | undefined): string[] {
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
-    const page = parseInt(searchParams.get("page") || "1", 10) || 1;
-    const limit = parseInt(searchParams.get("limit") || "12", 10) || 12;
+    const page = Math.max(parseInt(searchParams.get("page") || "1", 10) || 1, 1);
+    const limit = Math.min(Math.max(parseInt(searchParams.get("limit") || "12", 10) || 12, 1), 50);
 
     const [jobs, total] = await Promise.all([
       prisma.job.findMany({

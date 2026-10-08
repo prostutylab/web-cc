@@ -1,8 +1,20 @@
 import { type NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { applyCouponToPrice } from "@/lib/mic";
+import { isRateLimited } from "@/lib/rateLimit";
+
+// Career Edge ticket price. The server decides the price; the client value is ignored.
+const CAREER_EDGE_PRICE = 399;
 
 export async function POST(request: NextRequest) {
   try {
+    if (isRateLimited(request, "register", 10, 10 * 60 * 1000)) {
+      return NextResponse.json(
+        { error: "Too many requests. Please try again in a few minutes." },
+        { status: 429 }
+      );
+    }
+
     const body = await request.json();
 
     const {
@@ -13,7 +25,6 @@ export async function POST(request: NextRequest) {
       departmenet,
       segment,
       paymentMethod,
-      amount,
       coupon,
       reference,
       transactionId,
@@ -44,8 +55,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // const isCouponValid = coupon?.toUpperCase() === "UNYSAB";
-    const finalAmount = parseFloat(amount);
+    // Price is computed here from the base price and the coupon in the database.
+    let appliedCoupon: { discount: number; type: "percentage" | "amount" } | null = null;
+    const couponCode = typeof coupon === "string" ? coupon.trim().toUpperCase() : "";
+    if (couponCode) {
+      const found = await prisma.coupon.findUnique({ where: { code: couponCode } });
+      if (!found) {
+        return NextResponse.json({ error: "Invalid coupon code" }, { status: 400 });
+      }
+      appliedCoupon = { discount: found.discount, type: found.type };
+    }
+    const finalAmount = applyCouponToPrice(CAREER_EDGE_PRICE, appliedCoupon);
 
     // Create registration record
     const registration = await prisma.registration.create({
@@ -58,7 +78,7 @@ export async function POST(request: NextRequest) {
         segment,
         paymentMethod,
         amount: finalAmount,
-        coupon: coupon || null,
+        coupon: couponCode || null,
         reference,
         transactionId: transactionId || null,
         paymentNumber: paymentNumber || null,

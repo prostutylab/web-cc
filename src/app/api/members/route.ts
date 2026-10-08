@@ -18,8 +18,15 @@ export async function GET(request: NextRequest) {
     const panel = searchParams.get("panel") || "all";
     const batch = searchParams.get("batch") || null;
 
-    const pageNumber = parseInt(page, 10) || 1;
-    const pageSize = parseInt(limit, 10) || 12;
+    const pageNumber = Math.max(parseInt(page, 10) || 1, 1);
+    const pageSize = Math.min(Math.max(parseInt(limit, 10) || 12, 1), 50);
+
+    // Reject values that are not real enum members instead of passing them to Prisma.
+    const validStatuses = ["current", "alumni"];
+    const validPanels = ["executive", "sub_executive", "executive_member", "general_member", "advisory"];
+    if (!validStatuses.includes(status) || (panel !== "all" && !validPanels.includes(panel))) {
+      return NextResponse.json({ message: "Invalid filter." }, { status: 400 });
+    }
 
     // Build where clause
     const where: Prisma.MemberWhereInput = {
@@ -32,7 +39,11 @@ export async function GET(request: NextRequest) {
       where.panel = { not: "advisory" }; // Prisma expects { not: Panel }
     }
     if (batch) {
-      where.batch = parseInt(batch) as number;
+      const batchNumber = parseInt(batch, 10);
+      if (Number.isNaN(batchNumber)) {
+        return NextResponse.json({ message: "Invalid batch." }, { status: 400 });
+      }
+      where.batch = batchNumber;
     }
 
     // Fetch all members matching the criteria

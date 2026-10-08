@@ -1,13 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/utils/supabase/admin";
+import { isRateLimited } from "@/lib/rateLimit";
+import { buildStorageName, CV_CONTENT_TYPES, detectCvKind } from "@/lib/uploads";
 
 export async function POST(request: NextRequest) {
   try {
-    const formData = await request.formData();
-    const file = formData.get("file") as File;
-    const fileName = formData.get("fileName") as string;
+    if (isRateLimited(request, "boardin-upload", 5, 10 * 60 * 1000)) {
+      return NextResponse.json(
+        { error: "Too many uploads. Please try again in a few minutes." },
+        { status: 429 }
+      );
+    }
 
-    if (!file) {
+    const formData = await request.formData();
+    const file = formData.get("file");
+    const fileName = formData.get("fileName");
+
+    if (!(file instanceof File)) {
       return NextResponse.json(
         { error: "No file provided" },
         { status: 400 }
@@ -22,13 +31,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Validate file type
-    const allowedTypes = [
-      "application/pdf",
-      "application/msword",
-      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-    ];
-    if (!allowedTypes.includes(file.type)) {
+    const buffer = Buffer.from(await file.arrayBuffer());
+
+    // Check the real content, not the client-sent MIME type.
+    const kind = detectCvKind(buffer);
+    if (!kind) {
       return NextResponse.json(
         { error: "Only PDF and DOC files are allowed" },
         { status: 400 }
@@ -38,22 +45,18 @@ export async function POST(request: NextRequest) {
     const supabase = createAdminClient();
     const bucketName = process.env.NEXT_PUBLIC_SUPABASE_BUCKET || "cv";
 
-    // Convert File to ArrayBuffer
-    const arrayBuffer = await file.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-
-    // Upload to Supabase Storage
+    // Stored under boardin/ so these files stay apart from the CV Bank ones.
     const { data, error } = await supabase.storage
       .from(bucketName)
-      .upload(fileName, buffer, {
-        contentType: file.type,
+      .upload(`boardin/${buildStorageName(fileName, kind)}`, buffer, {
+        contentType: CV_CONTENT_TYPES[kind],
         upsert: false,
       });
 
     if (error) {
       console.error("Supabase upload error:", error);
       return NextResponse.json(
-        { error: "Failed to upload file: " + error.message },
+        { error: "Failed to upload file" },
         { status: 500 }
       );
     }

@@ -10,8 +10,8 @@ export async function GET(request: NextRequest) {
     const limit = searchParams.get("limit") || "12";
     const batch = searchParams.get("batch") || null;
 
-    const pageNumber = parseInt(page, 10) || 1;
-    const pageSize = parseInt(limit, 10) || 12;
+    const pageNumber = Math.max(parseInt(page, 10) || 1, 1);
+    const pageSize = Math.min(Math.max(parseInt(limit, 10) || 12, 1), 50);
 
     // Build where clause for alumni only
     const where: Prisma.MemberWhereInput = {
@@ -19,7 +19,11 @@ export async function GET(request: NextRequest) {
     };
 
     if (batch) {
-      where.batch = parseInt(batch) as number;
+      const batchNumber = parseInt(batch, 10);
+      if (Number.isNaN(batchNumber)) {
+        return NextResponse.json({ message: "Invalid batch." }, { status: 400 });
+      }
+      where.batch = batchNumber;
     }
 
     // Fetch distinct batch values across all alumni (for filter UI)
