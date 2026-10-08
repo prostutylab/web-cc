@@ -45,7 +45,7 @@ export function CompanyCard({ company }: { company: CompanyCardData }) {
         {/* Category pill */}
         {company.category && (
           <span
-            className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full pointer-events-none"
+            className="absolute top-3 left-3 text-micro font-bold uppercase tracking-wider px-2.5 py-1 rounded-full pointer-events-none"
             style={{ background: "rgba(24,119,242,0.85)", color: "#fff" }}
           >
             {company.category}
@@ -92,7 +92,7 @@ export function CompanyCard({ company }: { company: CompanyCardData }) {
             {company.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
+                className="text-micro font-semibold px-2 py-0.5 rounded-full"
                 style={{ background: "var(--primary-muted)", color: "var(--primary)" }}
               >
                 {tag}

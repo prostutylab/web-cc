@@ -57,7 +57,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/90 to-[#0b2630] text-white overflow-hidden">
+      <section className="relative py-24 lg:py-32 bg-gradient-to-br from-primary via-primary/90 to-secondary text-white overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn direction="down" duration={0.6}>
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6 text-white">
@@ -87,10 +87,10 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="text-center mb-16">
-              <h2 className="text-4xl sm:text-5xl font-bold text-[#0b2630] mb-6">
+              <h2 className="text-4xl sm:text-5xl font-bold text-secondary mb-6">
                 Our Story
               </h2>
-              <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full"></div>
+              <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
             </div>
           </FadeIn>
 
@@ -98,13 +98,13 @@ export default function AboutPage() {
             {/* Story Content */}
             <div className="space-y-6">
               <FadeIn direction="left" delay={0.05}>
-                <div className="bg-white rounded-xl p-8 shadow-lg border-l-4 border-[#1877f2]">
+                <div className="bg-white rounded-xl p-8 shadow-lg border-l-4 border-primary">
                   <div className="flex items-center mb-6">
-                    <div className="w-12 h-12 bg-[#1877f2]/10 rounded-full flex items-center justify-center mr-4">
-                      <Calendar className="w-6 h-6 text-[#1877f2]" />
+                    <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                      <Calendar className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-[#0b2630]">
+                      <p className="text-2xl font-bold text-secondary">
                         January 7, 2016
                       </p>
                       <p className="text-gray-600">Foundation Date</p>
@@ -124,14 +124,14 @@ export default function AboutPage() {
               <FadeIn direction="left" delay={0.15}>
                 <div className="bg-white rounded-xl p-8 shadow-lg">
                   <div className="flex items-center mb-6">
-                    <div className="w-12 h-12 bg-[#0b2630]/10 rounded-full flex items-center justify-center mr-4">
-                      <Users className="w-6 h-6 text-[#0b2630]" />
+                    <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mr-4">
+                      <Users className="w-6 h-6 text-secondary" />
                     </div>
                     <div>
-                      <p className="text-xl font-bold text-[#0b2630]">
+                      <p className="text-xl font-bold text-secondary">
                         Founded by
                       </p>
-                      <p className="text-[#1877f2] font-semibold">
+                      <p className="text-primary font-semibold">
                         Asif Ahmed Tonmoy
                       </p>
                     </div>
@@ -149,7 +149,7 @@ export default function AboutPage() {
             {/* Visual Elements */}
             <FadeIn direction="right" delay={0.1}>
               <div className="relative">
-                <div className="bg-gradient-to-br from-[#0b2630] to-[#1877f2] rounded-2xl p-8 text-white">
+                <div className="bg-gradient-to-br from-secondary to-primary rounded-2xl p-8 text-white">
                   <div className="text-center mb-8">
                     <h3 className="text-2xl font-bold mb-4">What We Do</h3>
                     <div className="w-16 h-1 bg-white/30 mx-auto rounded-full"></div>
@@ -203,7 +203,7 @@ export default function AboutPage() {
                 {/* Floating Stats */}
                 <div className="absolute -bottom-16 md:-bottom-6 -right-0 md:-right-6 bg-white rounded-xl p-6 shadow-xl border border-gray-100">
                   <div className="text-center">
-                    <p className="text-3xl font-bold text-[#1877f2]">8+</p>
+                    <p className="text-3xl font-bold text-primary">8+</p>
                     <p className="text-gray-600 text-sm font-medium">
                       Years of Excellence
                     </p>
@@ -254,10 +254,10 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="text-center mb-16">
-              <h2 className="text-4xl sm:text-5xl font-bold text-[#0b2630] mb-6">
+              <h2 className="text-4xl sm:text-5xl font-bold text-secondary mb-6">
                 Our Foundation
               </h2>
-              <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full"></div>
+              <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
             </div>
           </FadeIn>
 
@@ -271,10 +271,10 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="text-center mb-16">
-              <h2 className="text-4xl sm:text-5xl font-bold text-[#0b2630] mb-6">
+              <h2 className="text-4xl sm:text-5xl font-bold text-secondary mb-6">
                 Our Signature Events
               </h2>
-              <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full"></div>
+              <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
               <p className="text-gray-600 mt-6 text-lg max-w-2xl mx-auto">
                 Driven by our vision of empowering future leaders, we host four
                 signature events each year, designed to shape student journeys
@@ -300,7 +300,7 @@ export default function AboutPage() {
 
       {/* Call to Action */}
       <FadeIn direction="up">
-        <section className="py-16 sm:py-20 bg-gradient-to-br from-[#0b2630] to-[#1877f2]">
+        <section className="py-16 sm:py-20 bg-gradient-to-br from-secondary to-primary">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
               Join Our Journey
@@ -313,7 +313,7 @@ export default function AboutPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/members"
-                className="bg-white text-[#1877f2] px-8 py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors duration-300"
+                className="bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors duration-300"
               >
                 Meet Our Team
               </Link>

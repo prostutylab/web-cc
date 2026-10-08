@@ -24,7 +24,7 @@ export default function CvBankPromo() {
         initial={{ opacity: 0, y: 36 }}
         animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
         transition={{ duration: 0.55, ease: EASE }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b2630] via-[#0d2040] to-[#1877f2] text-white"
+        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-secondary via-secondary-light to-primary text-white"
       >
         {/* Background radial glow */}
         <div
@@ -87,7 +87,7 @@ export default function CvBankPromo() {
             >
               <Link
                 href="/cv-bank"
-                className="inline-flex items-center gap-2 bg-white text-[#1877f2] font-bold px-7 py-3.5 rounded-full hover:bg-gray-50 transition-colors duration-300 text-sm sm:text-base"
+                className="inline-flex items-center gap-2 bg-white text-primary font-bold px-7 py-3.5 rounded-full hover:bg-gray-50 transition-colors duration-300 text-sm sm:text-base"
               >
                 Submit Your CV
                 <ArrowRight className="w-4 h-4" />

@@ -122,7 +122,7 @@ function PartnerCard({
       {/* Badge */}
       {featured && badge && (
         <span
-          className="absolute top-4 left-1/2 -translate-x-1/2 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full whitespace-nowrap"
+          className="absolute top-4 left-1/2 -translate-x-1/2 text-micro font-bold tracking-widest uppercase px-3 py-1 rounded-full whitespace-nowrap"
           style={{
             background: "linear-gradient(135deg, #6aa5ff22, #3a77ff22)",
             color: "#3a77ff",
@@ -219,7 +219,7 @@ function CountPill({ count, label }: { count: number; label: string }) {
       }}
     >
       <span
-        className="w-5 h-5 rounded-full flex items-center justify-center text-white text-[10px] font-bold"
+        className="w-5 h-5 rounded-full flex items-center justify-center text-white text-micro font-bold"
         style={{ background: "linear-gradient(135deg, #6aa5ff, #3a77ff)" }}
       >
         {count}

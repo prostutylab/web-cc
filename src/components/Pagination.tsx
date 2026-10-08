@@ -59,8 +59,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
               disabled={loading}
               className={`p-2 text-sm font-medium rounded-full min-w-[40px] ${
                 currentPage === page
-                  ? "bg-[#0A5FD2] text-white"
-                  : "bg-[#0A5FD236] text-[#0A5FD2] hover:bg-[#0A5FD220]"
+                  ? "bg-primary text-white"
+                  : "bg-primary/20 text-primary-hover hover:bg-primary/10"
               }`}
             >
               {page}
@@ -68,7 +68,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
           ) : (
             <span
               key={`ellipsis-${index}`}
-              className="px-2 text-gray-400 text-sm select-none"
+              className="px-2 text-subtle text-sm select-none"
             >
               {page}
             </span>

@@ -89,7 +89,7 @@ export default function ParticipantsSection() {
             PARTICIPATING{" "}
             <span className="text-blue-400">ORGANIZATIONS</span>
           </h2>
-          <p className="text-gray-400 text-base lg:text-lg max-w-2xl mx-auto">
+          <p className="text-subtle text-base lg:text-lg max-w-2xl mx-auto">
             40+ leading corporate and multinational organizations joining BUP
             Career &amp; Education Fest 2026 — spanning banking, telecom, FMCG,
             pharma, fintech, NGO, and more.

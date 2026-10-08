@@ -116,8 +116,11 @@ cc-web/
 
 | Token | Value | Usage |
 |---|---|---|
-| `--primary` / `text-primary` / `bg-primary` | `#1877f2` | Buttons, links, accents |
-| `--primary-hover` / `bg-primary-hover` | `#1456c4` | Hover state for primary |
+| `--primary` / `text-primary` / `bg-primary` | `#1565d8` | Buttons, links, accents (white text on it is 5.4:1, AA) |
+| `--primary-hover` / `bg-primary-hover` | `#104fb0` | Hover state for primary |
+| `--color-primary-bright` | `#1877f2` | Original bright blue. Decoration only, never behind text (4.2:1 with white fails AA) |
+| `--accent` / `bg-accent` | `#1c9090` | Logo teal. Fills and large decoration only |
+| `--accent-strong` / `text-accent-strong` | `#137373` | Teal safe for text and buttons |
 | `--primary-light` | `#4a9eff` | Light accents, dark-section borders |
 | `--secondary` / `bg-secondary` | `#0b2630` | Dark backgrounds, secondary buttons |
 | `--secondary-light` | `#0d2040` | Hero background base |
@@ -126,12 +129,24 @@ cc-web/
 | `--surface-subtle` | `#f1f5f9` | Light section backgrounds |
 | `--text-heading` / `text-heading` | `#0f172a` | All h1–h6 text |
 | `--text-body` / `text-body` | `#334155` | Body paragraphs |
-| `--text-muted` / `text-muted` | `#64748b` | Secondary descriptions |
-| `--text-subtle` / `text-subtle` | `#94a3b8` | Placeholder, disabled |
+| `--text-muted` / `text-muted` | `#475569` | Secondary descriptions |
+| `--text-subtle` / `text-subtle` | `#5b6b82` | Hints and captions (5.4:1 on white) |
 | `--border` | `#e2e8f0` | Default borders |
-| `--success` | `#16a34a` | Success states |
-| `--error` | `#dc2626` | Error states |
-| `--warning` | `#d97706` | Warning states |
+| `--success` | `#15803d` | Success states |
+| `--error` | `#b91c1c` | Error states |
+| `--warning` | `#b45309` | Warning states |
+
+### 4.2a How tokens are defined
+
+Colors live ONCE in `@theme static { --color-* }` in `globals.css`; the `:root` variables (`--primary`, ...) are aliases. Change a color only there. Never write `bg-[#1877f2]` style arbitrary hex classes for brand colors: use `bg-primary`, `bg-secondary`, `text-primary-light`, etc. Every text/background pair must meet WCAG AA (4.5:1). Never put text on `primary-bright` or `accent`.
+
+Headings inside a `.text-white` or `.on-dark` ancestor inherit its color (base-layer rule). Use `.on-dark` on any navy or blue section whose text is light.
+
+Type scale: `text-micro` (11px, smallest allowed), `text-display`, `text-h1`..`text-h4` (fluid), or the classes `.heading-display`, `.heading-1`..`.heading-4`. Do not add one-off sizes like `text-[13px]`.
+
+Shared components are in `src/components/ui/`: Button, Badge, Card, Chip, Container, SectionHeading, Skeleton, EmptyState, PageHero. Use them for new work. All interactive ones are at least 44px tall. In development, `/styleguide` shows them all.
+
+Motion: `globals.css` turns off CSS animation under `prefers-reduced-motion`, and `MotionProvider` (root layout) does the same for Framer Motion. Any new JS-driven animation or counter must check `useReducedMotion()`.
 
 ### 4.3 Shadows
 

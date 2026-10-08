@@ -113,7 +113,7 @@ const MemberCard = ({ member }: { member: Member }) => {
           </h3>
           {member.designation && (
             <p
-              className="text-[12px] font-medium mt-1 leading-snug tracking-wide uppercase"
+              className="text-xs font-medium mt-1 leading-snug tracking-wide uppercase"
               style={{
                 color: "var(--text-muted)",
                 letterSpacing: "0.04em",

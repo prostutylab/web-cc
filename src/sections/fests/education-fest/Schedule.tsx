@@ -286,8 +286,8 @@ export default function ScheduleSection() {
                       </p>
                       {event.venue && (
                         <div className="flex items-center gap-1 mt-1">
-                          <MapPin className="w-3 h-3 text-gray-400" />
-                          <span className="text-gray-400 text-xs">
+                          <MapPin className="w-3 h-3 text-subtle" />
+                          <span className="text-subtle text-xs">
                             {event.venue}
                           </span>
                         </div>

@@ -108,7 +108,7 @@ export default function ImageUpload({
             <X className="w-3.5 h-3.5" />
           </button>
           <div className="absolute bottom-0 left-0 right-0 bg-black/40 px-2 py-1">
-            <p className="text-white text-[10px] truncate">{url}</p>
+            <p className="text-white text-micro truncate">{url}</p>
           </div>
         </div>
       ) : (

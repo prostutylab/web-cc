@@ -10,19 +10,19 @@ const cards = [
   {
     icon: Target,
     title: "Mission",
-    gradient: "from-[#1877f2] to-[#0b2630]",
+    gradient: "from-primary to-secondary",
     body: "To act as the placement centre for the students as well as the official liaison between the corporate entities and the students of Bangladesh University of Professionals.",
   },
   {
     icon: Eye,
     title: "Vision",
-    gradient: "from-[#0b2630] to-[#1877f2]",
+    gradient: "from-secondary to-primary",
     body: "To play a major role in shaping up the careers of all the students of Bangladesh University Professionals and inspiring them to become the future leaders.",
   },
   {
     icon: Heart,
     title: "Our Values",
-    gradient: "from-gray-700 to-[#0b2630]",
+    gradient: "from-gray-700 to-secondary",
     values: ["Excellence", "Innovation", "Integrity", "Collaboration"],
     colSpan: true,
   },

@@ -8,47 +8,61 @@
    appears more than once must live here.
    ============================================================ */
 
-/* ── 1. CSS Custom Properties ── */
+/* ── 1. Design tokens ──
+   Colors are defined ONCE, in the @theme block below (section 2).
+   The :root variables here are aliases of those values, so older CSS
+   that uses var(--primary) and Tailwind classes like bg-primary always
+   agree. To change a color, change it only in @theme.
+
+   Brand colors come from the logo (navy #0b2630, teal #1c9090) plus
+   the site's blue. Every text/background pair below was checked
+   against WCAG AA (4.5:1 for normal text).
+   ────────────────────────────────────────────────── */
 :root {
   /* Background / Foreground */
-  --background: #ffffff;
-  --foreground: #0f172a;
+  --background: var(--color-surface);
+  --foreground: var(--color-heading);
 
   /* Brand */
-  --primary:          #1877f2;
-  --primary-hover:    #1456c4;
-  --primary-light:    #4a9eff;
-  --primary-muted:    rgba(24, 119, 242, 0.10);
+  --primary:          var(--color-primary);
+  --primary-hover:    var(--color-primary-hover);
+  --primary-light:    var(--color-primary-light);
+  --primary-muted:    rgba(21, 101, 216, 0.10);
 
-  --secondary:        #0b2630;
-  --secondary-light:  #0d2040;
+  --accent:           var(--color-accent);
+  --accent-strong:    var(--color-accent-strong);
+
+  --secondary:        var(--color-secondary);
+  --secondary-light:  var(--color-secondary-light);
 
   /* Surface (light-mode backgrounds) */
-  --surface:          #ffffff;
-  --surface-muted:    #f8fafc;
-  --surface-subtle:   #f1f5f9;
+  --surface:          var(--color-surface);
+  --surface-muted:    var(--color-surface-muted);
+  --surface-subtle:   var(--color-surface-subtle);
 
   /* Text */
-  --text-heading:     #0f172a;
-  --text-body:        #334155;
-  --text-muted:       #64748b;
-  --text-subtle:      #94a3b8;
+  --text-heading:     var(--color-heading);
+  --text-body:        var(--color-body);
+  --text-muted:       var(--color-muted);
+  --text-subtle:      var(--color-subtle);
+  --text-on-dark:       rgba(255, 255, 255, 0.92);
+  --text-on-dark-muted: rgba(255, 255, 255, 0.78);
 
   /* Border */
-  --border:           #e2e8f0;
-  --border-muted:     #f1f5f9;
+  --border:           var(--color-border);
+  --border-muted:     var(--color-border-muted);
 
   /* Status */
-  --success:          #16a34a;
-  --error:            #dc2626;
-  --warning:          #d97706;
+  --success:          var(--color-success);
+  --error:            var(--color-error);
+  --warning:          var(--color-warning);
 
   /* Elevation (shadows) */
   --shadow-sm:  0 1px 3px 0 rgba(0,0,0,0.08), 0 1px 2px -1px rgba(0,0,0,0.06);
   --shadow-md:  0 4px 12px -2px rgba(0,0,0,0.10), 0 2px 6px -2px rgba(0,0,0,0.06);
   --shadow-lg:  0 10px 30px -4px rgba(0,0,0,0.12), 0 4px 10px -4px rgba(0,0,0,0.06);
   --shadow-xl:  0 20px 50px -8px rgba(0,0,0,0.16), 0 8px 20px -6px rgba(0,0,0,0.08);
-  --shadow-primary: 0 8px 32px -4px rgba(24, 119, 242, 0.28);
+  --shadow-primary: 0 8px 32px -4px rgba(21, 101, 216, 0.28);
 
   /* Radii */
   --radius-sm:   0.375rem;   /* 6px  */
@@ -63,49 +77,84 @@
   --transition-base:   250ms ease;
   --transition-slow:   350ms ease;
 
-  /* Section rhythm */
-  --section-y:    5rem;      /* 80px  */
-  --section-y-lg: 7rem;      /* 112px */
+  /* Section rhythm (spacing between page sections; everything else
+     uses Tailwind's spacing scale) */
+  --section-y:    4rem;      /* 64px  on phones */
+  --section-y-lg: 7rem;      /* 112px on desktop */
   --container-max: 1280px;
+
+  /* Minimum comfortable touch target (WCAG 2.5.5 / Apple HIG) */
+  --tap-target: 2.75rem;     /* 44px */
 }
 
 /* ── 2. Tailwind v4 Theme Tokens ──
+   "static" makes every variable below always available as a CSS
+   variable, not only when a utility uses it.
    These become Tailwind utility classes:
-   text-primary, bg-surface, font-heading, etc.
+   text-primary, bg-surface, font-heading, text-display, etc.
    ────────────────────────────────────────────────── */
-@theme {
+@theme static {
   /* Fonts */
   --font-sans:    "Geist", sans-serif;
   --font-heading: "Montserrat", sans-serif;
   --font-display: "Raleway", sans-serif;
   --font-system:  -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
 
-  /* Brand colors */
-  --color-primary:         #1877f2;
-  --color-primary-hover:   #1456c4;
+  /* Brand colors
+     primary         white text on it: 5.4:1, on white: 5.4:1, on #eff6ff: 5.0:1
+     primary-bright  the original brighter blue. Decoration only (no text on it)
+     primary-hover   darker step for hover
+     primary-light   for use on dark backgrounds (5.7:1 on secondary)
+     secondary       logo navy, white text on it: 15.7:1
+     accent          logo teal. Fills and large decoration only (3.9:1 with white)
+     accent-strong   teal that is safe for text and buttons (5.6:1 with white) */
+  --color-primary:         #1565d8;
+  --color-primary-bright:  #1877f2;
+  --color-primary-hover:   #104fb0;
   --color-primary-light:   #4a9eff;
   --color-secondary:       #0b2630;
   --color-secondary-light: #0d2040;
+  --color-accent:          #1c9090;
+  --color-accent-strong:   #137373;
 
-  /* Surface — static defaults; dark mode overrides via [data-theme="dark"] */
+  /* Surface */
   --color-surface:        #ffffff;
   --color-surface-muted:  #f8fafc;
   --color-surface-subtle: #f1f5f9;
 
-  /* Text */
+  /* Text. On white: heading 17:1, body 10.4:1, muted 7.6:1, subtle 5.4:1
+     (subtle also passes on surface-subtle) */
   --color-heading: #0f172a;
   --color-body:    #334155;
-  --color-muted:   #64748b;
-  --color-subtle:  #94a3b8;
+  --color-muted:   #475569;
+  --color-subtle:  #5b6b82;
 
   /* Border */
   --color-border:       #e2e8f0;
   --color-border-muted: #f1f5f9;
 
-  /* Status */
-  --color-success: #16a34a;
-  --color-error:   #dc2626;
-  --color-warning: #d97706;
+  /* Status (text colors; each is >= 4.5:1 on white) */
+  --color-success: #15803d;
+  --color-error:   #b91c1c;
+  --color-warning: #b45309;
+
+  /* Type scale. Fluid sizes use clamp() so phones get smaller headings
+     without extra breakpoint classes. Use these instead of text-[13px].
+       text-micro   11px labels and badges (smallest allowed size)
+       text-display hero headline
+       text-h1..h4  page and section headings */
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.4;
+  --text-display: clamp(2.25rem, 7vw, 4.25rem);
+  --text-display--line-height: 1.05;
+  --text-h1: clamp(2rem, 5vw, 3rem);
+  --text-h1--line-height: 1.1;
+  --text-h2: clamp(1.625rem, 3.6vw, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.25rem, 2.4vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.3;
 
   /* Custom breakpoint for very small devices */
   --breakpoint-xm: 360px;
@@ -137,11 +186,57 @@ body {
     font-weight: 700;
     color: var(--text-heading);
   }
+
+  /* Headings used to ignore the color of the section they sit in, so a
+     heading inside a dark section with text-white stayed dark navy
+     (the Talent Hub hero, About "What We Do", Board-In "Pro Tips").
+     Inside .text-white or .on-dark they now inherit instead. :where()
+     keeps the specificity at zero, so any explicit text-* class on the
+     heading itself still wins. */
+  :where(.text-white, .on-dark) :is(h1, h2, h3, h4, h5, h6) {
+    color: inherit;
+  }
+
+  /* Visible keyboard focus everywhere. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  :where(.text-white, .on-dark) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: #ffffff;
+  }
 }
 
 /* Hero / display headings — apply font-display class manually */
 .font-display {
   font-family: "Raleway", sans-serif;
+}
+
+/* One heading style set for every page. Use these classes (or the
+   matching text-h1..h4 / text-display sizes) instead of one-off sizes.
+   They live in @layer components, so a Tailwind utility on the same
+   element still overrides them. */
+@layer components {
+  .heading-display { font-family: "Raleway", sans-serif; font-size: var(--text-display); line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+  .heading-1 { font-size: var(--text-h1); line-height: 1.1;  font-weight: 800; letter-spacing: -0.015em; }
+  .heading-2 { font-size: var(--text-h2); line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+  .heading-3 { font-size: var(--text-h3); line-height: 1.25; font-weight: 700; }
+  .heading-4 { font-size: var(--text-h4); line-height: 1.3;  font-weight: 700; }
+}
+
+/* ── Motion preferences ──
+   People who set "reduce motion" in their OS get no animation:
+   CSS transitions and keyframes are cut to near zero, smooth scrolling
+   is off, and the logo marquee stops. Framer Motion animations are
+   handled in MotionProvider (MotionConfig reducedMotion="user"). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card:hover { transform: none; }
 }
 
 /* ── 4. Layout Utilities ── */
@@ -185,6 +280,11 @@ body {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--primary);
+}
+
+/* Same label on a navy or blue background */
+.section-label-light {
+  color: var(--primary-light);
 }
 
 /* ── 5. Component Tokens ── */
@@ -256,7 +356,7 @@ body {
 /* Placeholder */
 .tiptap.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
-  color: #94a3b8;
+  color: var(--text-subtle);
   float: left;
   height: 0;
   pointer-events: none;
@@ -271,7 +371,7 @@ body {
   font-size: 0.9375rem;   /* 15px */
   line-height: 1.75;
   color: #1e293b;
-  caret-color: #1877f2;
+  caret-color: var(--primary);
 }
 
 .rte-body > * + * { margin-top: 1rem; }
@@ -308,13 +408,13 @@ body {
 .rte-body mark { background: #fef08a; color: inherit; border-radius: 3px; padding: 0 2px; }
 
 .rte-body a.rte-link {
-  color: #1877f2;
+  color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(24,119,242,0.4);
+  text-decoration-color: rgba(21,101,216,0.4);
   transition: text-decoration-color 150ms;
 }
-.rte-body a.rte-link:hover { text-decoration-color: #1877f2; }
+.rte-body a.rte-link:hover { text-decoration-color: var(--primary); }
 
 .rte-body code:not(.rte-codeblock code) {
   background: #f1f5f9;
@@ -338,7 +438,7 @@ body {
 }
 
 .rte-body blockquote.rte-blockquote {
-  border-left: 3px solid #1877f2;
+  border-left: 3px solid var(--primary);
   padding-left: 1.25rem;
   color: #475569;
   font-style: italic;
@@ -409,7 +509,7 @@ body {
   color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(24,119,242,0.35);
+  text-decoration-color: rgba(21,101,216,0.35);
   transition: text-decoration-color 150ms;
 }
 .article-prose a:hover { text-decoration-color: var(--primary); }

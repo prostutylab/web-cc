@@ -52,14 +52,14 @@ export default function HeroSection() {
 
               {/* Trust Bank + BMTF "Powered by" line with logos */}
               <div className="flex items-center gap-2 sm:gap-3 mt-3 flex-wrap">
-                <span className="text-gray-400 text-xs sm:text-sm">Powered by</span>
+                <span className="text-subtle text-xs sm:text-sm">Powered by</span>
                 <img
                   src="/affiliations/signature/trust-bank.png"
                   alt="Trust Bank PLC"
                   className="h-5 sm:h-6 lg:h-7 object-contain"
                 />
                 <span className="text-gray-500 text-xs">·</span>
-                <span className="text-gray-400 text-xs sm:text-sm">Co-Powered by</span>
+                <span className="text-subtle text-xs sm:text-sm">Co-Powered by</span>
                 <img
                   src="/affiliations/signature/bmtf.png"
                   alt="BMTF"
@@ -79,7 +79,7 @@ export default function HeroSection() {
         <div className="max-w-[1280px] mx-auto px-4 sm:px-8 py-16 lg:py-20">
           {/* Description */}
           <FadeIn direction="up" className="mb-16 lg:mb-20 max-w-4xl">
-            <span className="section-label mb-4 block">About the Fest</span>
+            <span className="section-label section-label-light mb-4 block">About the Fest</span>
             <p className="text-gray-300 text-sm lg:text-lg leading-relaxed mb-5">
               BUP Career Club proudly unveils the{" "}
               <strong className="text-white">9th edition</strong> of its flagship
@@ -165,7 +165,7 @@ export default function HeroSection() {
                     <h3 className="text-white font-bold text-lg mb-3 font-heading">
                       {card.title}
                     </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed">
+                    <p className="text-subtle text-sm leading-relaxed">
                       {card.desc}
                     </p>
                   </div>

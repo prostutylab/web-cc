@@ -339,7 +339,7 @@ export default function MicRegisterForm() {
                         <div className="text-xl sm:text-2xl font-bold text-primary tabular-nums">
                           {String(c.value).padStart(2, "0")}
                         </div>
-                        <div className="text-[10px] uppercase text-muted">
+                        <div className="text-micro uppercase text-muted">
                           {c.label}
                         </div>
                       </div>

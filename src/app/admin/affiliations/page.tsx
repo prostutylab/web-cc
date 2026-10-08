@@ -130,13 +130,13 @@ export default async function AffiliationsAdminPage() {
                         {company.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="text-[11px] px-2 py-0.5 bg-blue-50 text-blue-600 rounded-full font-medium"
+                            className="text-micro px-2 py-0.5 bg-blue-50 text-blue-600 rounded-full font-medium"
                           >
                             {tag}
                           </span>
                         ))}
                         {company.tags.length > 3 && (
-                          <span className="text-[11px] px-2 py-0.5 bg-gray-100 text-gray-500 rounded-full">
+                          <span className="text-micro px-2 py-0.5 bg-gray-100 text-gray-500 rounded-full">
                             +{company.tags.length - 3}
                           </span>
                         )}

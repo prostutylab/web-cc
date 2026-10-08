@@ -152,7 +152,7 @@ export default function HeroSection() {
               className="w-[7px] h-[7px] rounded-full shrink-0 animate-pulse"
               style={{ backgroundColor: "#4a9eff" }}
             />
-            <span className="text-white/70 text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase">
+            <span className="text-white/70 text-micro sm:text-[11px] font-semibold tracking-widest uppercase">
               One of the largest Career clubs in Bangladesh
             </span>
           </motion.div>
@@ -255,12 +255,12 @@ export default function HeroSection() {
                   <h3 className="text-white font-bold text-sm mb-2">
                     {card.title}
                   </h3>
-                  <p className="text-white/80 text-[12px] leading-relaxed flex-1">
+                  <p className="text-white/80 text-xs leading-relaxed flex-1">
                     {card.description}
                   </p>
                   <Link
                     href={card.href}
-                    className="mt-4 self-start text-[12px] font-semibold px-4 py-1.5 rounded-full border transition-all duration-200 hover:bg-[#4a9eff]/15 active:scale-95"
+                    className="mt-4 self-start text-xs font-semibold px-4 py-1.5 rounded-full border transition-all duration-200 hover:bg-primary-light/15 active:scale-95"
                     style={{
                       color: "#4a9eff",
                       borderColor: "rgba(74,158,255,0.4)",
@@ -288,7 +288,7 @@ export default function HeroSection() {
                   }}
                   className={`rounded-full transition-all duration-300 ${
                     activeCard === i
-                      ? "w-5 h-1.5 bg-[#4a9eff]"
+                      ? "w-5 h-1.5 bg-primary-light"
                       : "w-1.5 h-1.5 bg-white/25"
                   }`}
                 />
@@ -307,7 +307,7 @@ export default function HeroSection() {
               <motion.div
                 key={card.title}
                 variants={cardVariants}
-                className="flex flex-col text-left rounded-2xl p-5 sm:p-6 border backdrop-blur-xl transition-all duration-300 hover:border-[#4a9eff]/50"
+                className="flex flex-col text-left rounded-2xl p-5 sm:p-6 border backdrop-blur-xl transition-all duration-300 hover:border-primary-light/50"
                 style={{
                   backgroundColor: "rgba(30,95,224,0.12)",
                   borderColor: "rgba(74,158,255,0.25)",
@@ -316,12 +316,12 @@ export default function HeroSection() {
                 <h3 className="text-white font-bold text-sm mb-2">
                   {card.title}
                 </h3>
-                <p className="text-white/60 text-[12px] sm:text-[13px] leading-relaxed flex-1">
+                <p className="text-white/60 text-xs sm:text-[13px] leading-relaxed flex-1">
                   {card.description}
                 </p>
                 <Link
                   href={card.href}
-                  className="mt-4 self-start text-[12px] font-semibold px-4 py-1.5 rounded-full border transition-all duration-200 hover:bg-[#4a9eff]/15 active:scale-95"
+                  className="mt-4 self-start text-xs font-semibold px-4 py-1.5 rounded-full border transition-all duration-200 hover:bg-primary-light/15 active:scale-95"
                   style={{
                     color: "#4a9eff",
                     borderColor: "rgba(74,158,255,0.4)",

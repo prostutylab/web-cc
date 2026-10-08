@@ -167,21 +167,21 @@ export default function SeminarsSection() {
 
             {/* Content */}
             <div className="p-6 lg:p-8">
-              <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-3xl">
+              <p className="text-subtle text-sm leading-relaxed mb-6 max-w-3xl">
                 {panelDiscussion.description}
               </p>
 
               {/* Meta row */}
               <div className="flex flex-wrap gap-4 mb-8">
-                <div className="flex items-center gap-2 text-gray-400 text-sm">
+                <div className="flex items-center gap-2 text-subtle text-sm">
                   <Calendar className="w-4 h-4 text-purple-400" />
                   <span>{panelDiscussion.date}</span>
                 </div>
-                <div className="flex items-center gap-2 text-gray-400 text-sm">
+                <div className="flex items-center gap-2 text-subtle text-sm">
                   <Clock className="w-4 h-4 text-purple-400" />
                   <span>{panelDiscussion.time}</span>
                 </div>
-                <div className="flex items-center gap-2 text-gray-400 text-sm">
+                <div className="flex items-center gap-2 text-subtle text-sm">
                   <MapPin className="w-4 h-4 text-purple-400" />
                   <span>{panelDiscussion.venue}</span>
                 </div>
@@ -213,7 +213,7 @@ export default function SeminarsSection() {
                         <p className="text-white font-semibold text-sm mb-0.5 leading-tight">
                           {speaker.name}
                         </p>
-                        <p className="text-gray-400 text-xs mb-1 leading-tight">
+                        <p className="text-subtle text-xs mb-1 leading-tight">
                           {speaker.designation}
                         </p>
                         <p className="text-purple-400 text-xs font-medium mb-1">
@@ -240,7 +240,7 @@ export default function SeminarsSection() {
                   <p className="text-white font-semibold text-sm">
                     {panelDiscussion.moderator.name}
                   </p>
-                  <p className="text-gray-400 text-xs">
+                  <p className="text-subtle text-xs">
                     {panelDiscussion.moderator.designation} ·{" "}
                     {panelDiscussion.moderator.org}
                   </p>
@@ -378,19 +378,19 @@ export default function SeminarsSection() {
                 <h3 className="text-white text-3xl sm:text-4xl lg:text-5xl font-bold font-heading mb-4">
                   {meetTheCEO.title}
                 </h3>
-                <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                <p className="text-subtle text-sm leading-relaxed mb-6">
                   {meetTheCEO.description}
                 </p>
                 <div className="space-y-2 mb-6">
-                  <div className="flex items-center gap-2 text-gray-400 text-sm">
+                  <div className="flex items-center gap-2 text-subtle text-sm">
                     <Calendar className="w-4 h-4 text-amber-400" />
                     <span>{meetTheCEO.date}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-400 text-sm">
+                  <div className="flex items-center gap-2 text-subtle text-sm">
                     <Clock className="w-4 h-4 text-amber-400" />
                     <span>{meetTheCEO.time}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-gray-400 text-sm">
+                  <div className="flex items-center gap-2 text-subtle text-sm">
                     <MapPin className="w-4 h-4 text-amber-400" />
                     <span>{meetTheCEO.venue}</span>
                   </div>

@@ -233,7 +233,7 @@ export default function CvBankPage() {
         {/* ── Hero ── */}
         <section
           aria-label="CV Bank introduction"
-          className="relative py-24 lg:py-32 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/90 to-[#0b2630] text-white overflow-hidden"
+          className="relative py-24 lg:py-32 bg-gradient-to-br from-primary via-primary/90 to-secondary text-white overflow-hidden"
         >
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <FadeIn direction="down" duration={0.6}>
@@ -269,10 +269,10 @@ export default function CvBankPage() {
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn direction="up">
               <div className="text-center mb-12">
-                <h2 className="text-3xl sm:text-4xl font-bold text-[#0b2630] mb-6">
+                <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-6">
                   Submit Your CV
                 </h2>
-                <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full mb-6" />
+                <div className="w-24 h-1 bg-primary mx-auto rounded-full mb-6" />
                 <p className="text-gray-600 text-lg leading-relaxed">
                   Fill in your details. We&apos;ll make your profile available
                   to verified recruiters in our network — for free, always.
@@ -294,10 +294,10 @@ export default function CvBankPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn direction="up">
               <div className="text-center mb-16">
-                <h2 className="text-3xl sm:text-4xl font-bold text-[#0b2630] mb-6">
+                <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-6">
                   Why Talent Hub?
                 </h2>
-                <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full" />
+                <div className="w-24 h-1 bg-primary mx-auto rounded-full" />
                 <p className="text-gray-600 mt-6 text-lg max-w-2xl mx-auto">
                   Landing an opportunity shouldn&apos;t depend entirely on you
                   finding it. Let recruiters find you instead.
@@ -308,7 +308,7 @@ export default function CvBankPage() {
             <div className="grid md:grid-cols-3 gap-8 items-stretch">
               {benefits.map((b, i) => (
                 <FadeIn key={b.title} direction="up" delay={i * 0.1} className="h-full">
-                  <article className="h-full bg-gradient-to-br from-[#1877f2] to-[#0b2630] rounded-xl p-8 text-white text-center hover:-translate-y-1 transition-all">
+                  <article className="h-full bg-gradient-to-br from-primary to-secondary rounded-xl p-8 text-white text-center hover:-translate-y-1 transition-all">
                     <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
                       <b.icon className="w-8 h-8" aria-hidden="true" />
                     </div>
@@ -329,10 +329,10 @@ export default function CvBankPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn direction="up">
               <div className="text-center mb-16">
-                <h2 className="text-3xl sm:text-4xl font-bold text-[#0b2630] mb-6">
+                <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-6">
                   How It Works
                 </h2>
-                <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full" />
+                <div className="w-24 h-1 bg-primary mx-auto rounded-full" />
               </div>
             </FadeIn>
 
@@ -353,7 +353,7 @@ export default function CvBankPage() {
                     >
                       {step.number}
                     </p>
-                    <h3 className="text-xl font-bold text-[#0b2630] mb-3">
+                    <h3 className="text-xl font-bold text-secondary mb-3">
                       {step.title}
                     </h3>
                     <p className="text-gray-600 leading-relaxed">{step.body}</p>
@@ -372,10 +372,10 @@ export default function CvBankPage() {
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <FadeIn direction="up">
               <div className="text-center mb-12">
-                <h2 className="text-3xl sm:text-4xl font-bold text-[#0b2630] mb-6">
+                <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-6">
                   Frequently Asked Questions
                 </h2>
-                <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full" />
+                <div className="w-24 h-1 bg-primary mx-auto rounded-full" />
               </div>
             </FadeIn>
 
@@ -383,7 +383,7 @@ export default function CvBankPage() {
               {faqs.map((faq, i) => (
                 <FadeIn key={faq.q} direction="up" delay={i * 0.08}>
                   <div className="bg-white rounded-xl border border-gray-100 shadow-sm px-6 py-5">
-                    <dt className="font-bold text-[#0b2630] mb-2">{faq.q}</dt>
+                    <dt className="font-bold text-secondary mb-2">{faq.q}</dt>
                     <dd className="text-gray-600 leading-relaxed text-sm">
                       {faq.a}
                     </dd>
@@ -397,7 +397,7 @@ export default function CvBankPage() {
         {/* ── CTA ── */}
         <section
           aria-label="Call to action"
-          className="py-16 sm:py-20 bg-gradient-to-br from-[#0b2630] to-[#1877f2]"
+          className="py-16 sm:py-20 bg-gradient-to-br from-secondary to-primary"
         >
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
@@ -410,7 +410,7 @@ export default function CvBankPage() {
             </p>
             <a
               href="#submit-form"
-              className="inline-block bg-white text-[#1877f2] px-8 py-4 rounded-lg font-bold hover:bg-gray-50 transition-colors duration-300"
+              className="inline-block bg-white text-primary px-8 py-4 rounded-lg font-bold hover:bg-gray-50 transition-colors duration-300"
             >
               Submit Your CV Now
             </a>

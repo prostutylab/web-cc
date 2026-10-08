@@ -278,7 +278,7 @@ export default function BoardInRegisterPage() {
               className=" object-contain"
             />
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#0b2630] mb-2">
+          <h1 className="text-3xl sm:text-4xl font-bold text-secondary mb-2">
            StudyIN Presents BOARD-IN Registration
           </h1>
           <p className="text-gray-600">Join BUP Career Club</p>
@@ -290,20 +290,20 @@ export default function BoardInRegisterPage() {
             <div className="flex items-center flex-1">
               <div
                 className={`flex items-center justify-center w-12 h-12 rounded-full font-semibold text-white transition-all ${
-                  currentStep >= 1 ? "bg-[#1877f2]" : "bg-gray-300"
+                  currentStep >= 1 ? "bg-primary" : "bg-gray-300"
                 }`}
               >
                 1
               </div>
               <div
                 className={`flex-1 h-1 mx-4 transition-all ${
-                  currentStep >= 2 ? "bg-[#1877f2]" : "bg-gray-300"
+                  currentStep >= 2 ? "bg-primary" : "bg-gray-300"
                 }`}
               />
               <div
                 className={`flex items-center justify-center w-12 h-12 rounded-full font-semibold transition-all ${
                   currentStep >= 2
-                    ? "bg-[#1877f2] text-white"
+                    ? "bg-primary text-white"
                     : "bg-gray-300 text-gray-600"
                 }`}
               >
@@ -312,10 +312,10 @@ export default function BoardInRegisterPage() {
             </div>
           </div>
           <div className="flex justify-between text-sm text-gray-600">
-            <span className={currentStep === 1 ? "text-[#1877f2] font-semibold" : ""}>
+            <span className={currentStep === 1 ? "text-primary font-semibold" : ""}>
               Personal Information
             </span>
-            <span className={currentStep === 2 ? "text-[#1877f2] font-semibold" : ""}>
+            <span className={currentStep === 2 ? "text-primary font-semibold" : ""}>
               Additional Details
             </span>
           </div>
@@ -332,7 +332,7 @@ export default function BoardInRegisterPage() {
         <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8 lg:p-10">
           {currentStep === 1 ? (
             <div className="space-y-6">
-              <h2 className="text-2xl font-bold text-[#0b2630] mb-6">
+              <h2 className="text-2xl font-bold text-secondary mb-6">
                 Step 1: Personal Information
               </h2>
 
@@ -345,7 +345,7 @@ export default function BoardInRegisterPage() {
                   type="text"
                   value={formData.name}
                   onChange={(e) => handleFormChange("name", e.target.value)}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
                     errors.name ? "border-red-500" : "border-gray-300"
                   }`}
                   placeholder="Enter your full name"
@@ -364,7 +364,7 @@ export default function BoardInRegisterPage() {
                   type="email"
                   value={formData.email}
                   onChange={(e) => handleFormChange("email", e.target.value)}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
                     errors.email ? "border-red-500" : "border-gray-300"
                   }`}
                   placeholder="Enter your email"
@@ -382,7 +382,7 @@ export default function BoardInRegisterPage() {
                 <select
                   value={formData.department}
                   onChange={(e) => handleFormChange("department", e.target.value)}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
                     errors.department ? "border-red-500" : "border-gray-300"
                   }`}
                 >
@@ -406,7 +406,7 @@ export default function BoardInRegisterPage() {
                 <select
                   value={formData.batch}
                   onChange={(e) => handleFormChange("batch", e.target.value)}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
                     errors.batch ? "border-red-500" : "border-gray-300"
                   }`}
                 >
@@ -428,7 +428,7 @@ export default function BoardInRegisterPage() {
                   type="text"
                   value={formData.universityId}
                   onChange={(e) => handleFormChange("universityId", e.target.value)}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
                     errors.universityId ? "border-red-500" : "border-gray-300"
                   }`}
                   placeholder="24250000001"
@@ -448,7 +448,7 @@ export default function BoardInRegisterPage() {
                   value={formData.whyJoinClub}
                   onChange={(e) => handleFormChange("whyJoinClub", e.target.value)}
                   rows={5}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
                     errors.whyJoinClub ? "border-red-500" : "border-gray-300"
                   }`}
                   placeholder="Write your answer here..."
@@ -467,7 +467,7 @@ export default function BoardInRegisterPage() {
                 <select
                   value={formData.interestedCluster}
                   onChange={(e) => handleFormChange("interestedCluster", e.target.value)}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
                     errors.interestedCluster ? "border-red-500" : "border-gray-300"
                   }`}
                 >
@@ -487,7 +487,7 @@ export default function BoardInRegisterPage() {
               <div className="flex justify-end pt-6">
                 <button
                   onClick={handleNextStep}
-                  className="flex items-center px-6 py-3 bg-[#1877f2] text-white rounded-lg font-semibold hover:bg-[#1877f2]/90 transition-colors"
+                  className="flex items-center px-6 py-3 bg-primary text-white rounded-lg font-semibold hover:bg-primary/90 transition-colors"
                 >
                   Next <ArrowRight className="w-5 h-5 ml-2" />
                 </button>
@@ -495,7 +495,7 @@ export default function BoardInRegisterPage() {
             </div>
           ) : (
             <div className="space-y-6">
-              <h2 className="text-2xl font-bold text-[#0b2630] mb-6">
+              <h2 className="text-2xl font-bold text-secondary mb-6">
                 Step 2: Additional Details
               </h2>
 
@@ -511,7 +511,7 @@ export default function BoardInRegisterPage() {
                     handleFormChange("whyInterestedCluster", e.target.value)
                   }
                   rows={5}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
                     errors.whyInterestedCluster ? "border-red-500" : "border-gray-300"
                   }`}
                   placeholder="Write your answer here..."
@@ -534,7 +534,7 @@ export default function BoardInRegisterPage() {
                   value={formData.strengthsWeaknesses}
                   onChange={(e) => handleFormChange("strengthsWeaknesses", e.target.value)}
                   rows={5}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
                     errors.strengthsWeaknesses ? "border-red-500" : "border-gray-300"
                   }`}
                   placeholder="Write your answer here..."
@@ -556,7 +556,7 @@ export default function BoardInRegisterPage() {
                   type="text"
                   value={formData.movieCharacter}
                   onChange={(e) => handleFormChange("movieCharacter", e.target.value)}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
                     errors.movieCharacter ? "border-red-500" : "border-gray-300"
                   }`}
                   placeholder="Enter Movie Name"
@@ -581,7 +581,7 @@ export default function BoardInRegisterPage() {
                         type="checkbox"
                         checked={formData.softwareSkills.includes(skill)}
                         onChange={() => handleSkillToggle(skill)}
-                        className="w-4 h-4 text-[#1877f2] border-gray-300 rounded focus:ring-[#1877f2]"
+                        className="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary"
                       />
                       <span className="text-sm text-gray-700">{skill}</span>
                     </label>
@@ -595,7 +595,7 @@ export default function BoardInRegisterPage() {
                       onChange={(e) =>
                         handleFormChange("otherSoftwareSkill", e.target.value)
                       }
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                       placeholder="Specify other software skills"
                     />
                   </div>
@@ -611,7 +611,7 @@ export default function BoardInRegisterPage() {
                   type="url"
                   value={formData.facebookUrl}
                   onChange={(e) => handleFormChange("facebookUrl", e.target.value)}
-                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent ${
+                  className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
                     errors.facebookUrl ? "border-red-500" : "border-gray-300"
                   }`}
                   placeholder="https://facebook.com/yourprofile"
@@ -630,7 +630,7 @@ export default function BoardInRegisterPage() {
                   type="url"
                   value={formData.linkedinUrl}
                   onChange={(e) => handleFormChange("linkedinUrl", e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#1877f2] focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
                   placeholder="https://linkedin.com/in/yourprofile"
                 />
               </div>
@@ -663,10 +663,10 @@ export default function BoardInRegisterPage() {
                   </div>
                 ) : (
                   <div className="mt-1">
-                    <div className="flex items-center justify-between p-4 bg-[#1877f2]/10 border-2 border-[#1877f2] rounded-lg">
+                    <div className="flex items-center justify-between p-4 bg-primary/10 border-2 border-primary rounded-lg">
                       <div className="flex items-center space-x-3 flex-1">
                         <div className="flex-shrink-0">
-                          <div className="w-10 h-10 bg-[#1877f2] rounded-lg flex items-center justify-center">
+                          <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
                             <Upload className="w-6 h-6 text-white" />
                           </div>
                         </div>
@@ -681,7 +681,7 @@ export default function BoardInRegisterPage() {
                       </div>
                       <div className="flex items-center space-x-2 ml-4">
                         <label className="cursor-pointer">
-                          <span className="px-3 py-2 text-sm font-medium text-[#1877f2] hover:text-[#1877f2]/80 transition-colors">
+                          <span className="px-3 py-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors">
                             Replace
                           </span>
                           <input
@@ -723,7 +723,7 @@ export default function BoardInRegisterPage() {
                 <button
                   onClick={handleSubmit}
                   disabled={isLoading}
-                  className="flex items-center px-6 py-3 bg-[#1877f2] text-white rounded-lg font-semibold hover:bg-[#1877f2]/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center px-6 py-3 bg-primary text-white rounded-lg font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   {isLoading ? "Submitting..." : "Submit Registration"}
                 </button>

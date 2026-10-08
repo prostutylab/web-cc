@@ -21,7 +21,7 @@ export default function CareerEdgePage() {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-24 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/90 to-[#0b2630] text-white">
+      <section className="relative py-24 bg-gradient-to-br from-primary via-primary/90 to-secondary text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6">
             Career Edge 2025
@@ -38,7 +38,7 @@ export default function CareerEdgePage() {
         {/* <div className="flex flex-col mt-10 sm:flex-row items-center gap-4 justify-center">
           <Link
             href="/events/career-edge/register"
-            className="inline-flex w-auto max-w-max bg-white text-[#0b2630] px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300"
+            className="inline-flex w-auto max-w-max bg-white text-secondary px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300"
           >
             Register Now <ArrowRight className="w-5 h-5 ml-2" />
           </Link>
@@ -60,10 +60,10 @@ export default function CareerEdgePage() {
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0b2630] mb-6">
+            <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-6">
               About Career Edge 2025
             </h2>
-            <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full"></div>
+            <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
           </div>
 
           <div className="max-w-4xl mx-auto">
@@ -98,14 +98,14 @@ export default function CareerEdgePage() {
       <section className="py-16 sm:py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0b2630] mb-6">
+            <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-6">
               What It Offers?
             </h2>
-            <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full"></div>
+            <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-gradient-to-br hover:-translate-y-1 transition-all from-[#1877f2] to-[#0b2630] rounded-xl p-8 text-white text-center">
+            <div className="bg-gradient-to-br hover:-translate-y-1 transition-all from-primary to-secondary rounded-xl p-8 text-white text-center">
               <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Zap className="w-8 h-8" />
               </div>
@@ -118,7 +118,7 @@ export default function CareerEdgePage() {
               </p>
             </div>
 
-            <div className="bg-gradient-to-br from-[#0b2630] hover:-translate-y-1 transition-all to-[#1877f2] rounded-xl p-8 text-white text-center">
+            <div className="bg-gradient-to-br from-secondary hover:-translate-y-1 transition-all to-primary rounded-xl p-8 text-white text-center">
               <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Target className="w-8 h-8" />
               </div>
@@ -131,7 +131,7 @@ export default function CareerEdgePage() {
               </p>
             </div>
 
-            <div className="bg-gradient-to-br hover:-translate-y-1 transition-all from-[#1877f2] to-[#0b2630] rounded-xl p-8 text-white text-center">
+            <div className="bg-gradient-to-br hover:-translate-y-1 transition-all from-primary to-secondary rounded-xl p-8 text-white text-center">
               <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
                 <BookOpen className="w-8 h-8" />
               </div>
@@ -151,16 +151,16 @@ export default function CareerEdgePage() {
       <section className="py-16 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0b2630] mb-6">
+            <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-6">
               Skill Development Segments
             </h2>
-            <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full"></div>
+            <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {/* Data Segment */}
-            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-[#1877f2]/20 hover:shadow-xl transition-shadow">
-              <div className="bg-gradient-to-br from-[#1877f2] to-[#0b2630] p-8 text-white">
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-primary/20 hover:shadow-xl transition-shadow">
+              <div className="bg-gradient-to-br from-primary to-secondary p-8 text-white">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
                     <BarChart3 className="w-7 h-7" />
@@ -174,11 +174,11 @@ export default function CareerEdgePage() {
               <div className="p-8">
                 <div className="space-y-5">
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 bg-[#1877f2]/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                      <Code className="w-5 h-5 text-[#1877f2]" />
+                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                      <Code className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#0b2630] mb-1">
+                      <h4 className="font-bold text-secondary mb-1">
                         Microsoft Excel
                       </h4>
                       <p className="text-gray-600 text-sm leading-relaxed">
@@ -188,11 +188,11 @@ export default function CareerEdgePage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 bg-[#1877f2]/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                      <BarChart3 className="w-5 h-5 text-[#1877f2]" />
+                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                      <BarChart3 className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#0b2630] mb-1">SQL</h4>
+                      <h4 className="font-bold text-secondary mb-1">SQL</h4>
                       <p className="text-gray-600 text-sm leading-relaxed">
                         Develop expertise in data querying, database
                         structuring, and extracting actionable insights.
@@ -204,8 +204,8 @@ export default function CareerEdgePage() {
             </div>
 
             {/* Creative Segment */}
-            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-[#0b2630]/20 hover:shadow-xl transition-shadow">
-              <div className="bg-gradient-to-br from-[#0b2630] to-[#1877f2] p-8 text-white">
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-secondary/20 hover:shadow-xl transition-shadow">
+              <div className="bg-gradient-to-br from-secondary to-primary p-8 text-white">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
                     <Palette className="w-7 h-7" />
@@ -219,11 +219,11 @@ export default function CareerEdgePage() {
               <div className="p-8">
                 <div className="space-y-5">
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 bg-[#1877f2]/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                      <Palette className="w-5 h-5 text-[#1877f2]" />
+                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                      <Palette className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#0b2630] mb-1">Canva</h4>
+                      <h4 className="font-bold text-secondary mb-1">Canva</h4>
                       <p className="text-gray-600 text-sm leading-relaxed">
                         Master visual design, content creation, and impactful
                         storytelling through engaging graphics.
@@ -231,11 +231,11 @@ export default function CareerEdgePage() {
                     </div>
                   </div>
                   <div className="flex items-start gap-4">
-                    <div className="w-10 h-10 bg-[#1877f2]/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                      <Code className="w-5 h-5 text-[#1877f2]" />
+                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
+                      <Code className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#0b2630] mb-1">CapCut</h4>
+                      <h4 className="font-bold text-secondary mb-1">CapCut</h4>
                       <p className="text-gray-600 text-sm leading-relaxed">
                         Create and edit dynamic, engaging videos with
                         professional effects and polished visual appeal.
@@ -249,7 +249,7 @@ export default function CareerEdgePage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/95 to-[#0b2630]">
+      <section className="py-16 sm:py-20 bg-gradient-to-br from-primary via-primary/95 to-secondary">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">
@@ -302,16 +302,16 @@ export default function CareerEdgePage() {
       <section className="py-16 sm:py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0b2630] mb-6">
+            <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-6">
               Event Schedule
             </h2>
-            <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full"></div>
+            <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
           </div>
 
           <div className=" grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Day 1 & 2 */}
             <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:-translate-y-1 transition-all">
-              <div className="bg-gradient-to-br from-[#1877f2] to-[#0b2630] p-6 text-white">
+              <div className="bg-gradient-to-br from-primary to-secondary p-6 text-white">
                 <div className="flex items-center justify-between mb-4">
                   <Calendar className="w-8 h-8" />
                   <span className="text-2xl font-bold">Day 1 & 2</span>
@@ -333,7 +333,7 @@ export default function CareerEdgePage() {
 
             {/* Day 3 */}
             <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:-translate-y-1 transition-all">
-              <div className="bg-gradient-to-br from-[#0b2630] to-[#1877f2] p-6 text-white">
+              <div className="bg-gradient-to-br from-secondary to-primary p-6 text-white">
                 <div className="flex items-center justify-between mb-4">
                   <Calendar className="w-8 h-8" />
                   <span className="text-2xl font-bold">Day 3</span>
@@ -355,7 +355,7 @@ export default function CareerEdgePage() {
 
             {/* Day 4 */}
             <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:-translate-y-1 transition-all">
-              <div className="bg-gradient-to-br from-[#1877f2] to-[#0b2630] p-6 text-white">
+              <div className="bg-gradient-to-br from-primary to-secondary p-6 text-white">
                 <div className="flex items-center justify-between mb-4">
                   <Calendar className="w-8 h-8" />
                   <span className="text-2xl font-bold">Day 4</span>
@@ -378,7 +378,7 @@ export default function CareerEdgePage() {
 
             {/* Day 5 */}
             <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:-translate-y-1 transition-all">
-              <div className="bg-gradient-to-br from-[#1877f2] to-[#0b2630] p-6 text-white">
+              <div className="bg-gradient-to-br from-primary to-secondary p-6 text-white">
                 <div className="flex items-center justify-between mb-4">
                   <Award className="w-8 h-8" />
                   <span className="text-2xl font-bold">Day 4</span>
@@ -401,7 +401,7 @@ export default function CareerEdgePage() {
           </div>
 
           <div className="mt-12 text-center">
-            <div className="inline-flex items-center bg-[#1877f2] text-white px-6 py-3 rounded-full font-bold">
+            <div className="inline-flex items-center bg-primary text-white px-6 py-3 rounded-full font-bold">
               <Mountain className="w-5 h-5 mr-2" />
               #BeyondTheEdge
             </div>
@@ -410,7 +410,7 @@ export default function CareerEdgePage() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-16 sm:py-20 bg-gradient-to-br from-[#0b2630] to-[#1877f2]">
+      <section className="py-16 sm:py-20 bg-gradient-to-br from-secondary to-primary">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
             Ready To Go Beyond The Edge?
@@ -423,7 +423,7 @@ export default function CareerEdgePage() {
           {/* <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/events/career-edge/register"
-              className="bg-white text-[#0b2630] px-8 w-fit py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300 inline-flex items-center justify-center"
+              className="bg-white text-secondary px-8 w-fit py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300 inline-flex items-center justify-center"
             >
               Register Now <ArrowRight className="w-5 h-5 ml-2" />
             </Link>
