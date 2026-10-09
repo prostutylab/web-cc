@@ -4,9 +4,14 @@ import Container from "@/components/ui/Container";
 import { CONTACT } from "@/lib/site";
 
 // "Partner with us" block for companies. This is where "For Recruiters" in the
-// hero lands (id="partner"). Until the contact form exists (Phase 7), the
-// contact route is email and phone.
-export default function PartnerCta() {
+// hero lands (id="partner"); /affiliations uses it too ("Become a partner").
+// Contact is by email and phone. A web form would need somewhere to store the
+// messages (and email to notify the club), so it is not built yet.
+export default function PartnerCta({
+  title = "Partner with us",
+}: {
+  title?: string;
+}) {
   return (
     <section
       id="partner"
@@ -19,7 +24,7 @@ export default function PartnerCta() {
             For companies
           </p>
           <h2 id="partner-title" className="heading-1">
-            Partner with us
+            {title}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-on-dark)] sm:text-lg">
             Looking to hire BUP students, sponsor an event or share an

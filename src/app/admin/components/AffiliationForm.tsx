@@ -12,6 +12,7 @@ interface AffiliationFormProps {
     logoUrl?: string;
     website?: string;
     category?: string;
+    tier?: string;
     tags?: string[];
     seoTitle?: string;
     seoDescription?: string;
@@ -105,6 +106,19 @@ export default function AffiliationForm({
               placeholder="e.g. Banking, Telecom, FMCG"
               className={inputClass}
             />
+          </div>
+
+          <div>
+            <label className={labelClass}>Partnership Level</label>
+            <select
+              name="tier"
+              defaultValue={defaultValues.tier || "partner"}
+              className={inputClass}
+            >
+              <option value="title">Title Sponsor</option>
+              <option value="signature">Signature Partner</option>
+              <option value="partner">Partner Organisation</option>
+            </select>
           </div>
 
           <div className="sm:col-span-2">

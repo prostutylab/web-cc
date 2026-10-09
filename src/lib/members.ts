@@ -1,3 +1,6 @@
+import prisma from "@/lib/prisma";
+import type { Prisma } from "@/generated/prisma/client";
+
 const getSubCategoryPriority = (lower: string): number => {
   if (lower.includes("(administration)")) return 0;
   if (lower.includes("(communication)")) return 1;
@@ -62,3 +65,154 @@ export const getPanelPriority = (panel: string): number => {
       return 100;
   }
 };
+
+/* ── Queries shared by the /members and /alumni pages and the API routes ── */
+
+export const PANELS = [
+  "advisory",
+  "executive",
+  "sub_executive",
+  "executive_member",
+  "general_member",
+] as const;
+export type PanelValue = (typeof PANELS)[number];
+
+export const PANEL_LABELS: Record<PanelValue, string> = {
+  advisory: "Advisory",
+  executive: "Executive Panel",
+  sub_executive: "Sub-Executive Panel",
+  executive_member: "Executive Members",
+  general_member: "General Members",
+};
+
+export interface MemberRow {
+  id: string;
+  name: string;
+  designation: string | null;
+  facebookUrl: string | null;
+  linkedinUrl: string | null;
+  imageUrl: string;
+  batch: number;
+  panel: string;
+  status: string;
+  // Alumni only, and only set for people who agreed to show them
+  currentCompany?: string | null;
+  currentRole?: string | null;
+}
+
+const baseSelect = {
+  id: true,
+  name: true,
+  designation: true,
+  facebookUrl: true,
+  linkedinUrl: true,
+  imageUrl: true,
+  batch: true,
+  panel: true,
+  status: true,
+} satisfies Prisma.MemberSelect;
+
+// Current members are read without the alumni-only columns, so the members page
+// does not depend on them.
+const alumniSelect = {
+  ...baseSelect,
+  currentCompany: true,
+  currentRole: true,
+} satisfies Prisma.MemberSelect;
+
+function compareCurrent(a: MemberRow, b: MemberRow, panel: string): number {
+  if (panel === "all") {
+    const byPanel = getPanelPriority(a.panel) - getPanelPriority(b.panel);
+    if (byPanel !== 0) return byPanel;
+  }
+  // Sub-executive: by department (A to Z), then Head, Deputy, Assistant
+  if (a.panel === "sub_executive" && b.panel === "sub_executive") {
+    const dept = getSubExecutiveDepartment(a.designation).localeCompare(
+      getSubExecutiveDepartment(b.designation)
+    );
+    if (dept !== 0) return dept;
+    const role =
+      getSubExecutiveRolePriority(a.designation) -
+      getSubExecutiveRolePriority(b.designation);
+    if (role !== 0) return role;
+    return a.name.localeCompare(b.name);
+  }
+  const byDesignation =
+    getDesignationPriority(a.designation) - getDesignationPriority(b.designation);
+  if (byDesignation !== 0) return byDesignation;
+  const da = a.designation || "";
+  const db = b.designation || "";
+  if (da !== db) return da.localeCompare(db);
+  return a.name.localeCompare(b.name);
+}
+
+function compareAlumni(a: MemberRow, b: MemberRow): number {
+  // Newest batch first, then panel, then designation, then name
+  const byBatch = b.batch - a.batch;
+  if (byBatch !== 0) return byBatch;
+  const byPanel = getPanelPriority(a.panel) - getPanelPriority(b.panel);
+  if (byPanel !== 0) return byPanel;
+  const byDesignation =
+    getDesignationPriority(a.designation) - getDesignationPriority(b.designation);
+  if (byDesignation !== 0) return byDesignation;
+  const da = a.designation || "";
+  const db = b.designation || "";
+  if (da !== db) return da.localeCompare(db);
+  return a.name.localeCompare(b.name);
+}
+
+// All current members of one panel ("all" = every panel except advisory),
+// sorted by role.
+export async function getCurrentMembers(panel: string = "all"): Promise<MemberRow[]> {
+  const where: Prisma.MemberWhereInput = {
+    status: "current",
+    panel: panel === "all" ? { not: "advisory" } : (panel as PanelValue),
+  };
+  const rows = await prisma.member.findMany({ where, select: baseSelect });
+  return rows.sort((a, b) => compareCurrent(a, b, panel));
+}
+
+// Alumni, newest batch first, optionally one batch.
+export async function getAlumni(batch?: number): Promise<MemberRow[]> {
+  const rows = await prisma.member.findMany({
+    where: { status: "alumni", ...(batch !== undefined ? { batch } : {}) },
+    select: alumniSelect,
+  });
+  return rows.sort(compareAlumni);
+}
+
+// Every batch that has at least one alumnus, newest first. Built from the data,
+// so a new batch appears as soon as one alumnus is added.
+export async function getAlumniBatches(): Promise<number[]> {
+  const rows = await prisma.member.findMany({
+    where: { status: "alumni" },
+    select: { batch: true },
+    distinct: ["batch"],
+    orderBy: { batch: "desc" },
+  });
+  return rows.map((r) => r.batch);
+}
+
+// The current President, or null if none is recorded. Looks for the exact
+// designation "President" so Vice Presidents are not picked up.
+export async function getCurrentPresident(): Promise<MemberRow | null> {
+  return prisma.member.findFirst({
+    where: {
+      status: "current",
+      designation: { equals: "President", mode: "insensitive" },
+    },
+    select: baseSelect,
+  });
+}
+
+// Pulls one page out of a sorted list.
+export function paginate<T>(items: T[], page: number, pageSize: number) {
+  const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+  const current = Math.min(Math.max(page, 1), totalPages);
+  return {
+    items: items.slice((current - 1) * pageSize, current * pageSize),
+    page: current,
+    totalPages,
+    total: items.length,
+  };
+}

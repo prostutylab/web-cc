@@ -18,6 +18,10 @@ model Member {
   status      Status
   panel       Panel
   batch       Int
+  // Alumni only, and only when the person agreed to show them. Empty means
+  // nothing is shown on the alumni page (see src/lib/members.ts).
+  currentCompany String?
+  currentRole    String?
 }
 
 model Job {
@@ -179,6 +183,8 @@ model AffiliatedCompany {
   seoTitle       String?
   seoDescription String?
   sortOrder      Int      @default(0)
+  // "title", "signature" or "partner". Empty counts as "partner".
+  tier           String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 }

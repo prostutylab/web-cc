@@ -10,10 +10,14 @@ import {
   TrendingUp,
 } from "lucide-react";
 
+import Image from "next/image";
+import MemberPhoto from "@/components/MemberPhoto";
 import EventCard from "@/components/EventCard";
 import FadeIn from "@/components/FadeIn";
 import AboutAnimatedSections from "@/components/AboutAnimatedSections";
 import { EVENTS, getEvent } from "@/lib/events";
+import { getCurrentPresident } from "@/lib/members";
+import { CLUB_FOUNDED, formatFounded, yearsSince } from "@/lib/site";
 
 const fest = getEvent("education-fest");
 const edge = getEvent("career-edge");
@@ -26,7 +30,12 @@ export const metadata = {
     "Learn about BUP Career Club, our story, mission, vision, values, and signature events that empower future leaders.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  // The current President comes from the members table. If it cannot be read, or
+  // nobody has the exact designation "President", that block is simply hidden.
+  const president = await getCurrentPresident().catch(() => null);
+  const years = yearsSince(CLUB_FOUNDED);
+
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
@@ -78,7 +87,7 @@ export default function AboutPage() {
                     </div>
                     <div>
                       <p className="text-2xl font-bold text-secondary">
-                        January 7, 2016
+                        {formatFounded()}
                       </p>
                       <p className="text-gray-600">Foundation Date</p>
                     </div>
@@ -173,14 +182,12 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                {/* Floating Stats */}
-                <div className="absolute -bottom-16 md:-bottom-6 -right-0 md:-right-6 bg-white rounded-xl p-6 shadow-xl border border-gray-100">
-                  <div className="text-center">
-                    <p className="text-3xl font-bold text-primary">8+</p>
-                    <p className="text-gray-600 text-sm font-medium">
-                      Years of Excellence
-                    </p>
-                  </div>
+                {/* Years since founding, computed from the founding date */}
+                <div className="mt-4 flex items-center gap-4 rounded-xl border border-gray-100 bg-white p-5 shadow-md">
+                  <p className="text-4xl font-bold text-primary">{years}</p>
+                  <p className="text-sm font-medium text-gray-700">
+                    years since the club was founded on {formatFounded()}
+                  </p>
                 </div>
               </div>
             </FadeIn>
@@ -190,33 +197,83 @@ export default function AboutPage() {
           <FadeIn direction="up" delay={0.1}>
             <div className="mt-16">
               <div className="bg-white rounded-2xl p-8 lg:p-12 shadow-lg">
-                <p className="text-gray-700 leading-relaxed text-lg mb-8">
-                  BUP Career Club aims to serve as a key platform for
-                  strengthening the alliance between academia and industry. Acting
-                  as the primary point of contact with leading organizations, the
-                  club actively facilitates recruitment processes by placing
-                  graduates in structured assessment systems with prospective
-                  companies. In addition, it remains committed to preparing
-                  students with the skills and expertise essential to succeed in
-                  diverse professional settings.
+                <p className="text-gray-700 leading-relaxed text-lg mb-6">
+                  BUP Career Club connects the university with employers. It is
+                  the contact point between companies and BUP students, it helps
+                  run recruitment activities, and it prepares students with the
+                  skills they need for work.
                 </p>
                 <p className="text-gray-700 leading-relaxed text-lg">
-                  Every year, BUP Career Club organizes four signature events that
-                  define its legacy. {fest.name}, its flagship event, brings
-                  together companies for a job fair and seminars. {mic.name} is a
-                  public speaking competition for students. {edge.name} offers
-                  intensive workshops designed to enhance the skill sets of
-                  undergraduate and graduate students. Lastly, {boardIn.name}{" "}
-                  serves as the club&apos;s annual recruitment event. Alongside these, the club regularly arranges
-                  seminars, webinars, and roadshows featuring renowned
-                  organizations and industry leaders to further enrich students'
-                  career journeys. Through these initiatives, BUP Career Club
-                  continues to shape pathways for students to step confidently
-                  into their professional lives.
+                  Every year the club runs four events: {fest.name}, a job fair
+                  with seminars; {mic.name}, a public speaking competition for
+                  students; {edge.name}, skill workshops for undergraduate and
+                  graduate students; and {boardIn.name}, the club&apos;s annual
+                  recruitment event. During the year it also holds seminars,
+                  webinars and roadshows with companies.
                 </p>
               </div>
             </div>
           </FadeIn>
+        </div>
+      </section>
+
+      {/* People and photos */}
+      <section className="bg-white py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <figure className="overflow-hidden rounded-2xl border border-gray-100 shadow-lg">
+              <div className="relative aspect-[3/2] w-full">
+                <Image
+                  src="/homepage/cc-image.jpg"
+                  alt="A large group of students and guests at a BUP Career Club event"
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="p-4 text-sm text-gray-600">
+                Students and guests at a BUP Career Club event.
+              </figcaption>
+            </figure>
+
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-secondary sm:text-4xl">
+                The people behind the club
+              </h2>
+              <div className="rounded-xl border border-gray-100 bg-gray-50 p-6">
+                <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+                  Founder
+                </p>
+                <p className="mt-1 text-xl font-bold text-secondary">
+                  Asif Ahmed Tonmoy
+                </p>
+                <p className="mt-1 text-sm text-gray-600">
+                  Started BUP Career Club on {formatFounded()}.
+                </p>
+              </div>
+              {president && (
+                <div className="flex items-center gap-4 rounded-xl border border-gray-100 bg-gray-50 p-6">
+                  <div className="w-20 shrink-0 overflow-hidden rounded-lg">
+                    <MemberPhoto src={president.imageUrl} name={president.name} sizes="80px" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+                      Current President
+                    </p>
+                    <p className="mt-1 text-xl font-bold text-secondary">
+                      {president.name}
+                    </p>
+                  </div>
+                </div>
+              )}
+              <Link
+                href="/members"
+                className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                See all members
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

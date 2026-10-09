@@ -3,6 +3,29 @@
 
 export const SITE_NAME = "BUP Career Club";
 
+// The club was founded on 7 January 2016. Anything that shows "how many years"
+// must compute it from this date, never type a number.
+export const CLUB_FOUNDED = "2016-01-07";
+
+// Whole years completed since a date (7 Jan 2026 is exactly 10 years).
+export function yearsSince(isoDate: string, now: Date = new Date()): number {
+  const start = new Date(`${isoDate}T00:00:00+06:00`);
+  let years = now.getUTCFullYear() - start.getUTCFullYear();
+  const anniversary = new Date(start);
+  anniversary.setUTCFullYear(start.getUTCFullYear() + years);
+  if (anniversary.getTime() > now.getTime()) years -= 1;
+  return Math.max(years, 0);
+}
+
+export function formatFounded(): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Dhaka",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(`${CLUB_FOUNDED}T12:00:00+06:00`));
+}
+
 export const NAV_LINKS = [
   { href: "/", text: "Home" },
   { href: "/about", text: "About Us" },

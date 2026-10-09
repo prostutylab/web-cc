@@ -4,17 +4,22 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
-// Company logo in a fixed square box. If there is no image, or the image fails
-// to load (the logo links come from other websites and can break), it shows
-// the first letter of the company name instead of a broken image.
+// Company logo. If there is no image, or the image fails to load (links to other
+// websites can break), it shows the first letter of the company name instead of
+// a broken image.
+//   variant="avatar": small square (job cards, job pages)
+//   variant="box":    wide 3:2 box with padding, the logo fully inside it
+//                     (company cards). Nothing is drawn over the logo.
 export default function CompanyLogo({
   src,
   name,
   className,
+  variant = "avatar",
 }: {
   src?: string | null;
   name: string;
   className?: string;
+  variant?: "avatar" | "box";
 }) {
   const [failed, setFailed] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -27,11 +32,19 @@ export default function CompanyLogo({
   }, [src]);
   const showImage = Boolean(src) && !failed;
   const isSvg = /\.svg($|\?)/i.test(src ?? "");
+  const box = variant === "box";
+  const [width, height] = box ? [240, 160] : [48, 48];
+  const imgClass = box
+    ? "h-full w-full object-contain p-6"
+    : "h-full w-full object-contain p-1";
 
   return (
     <div
       className={cn(
-        "flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-white",
+        "flex shrink-0 items-center justify-center overflow-hidden bg-white",
+        box
+          ? "aspect-[3/2] w-full"
+          : "h-12 w-12 rounded-lg border border-border",
         className
       )}
     >
@@ -42,12 +55,12 @@ export default function CompanyLogo({
           ref={imgRef}
           src={src as string}
           alt=""
-          width={48}
-          height={48}
+          width={width}
+          height={height}
           loading="lazy"
           decoding="async"
           onError={() => setFailed(true)}
-          className="h-full w-full object-contain p-1"
+          className={imgClass}
         />
       ) : showImage ? (
         // Other formats go through Next's image proxy: the browser only talks
@@ -57,15 +70,18 @@ export default function CompanyLogo({
           ref={imgRef}
           src={src as string}
           alt=""
-          width={48}
-          height={48}
+          width={width}
+          height={height}
           onError={() => setFailed(true)}
-          className="h-full w-full object-contain p-1"
+          className={imgClass}
         />
       ) : (
         <span
           aria-hidden="true"
-          className="text-lg font-bold uppercase text-primary"
+          className={cn(
+            "font-bold uppercase text-primary",
+            box ? "text-4xl" : "text-lg"
+          )}
         >
           {name.trim().charAt(0) || "?"}
         </span>

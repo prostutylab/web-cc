@@ -15,6 +15,8 @@ type Member = {
   batch: number;
   status: string;
   panel: string;
+  currentCompany?: string | null;
+  currentRole?: string | null;
 };
 
 interface MemberFormProps {
@@ -146,6 +148,35 @@ export default function MemberForm({ member, action }: MemberFormProps) {
             type="url"
             name="linkedinUrl"
             defaultValue={member?.linkedinUrl ?? ""}
+            className={inputClass}
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            Current Company (alumni only)
+          </label>
+          <input
+            type="text"
+            name="currentCompany"
+            maxLength={120}
+            defaultValue={member?.currentCompany ?? ""}
+            className={inputClass}
+          />
+          <p className="mt-1 text-xs text-gray-500">
+            Shown on the alumni page. Fill in only if the person agreed to it.
+          </p>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-2">
+            Current Role (alumni only)
+          </label>
+          <input
+            type="text"
+            name="currentRole"
+            maxLength={120}
+            defaultValue={member?.currentRole ?? ""}
             className={inputClass}
           />
         </div>

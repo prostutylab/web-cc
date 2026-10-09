@@ -46,6 +46,7 @@ export default async function EditAffiliationPage({
           logoUrl: company.logoUrl,
           website: company.website ?? "",
           category: company.category ?? "",
+          tier: company.tier ?? "partner",
           tags: company.tags,
           seoTitle: company.seoTitle ?? "",
           seoDescription: company.seoDescription ?? "",

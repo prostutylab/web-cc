@@ -3,6 +3,15 @@
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { AFFILIATION_TIERS } from "@/lib/affiliations";
+
+// Only the three real tiers are stored; anything else becomes a plain partner.
+function readTier(formData: FormData): string {
+  const value = formData.get("tier");
+  return typeof value === "string" && (AFFILIATION_TIERS as readonly string[]).includes(value)
+    ? value
+    : "partner";
+}
 
 function toSlug(name: string): string {
   return name
@@ -39,6 +48,7 @@ export async function createAffiliation(formData: FormData) {
       logoUrl: formData.get("logoUrl") as string,
       website: (formData.get("website") as string) || null,
       category: (formData.get("category") as string) || null,
+      tier: readTier(formData),
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       content: content as any,
       tags: parseTags(formData.get("tags") as string),
@@ -67,6 +77,7 @@ export async function updateAffiliation(id: string, formData: FormData) {
       logoUrl: formData.get("logoUrl") as string,
       website: (formData.get("website") as string) || null,
       category: (formData.get("category") as string) || null,
+      tier: readTier(formData),
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       content: content as any,
       tags: parseTags(formData.get("tags") as string),
