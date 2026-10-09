@@ -2,27 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { Upload, X, FileText, CheckCircle } from "lucide-react";
-
-const BUP_DEPARTMENTS = [
-  "Department of Business Administration - General",
-  "Department of Business Administration in Finance & Banking",
-  "Department of Business Administration in Accounting & Information Systems",
-  "Department of Business Administration in Management Studies",
-  "Department of Business Administration in Marketing",
-  "Department of Economics",
-  "Department of English",
-  "Department of Public Administration",
-  "Department of Sociology",
-  "Department of Development Studies",
-  "Department of Disaster Management & Resilience (DMR)",
-  "Department of Information and Communication Technology (ICT)",
-  "Department of Computer Science and Engineering (CSE)",
-  "Environmental Science",
-  "Department of International Relations (IR)",
-  "Department of Law",
-  "Department of Mass Communication & Journalism (MC&J)",
-  "Department of Peace, Conflict & Human Rights (PCHR)",
-];
+import { BUP_DEPARTMENTS } from "@/lib/departments";
 
 const BATCH_OPTIONS = ["2026", "2025", "2024", "2023", "2022", "2021", "2020"];
 

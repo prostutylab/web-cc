@@ -9,6 +9,7 @@ export default function SectionHeading({
   align = "center",
   onDark,
   as: Tag = "h2",
+  id,
   className,
 }: {
   eyebrow?: string;
@@ -17,13 +18,15 @@ export default function SectionHeading({
   align?: "left" | "center";
   onDark?: boolean;
   as?: "h1" | "h2" | "h3";
+  // id of the heading element, for aria-labelledby on the section
+  id?: string;
   className?: string;
 }) {
   return (
     <div
       className={cn(
         "max-w-3xl",
-        align === "center" ? "mx-auto text-center" : "text-left",
+        align === "center" && "mx-auto text-center",
         onDark && "on-dark text-white",
         className
       )}
@@ -38,7 +41,9 @@ export default function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <Tag className="heading-2">{title}</Tag>
+      <Tag id={id} className="heading-2">
+        {title}
+      </Tag>
       {description && (
         <p
           className={cn(

@@ -12,6 +12,9 @@ import { Skeleton, SkeletonCard, SkeletonText } from "@/components/ui/Skeleton";
 
 export const metadata = { title: "Style guide", robots: { index: false } };
 
+// In production next.config.ts rewrites this URL to a real 404; the notFound()
+// call below is only a second safety net.
+
 const swatches = [
   ["primary", "bg-primary"],
   ["primary-hover", "bg-primary-hover"],

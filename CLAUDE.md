@@ -78,11 +78,18 @@ cc-web/
 │   │   └── MembersPage.tsx    # Client component for /members
 │   ├── sections/
 │   │   ├── home/
-│   │   │   ├── hero.tsx       # Full-screen dark hero with embedded navbar + cards
-│   │   │   ├── events.tsx     # Homepage events section
-│   │   │   └── affiliation.tsx # Signature partners + scrolling partner logos
+│   │   │   ├── hero.tsx       # Dark hero: headline + "For Students" / "For Recruiters" buttons
+│   │   │   ├── offers.tsx     # Three student cards overlapping the hero
+│   │   │   ├── featuredEvent.tsx # Upcoming/latest event, from lib/events.ts
+│   │   │   ├── cvBankPromo.tsx   # Talent Hub promo + stat tiles (CountUp)
+│   │   │   ├── latestJobs.tsx    # Three newest jobs (hidden when none)
+│   │   │   ├── events.tsx     # Homepage events grid
+│   │   │   ├── affiliation.tsx # Signature partners + scrolling partner logos
+│   │   │   └── partnerCta.tsx  # "Partner with us" block (id="partner")
 │   │   └── fests/             # Per-event page sections (career-fest, career-edge, etc.)
 │   ├── lib/
+│   │   ├── events.ts          # EVENTS list + status/date helpers: single source for event names, text, images, status badges
+│   │   ├── departments.ts     # BUP_DEPARTMENTS (CV form options) and DEPARTMENT_COUNT (home stat)
 │   │   ├── site.ts            # NAV_LINKS, CONTACT, SOCIAL_LINKS, primary/secondary actions: single source for nav + footer
 │   │   ├── cn.ts              # class-name joiner
 │   │   ├── rateLimit.ts       # best-effort in-memory per-IP rate limit for public API routes
@@ -139,9 +146,9 @@ cc-web/
 | `--text-muted` / `text-muted` | `#475569` | Secondary descriptions |
 | `--text-subtle` / `text-subtle` | `#5b6b82` | Hints and captions (5.4:1 on white) |
 | `--border` | `#e2e8f0` | Default borders |
-| `--success` | `#15803d` | Success states |
+| `--success` | `#166534` | Success states |
 | `--error` | `#b91c1c` | Error states |
-| `--warning` | `#b45309` | Warning states |
+| `--warning` | `#92400e` | Warning states |
 
 ### 4.2a How tokens are defined
 
@@ -224,6 +231,15 @@ Defined in globals.css. Use these in components:
 - `getDesignationPriority` and `getPanelPriority` live in `src/lib/members.ts` — this is the canonical source.
 - `src/utils/members.ts` imports from lib and exposes `sortMembersByDesignation` for client use.
 - Never duplicate these functions.
+
+### Home page rules
+- `src/app/page.tsx` is rebuilt every 5 minutes (`revalidate = 300`) and reads the 3 newest jobs with Prisma. If the query fails the jobs strip is simply hidden.
+- Event names, descriptions, images, dates and status come from `src/lib/events.ts`. Add a status or date there only when it is real. The badge appears only when data supports it.
+- Stats must be real. The department number comes from `DEPARTMENT_COUNT`. Do not hard-code new numbers. "2000+ students placed" is unverified and awaits confirmation from the club.
+- Counters use `CountUp`, which respects reduced motion. The real number is always in the HTML.
+- Job and company logos use `CompanyLogo` (falls back to an initial; non-SVG logos go through Next's image proxy so visitors' browsers do not contact third-party sites).
+- `/styleguide` is a dev-only page; `next.config.ts` rewrites it to a real 404 in production.
+- Dev tip: if CSS changes do not show up, stop `next dev`, delete `.next/dev/cache`, and start it again (a stale Turbopack cache once served old colors).
 
 ### Types
 - Shared `Member` and `MembersApiResponse` types live in `src/types/index.ts`.

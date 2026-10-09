@@ -4,10 +4,10 @@ import ScrollingRow from "@/components/ScrollingRow";
 import FadeIn from "@/components/FadeIn";
 import React, { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import { Pause, Play } from "lucide-react";
 
 const leftLogos = [
   { name: "Brac", logo: "/affiliations/brac.svg" },
-  { name: "Telenor", logo: "/affiliations/gp.png" },
   { name: "Bkash", logo: "/affiliations/bkash.svg" },
   { name: "Perfetti", logo: "/affiliations/perfetti.svg" },
   { name: "Shikho", logo: "/affiliations/shikho.png" },
@@ -85,7 +85,7 @@ function PartnerCard({
       onMouseMove={handleMouseMove}
       className={`
         relative flex flex-col items-center gap-4 p-8
-        cursor-pointer select-none overflow-hidden rounded-2xl
+        select-none overflow-hidden rounded-2xl
         transition-all duration-300 ease-out
         ${featured ? "flex-[1.3] -my-4" : "flex-1"}
       `}
@@ -124,9 +124,9 @@ function PartnerCard({
         <span
           className="absolute top-4 left-1/2 -translate-x-1/2 text-micro font-bold tracking-widest uppercase px-3 py-1 rounded-full whitespace-nowrap"
           style={{
-            background: "linear-gradient(135deg, #6aa5ff22, #3a77ff22)",
-            color: "#3a77ff",
-            border: "1px solid #3a77ff33",
+            background: "var(--primary-muted)",
+            color: "var(--primary)",
+            border: "1px solid rgba(21, 101, 216, 0.25)",
             letterSpacing: "0.12em",
           }}
         >
@@ -185,22 +185,8 @@ function SectionHeader({
   return (
     <div className="text-center mb-10 sm:mb-16">
       {eyebrow && <span className="section-label">{eyebrow}</span>}
-      <h2
-        className="mt-3 text-3xl sm:text-5xl font-extrabold uppercase tracking-tight"
-        style={{
-          background:
-            "linear-gradient(135deg, #6aa5ff 0%, #3a77ff 50%, #56b0ff 100%)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-          backgroundClip: "text",
-        }}
-      >
-        {title}
-      </h2>
-      <p
-        className="mt-3 text-sm leading-relaxed max-w-xs mx-auto"
-        style={{ color: "var(--text-muted)" }}
-      >
+      <h2 className="heading-1 mt-3">{title}</h2>
+      <p className="mx-auto mt-3 max-w-md text-base leading-relaxed text-body">
         {subtitle}
       </p>
     </div>
@@ -278,6 +264,8 @@ function DotGrid() {
 export default function Affiliation() {
   const cardsRef = useRef<HTMLDivElement>(null);
   const cardsInView = useInView(cardsRef, { once: true, margin: "-80px 0px" });
+  // Pause button for the moving logo rows (people who cannot hover need it)
+  const [logosPaused, setLogosPaused] = useState(false);
   const EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
 
   const cardVariants = {
@@ -402,11 +390,34 @@ export default function Affiliation() {
         <FadeIn direction="up" delay={0.1}>
           <div className="space-y-6">
             <FadeRow surfaceColor="248,250,252">
-              <ScrollingRow logos={leftLogos} direction="left" />
+              <ScrollingRow
+                logos={leftLogos}
+                direction="left"
+                paused={logosPaused}
+              />
             </FadeRow>
             <FadeRow surfaceColor="248,250,252">
-              <ScrollingRow logos={rightLogos} direction="right" />
+              <ScrollingRow
+                logos={rightLogos}
+                direction="right"
+                paused={logosPaused}
+              />
             </FadeRow>
+          </div>
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setLogosPaused((v) => !v)}
+              aria-pressed={logosPaused}
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-white px-5 text-sm font-medium text-body transition-colors hover:border-primary hover:text-primary"
+            >
+              {logosPaused ? (
+                <Play size={16} aria-hidden="true" />
+              ) : (
+                <Pause size={16} aria-hidden="true" />
+              )}
+              {logosPaused ? "Play logo scrolling" : "Pause logo scrolling"}
+            </button>
           </div>
         </FadeIn>
       </div>

@@ -133,10 +133,11 @@
   --color-border:       #e2e8f0;
   --color-border-muted: #f1f5f9;
 
-  /* Status (text colors; each is >= 4.5:1 on white) */
-  --color-success: #15803d;
+  /* Status (text colors). Each is >= 4.5:1 on white AND on its own 10% tint,
+     which is how Badge uses them. */
+  --color-success: #166534;
   --color-error:   #b91c1c;
-  --color-warning: #b45309;
+  --color-warning: #92400e;
 
   /* Type scale. Fluid sizes use clamp() so phones get smaller headings
      without extra breakpoint classes. Use these instead of text-[13px].
@@ -285,6 +286,21 @@ body {
 /* Same label on a navy or blue background */
 .section-label-light {
   color: var(--primary-light);
+}
+
+/* ── Partner logo tiles ──
+   On devices with a mouse the logos start grey and turn to full colour on
+   hover. Touch screens (no hover) always show colour. */
+@media (hover: hover) {
+  .logo-tile img {
+    filter: grayscale(1);
+    opacity: 0.85;
+    transition: filter var(--transition-base), opacity var(--transition-base);
+  }
+  .logo-tile:hover img {
+    filter: none;
+    opacity: 1;
+  }
 }
 
 /* ── Short fades ──
