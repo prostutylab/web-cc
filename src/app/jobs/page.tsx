@@ -7,6 +7,7 @@ import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import EmptyState from "@/components/ui/EmptyState";
 import prisma from "@/lib/prisma";
+import { getClosedJobIds, getDbFeatures, withDeadlines } from "@/lib/optionalColumns";
 import {
   activeJobWhere,
   buildJobsWhere,
@@ -43,19 +44,20 @@ export default async function JobsPage({
 }) {
   const query = parseJobsQuery(await searchParams);
   const now = new Date();
-  const where = buildJobsWhere(query, now);
+  const [closedIds, features] = await Promise.all([getClosedJobIds(now), getDbFeatures()]);
+  const where = buildJobsWhere(query, closedIds);
 
   const [total, locationRows] = await Promise.all([
     prisma.job.count({ where }),
     // Location chips come from the open jobs that exist right now
     prisma.job.findMany({
-      where: activeJobWhere(now),
+      where: activeJobWhere(closedIds),
       select: { location: true },
     }),
   ]);
   const totalPages = Math.max(1, Math.ceil(total / JOBS_PER_PAGE));
   const page = Math.min(query.page, totalPages);
-  const jobs = await prisma.job.findMany({
+  const rows = await prisma.job.findMany({
     where,
     orderBy: { Timestamp: "desc" },
     skip: (page - 1) * JOBS_PER_PAGE,
@@ -69,9 +71,9 @@ export default async function JobsPage({
       workMode: true,
       companyImage: true,
       Timestamp: true,
-      deadline: true,
     },
   });
+  const jobs = await withDeadlines(rows);
   const locations = locationOptions(locationRows.map((r) => r.location));
   const filtered = hasActiveFilters(query);
   const current = { ...query, page };
@@ -111,7 +113,7 @@ export default async function JobsPage({
           <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
             {jobs.map((job) => (
               <li key={job.id}>
-                <JobCard job={job} now={now} />
+                <JobCard job={job} now={now} showDeadline={features.jobDeadline} />
               </li>
             ))}
           </ul>

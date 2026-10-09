@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { EVENTS } from "@/lib/events";
 import { activeJobWhere } from "@/lib/jobs";
 import prisma from "@/lib/prisma";
+import { getClosedJobIds } from "@/lib/optionalColumns";
 import { absoluteUrl } from "@/lib/seo";
 
 // Rebuilt every hour, so a new job or company shows up without a deploy.
@@ -41,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const [jobs, companies] = await Promise.all([
       // Only open jobs: a closed job should not be offered to search engines
       prisma.job.findMany({
-        where: activeJobWhere(),
+        where: activeJobWhere(await getClosedJobIds()),
         select: { id: true, Timestamp: true },
         orderBy: { Timestamp: "desc" },
       }),

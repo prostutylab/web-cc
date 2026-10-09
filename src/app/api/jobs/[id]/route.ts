@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { getJobFlags, parseJsonField } from "@/lib/jobs";
+import { withDeadlines } from "@/lib/optionalColumns";
 
 export async function GET(
   _request: NextRequest,
@@ -9,11 +10,12 @@ export async function GET(
   try {
     const { id } = await params;
 
-    const job = await prisma.job.findUnique({ where: { id } });
+    const found = await prisma.job.findUnique({ where: { id } });
 
-    if (!job) {
+    if (!found) {
       return NextResponse.json({ message: "Job not found." }, { status: 404 });
     }
+    const [job] = await withDeadlines([found]);
 
     // A closed job can still be fetched by its id; `closed` tells the caller.
     return NextResponse.json({

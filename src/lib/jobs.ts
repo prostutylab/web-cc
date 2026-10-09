@@ -65,10 +65,12 @@ export function formatDeadline(date: Date): string {
 
 /* ── Open, closed and badges ───────────────────────────────────────────── */
 
-// Prisma filter for jobs that can still be applied to: no deadline, or a
-// deadline that has not passed.
-export function activeJobWhere(now: Date = new Date()): Prisma.JobWhereInput {
-  return { OR: [{ deadline: null }, { deadline: { gte: now } }] };
+// Prisma filter for jobs that can still be applied to: every job except the
+// ones whose deadline has passed. `closedIds` comes from getClosedJobIds()
+// (src/lib/optionalColumns.ts); it is empty when deadlines are not available,
+// and then every job counts as open.
+export function activeJobWhere(closedIds: string[] = []): Prisma.JobWhereInput {
+  return closedIds.length > 0 ? { id: { notIn: closedIds } } : {};
 }
 
 export interface JobFlags {
@@ -205,9 +207,9 @@ export function hasActiveFilters(query: JobsQuery): boolean {
 // Database filter for a jobs query: open jobs only, plus whatever was chosen.
 export function buildJobsWhere(
   query: JobsQuery,
-  now: Date = new Date()
+  closedIds: string[] = []
 ): Prisma.JobWhereInput {
-  const and: Prisma.JobWhereInput[] = [activeJobWhere(now)];
+  const and: Prisma.JobWhereInput[] = [activeJobWhere(closedIds)];
   if (query.type) and.push({ type: query.type });
   if (query.mode) and.push({ workMode: query.mode });
   if (query.location) {

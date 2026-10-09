@@ -21,6 +21,7 @@ import Card from "@/components/ui/Card";
 import CompanyLogo from "@/components/ui/CompanyLogo";
 import Container from "@/components/ui/Container";
 import prisma from "@/lib/prisma";
+import { getClosedJobIds, getDbFeatures, withDeadlines } from "@/lib/optionalColumns";
 import {
   activeJobWhere,
   formatDate,
@@ -45,8 +46,9 @@ function stripBulletPrefix(text: string): string {
 
 // One database read per request, shared by the page and its metadata.
 const getJobById = cache(async (id: string) => {
-  const job = await prisma.job.findUnique({ where: { id } });
-  if (!job) return null;
+  const found = await prisma.job.findUnique({ where: { id } });
+  if (!found) return null;
+  const [job] = await withDeadlines([found]);
   return {
     ...job,
     skills: parseJsonField(job.skills),
@@ -118,12 +120,13 @@ export default async function JobDetailPage({
   }
 
   const now = new Date();
+  const [closedIds, features] = await Promise.all([getClosedJobIds(now), getDbFeatures()]);
   const flags = getJobFlags(job, now);
   const apply = parseApplyLink(job.recruitingUrl);
 
   // Similar jobs: other open jobs, ranked by how much they share with this one
   const candidates = await prisma.job.findMany({
-    where: { AND: [activeJobWhere(now), { id: { not: job.id } }] },
+    where: { AND: [activeJobWhere(closedIds), { id: { not: job.id } }] },
     orderBy: { Timestamp: "desc" },
     take: 20,
     select: {
@@ -135,10 +138,9 @@ export default async function JobDetailPage({
       workMode: true,
       companyImage: true,
       Timestamp: true,
-      deadline: true,
     },
   });
-  const similar = pickSimilarJobs(job, candidates);
+  const similar = pickSimilarJobs(job, await withDeadlines(candidates));
 
   return (
     <main className="min-h-screen bg-surface-muted">
@@ -234,9 +236,11 @@ export default async function JobDetailPage({
               <Fact icon={CalendarPlus} label="Posted">
                 {formatDate(job.Timestamp)}
               </Fact>
-              <Fact icon={CalendarClock} label="Apply by">
-                {job.deadline ? formatDeadline(job.deadline) : "No deadline listed"}
-              </Fact>
+              {features.jobDeadline && (
+                <Fact icon={CalendarClock} label="Apply by">
+                  {job.deadline ? formatDeadline(job.deadline) : "No deadline listed"}
+                </Fact>
+              )}
               {job.location && (
                 <Fact icon={MapPin} label="Location">
                   {job.location}
@@ -380,7 +384,7 @@ export default async function JobDetailPage({
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {similar.map((s) => (
                   <li key={s.id}>
-                    <JobCard job={s} now={now} />
+                    <JobCard job={s} now={now} showDeadline={features.jobDeadline} />
                   </li>
                 ))}
               </ul>

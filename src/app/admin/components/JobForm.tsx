@@ -29,6 +29,8 @@ type Job = {
 interface JobFormProps {
   job?: Job;
   action: (formData: FormData) => Promise<void>;
+  // Only shown when the database has a deadline column
+  showDeadline?: boolean;
 }
 
 const JobType = {
@@ -108,7 +110,7 @@ function Field({
 const inputClass =
   "w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow";
 
-export default function JobForm({ job, action }: JobFormProps) {
+export default function JobForm({ job, action, showDeadline = false }: JobFormProps) {
   return (
     <form action={action} className="space-y-8">
       {/* ── Section 1: Company ── */}
@@ -204,6 +206,7 @@ export default function JobForm({ job, action }: JobFormProps) {
             />
           </Field>
 
+          {showDeadline && (
           <Field
             label="Application Deadline"
             hint="Last day to apply, in Bangladesh time (the end of that day). The job is hidden from the list after this date. Leave empty if there is no known deadline."
@@ -215,6 +218,7 @@ export default function JobForm({ job, action }: JobFormProps) {
               className={inputClass}
             />
           </Field>
+          )}
 
           <Field label="Vacancy" hint="Number of open positions">
             <input

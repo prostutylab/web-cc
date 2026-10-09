@@ -17,6 +17,7 @@ import {
   parseApplyLink,
   WORK_MODES,
 } from "../../src/lib/jobs";
+import { getDbFeatures, getJobDeadlines, setJobDeadline } from "../../src/lib/optionalColumns";
 import { option, resolveMode, timestamp } from "./_common";
 
 interface Fix {
@@ -42,13 +43,9 @@ function toUpdate(fix: Fix): Record<string, unknown> {
     if (set.workMode !== null && !(WORK_MODES as readonly string[]).includes(set.workMode)) throw new Error(`invalid workMode "${set.workMode}"`);
     data.workMode = set.workMode;
   }
-  if (set.deadline !== undefined) {
-    if (set.deadline === null) data.deadline = null;
-    else {
-      const date = endOfDayDhaka(set.deadline);
-      if (!date) throw new Error(`invalid deadline "${set.deadline}" (use YYYY-MM-DD)`);
-      data.deadline = date;
-    }
+  // The deadline is handled separately (see fixDeadline below)
+  if (set.deadline !== undefined && set.deadline !== null && !endOfDayDhaka(set.deadline)) {
+    throw new Error(`invalid deadline "${set.deadline}" (use YYYY-MM-DD)`);
   }
   if (set.recruitingUrl !== undefined) {
     if (set.recruitingUrl === null) data.recruitingUrl = null;
@@ -72,6 +69,7 @@ async function main() {
   const file = option("file") ? path.resolve(option("file")!) : path.join(__dirname, "fixes.json");
   const fixes: Fix[] = JSON.parse(fs.readFileSync(file, "utf8")).fixes;
   const backup: { id: string; before: Record<string, unknown> }[] = [];
+  const deadlineAvailable = (await getDbFeatures()).jobDeadline;
   let applied = 0;
 
   for (const fix of fixes) {
@@ -87,9 +85,25 @@ async function main() {
       before[key] = (job as unknown as Record<string, unknown>)[key];
       console.log(`        ${key}: ${show(before[key])}  ->  ${show(data[key])}`);
     }
+    // Deadline: only if the database has the column
+    const wantsDeadline = fix.set.deadline !== undefined;
+    const newDeadline = fix.set.deadline ? endOfDayDhaka(fix.set.deadline) : null;
+    if (wantsDeadline) {
+      if (!deadlineAvailable) {
+        console.log("        deadline: SKIPPED (the database has no deadline column)");
+      } else {
+        const current = (await getJobDeadlines([job.id])).get(job.id) ?? null;
+        before.deadline = current;
+        console.log(`        deadline: ${show(current)}  ->  ${show(newDeadline)}`);
+      }
+    }
     console.log("");
     backup.push({ id: job.id, before });
-    if (apply) { await prisma.job.update({ where: { id: job.id }, data }); applied++; }
+    if (apply) {
+      if (Object.keys(data).length > 0) await prisma.job.update({ where: { id: job.id }, data });
+      if (wantsDeadline && deadlineAvailable) await setJobDeadline(job.id, newDeadline);
+      applied++;
+    }
   }
 
   if (apply && backup.length > 0) {

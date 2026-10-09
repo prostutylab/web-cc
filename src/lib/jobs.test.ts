@@ -66,8 +66,12 @@ describe("job expiry and badges", () => {
     expect(flags(10, null).stale).toBe(false);
     expect(flags(100, 5).stale).toBe(false);
   });
-  it("the database filter keeps jobs with no deadline or a future deadline", () => {
-    expect(activeJobWhere(now)).toEqual({ OR: [{ deadline: null }, { deadline: { gte: now } }] });
+  it("the database filter hides exactly the closed jobs", () => {
+    expect(activeJobWhere(["a", "b"])).toEqual({ id: { notIn: ["a", "b"] } });
+  });
+  it("with no closed jobs (or no deadline data) every job counts as open", () => {
+    expect(activeJobWhere([])).toEqual({});
+    expect(activeJobWhere()).toEqual({});
   });
 });
 
@@ -105,10 +109,11 @@ describe("filters in the URL", () => {
     expect(jobsHref(parseJobsQuery({}), { q: "c++ & sql" })).toBe("/jobs?q=c%2B%2B+%26+sql");
   });
   it("always keeps the open-jobs filter and adds the chosen ones", () => {
-    const where = buildJobsWhere(parseJobsQuery({ type: "internship", q: "intern" }), now) as {
+    const where = buildJobsWhere(parseJobsQuery({ type: "internship", q: "intern" }), ["x"]) as {
       AND: Record<string, unknown>[];
     };
     expect(where.AND).toHaveLength(3);
+    expect(where.AND[0]).toEqual({ id: { notIn: ["x"] } });
     expect(where.AND[1]).toEqual({ type: "internship" });
   });
 });

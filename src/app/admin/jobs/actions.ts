@@ -1,10 +1,12 @@
 // app/admin/jobs/actions.ts
 "use server";
 
+import { requireAdmin } from "@/lib/adminAuth";
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { JobType, WorkMode } from "@/generated/prisma/client";
+import { setJobDeadline } from "@/lib/optionalColumns";
 import {
   endOfDayDhaka,
   JOB_TYPES,
@@ -93,9 +95,13 @@ function readJobForm(formData: FormData) {
 }
 
 export async function createJob(formData: FormData) {
-  const data = { Timestamp: new Date(), ...readJobForm(formData) };
+  await requireAdmin();
+  // The deadline is saved separately: it lives in a column that may not exist
+  // (see src/lib/optionalColumns.ts), in which case it is quietly skipped.
+  const { deadline, ...fields } = readJobForm(formData);
 
-  await prisma.job.create({ data });
+  const job = await prisma.job.create({ data: { Timestamp: new Date(), ...fields } });
+  await setJobDeadline(job.id, deadline);
   revalidatePath("/admin/jobs");
   revalidatePath("/jobs");
   revalidatePath("/");
@@ -103,9 +109,11 @@ export async function createJob(formData: FormData) {
 }
 
 export async function updateJob(id: string, formData: FormData) {
-  const data = readJobForm(formData);
+  await requireAdmin();
+  const { deadline, ...data } = readJobForm(formData);
 
   await prisma.job.update({ where: { id }, data });
+  await setJobDeadline(id, deadline);
   revalidatePath("/admin/jobs");
   // Public pages show jobs from the database; refresh them after an edit.
   revalidatePath("/jobs");
@@ -115,6 +123,7 @@ export async function updateJob(id: string, formData: FormData) {
 }
 
 export async function deleteJob(id: string) {
+  await requireAdmin();
   await prisma.job.delete({ where: { id } });
   revalidatePath("/admin/jobs");
   revalidatePath("/jobs");

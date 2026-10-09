@@ -2,6 +2,7 @@ import prisma from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import AffiliationForm from "@/app/admin/components/AffiliationForm";
 import { updateAffiliation } from "../../actions";
+import { getAffiliationTiers, getDbFeatures } from "@/lib/optionalColumns";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 
@@ -13,6 +14,7 @@ export default async function EditAffiliationPage({
   const { id } = await params;
   const company = await prisma.affiliatedCompany.findUnique({ where: { id } });
   if (!company) notFound();
+  const [tiers, features] = await Promise.all([getAffiliationTiers(), getDbFeatures()]);
 
   // content is stored as a plain string in the Json field
   const content = typeof company.content === "string" ? company.content : "";
@@ -40,13 +42,14 @@ export default async function EditAffiliationPage({
       <AffiliationForm
         action={action}
         submitLabel="Save Changes"
+        showTier={features.affiliationTier}
         defaultValues={{
           name: company.name,
           slug: company.slug,
           logoUrl: company.logoUrl,
           website: company.website ?? "",
           category: company.category ?? "",
-          tier: company.tier ?? "partner",
+          tier: tiers.get(id) ?? "partner",
           tags: company.tags,
           seoTitle: company.seoTitle ?? "",
           seoDescription: company.seoDescription ?? "",

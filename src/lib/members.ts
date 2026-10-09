@@ -1,5 +1,6 @@
 import prisma from "@/lib/prisma";
 import type { Prisma } from "@/generated/prisma/client";
+import { getMemberWork } from "@/lib/optionalColumns";
 
 const getSubCategoryPriority = (lower: string): number => {
   if (lower.includes("(administration)")) return 0;
@@ -112,14 +113,6 @@ const baseSelect = {
   status: true,
 } satisfies Prisma.MemberSelect;
 
-// Current members are read without the alumni-only columns, so the members page
-// does not depend on them.
-const alumniSelect = {
-  ...baseSelect,
-  currentCompany: true,
-  currentRole: true,
-} satisfies Prisma.MemberSelect;
-
 function compareCurrent(a: MemberRow, b: MemberRow, panel: string): number {
   if (panel === "all") {
     const byPanel = getPanelPriority(a.panel) - getPanelPriority(b.panel);
@@ -176,9 +169,18 @@ export async function getCurrentMembers(panel: string = "all"): Promise<MemberRo
 export async function getAlumni(batch?: number): Promise<MemberRow[]> {
   const rows = await prisma.member.findMany({
     where: { status: "alumni", ...(batch !== undefined ? { batch } : {}) },
-    select: alumniSelect,
+    select: baseSelect,
   });
-  return rows.sort(compareAlumni);
+  // Where they work now: only set for alumni who agreed, and only available if
+  // the database has those columns (see src/lib/optionalColumns.ts).
+  const work = await getMemberWork(rows.map((r) => r.id));
+  return rows
+    .map((r) => ({
+      ...r,
+      currentCompany: work.get(r.id)?.company ?? null,
+      currentRole: work.get(r.id)?.role ?? null,
+    }))
+    .sort(compareAlumni);
 }
 
 // Every batch that has at least one alumnus, newest first. Built from the data,

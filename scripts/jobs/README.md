@@ -11,11 +11,12 @@ every run. The logo script also needs the three `IMAGEKIT_*` values.
 
 ## Order
 
-1. **Add the deadline column** (once). Run `prisma/sql/2026-10-job-deadline.sql`
-   in the Supabase SQL editor. It only adds a nullable column and two indexes, it
-   is safe to run twice, and it changes no existing row. **Do this before
-   deploying the new code**, because the site now reads `Job.deadline`. The file
-   ends with the rollback commands.
+(None of these scripts changes the database structure. They only read jobs and, when you approve it, fix some records or logos.)
+
+1. **No database change is needed.** The site works on your database as it is. Job
+   deadlines, and the closed-job rules that depend on them, stay switched off until
+   a deadline column exists. `prisma/sql/optional/` holds an optional SQL file for
+   that, which you do not have to run.
 
 2. **See what needs attention** (read-only):
 
@@ -55,9 +56,8 @@ every run. The logo script also needs the three `IMAGEKIT_*` values.
 
 ## Notes
 
-- A job whose deadline has passed disappears from the public list and the home
-  page, and its own page shows "This job is closed". After you apply the HSBC
-  deadline fix, that job counts as closed.
+- Only if a deadline column exists: a job whose deadline has passed disappears from the public list and the home
+  page, and its own page shows "This job is closed". The HSBC deadline fix is skipped while there is no deadline column.
 - A job with no deadline is never hidden automatically, because the site cannot
   know it is closed. Jobs with no deadline that were added more than 90 days ago
   get a "may already be closed" notice on their page, and a warning in the admin

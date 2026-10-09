@@ -24,9 +24,13 @@ export interface JobCardData {
 export default function JobCard({
   job,
   now = new Date(),
+  showDeadline = true,
 }: {
   job: JobCardData;
   now?: Date;
+  // False when the site has no deadline data, so "No deadline listed" is not
+  // shown on every card
+  showDeadline?: boolean;
 }) {
   const flags = getJobFlags(job, now);
 
@@ -58,14 +62,16 @@ export default function JobCard({
             <MapPin size={14} aria-hidden="true" className="shrink-0" />
             <span className="truncate">{job.location || "Location not listed"}</span>
           </p>
-          <p className="flex items-center gap-1.5">
-            <CalendarClock size={14} aria-hidden="true" className="shrink-0" />
-            <span className="truncate">
-              {job.deadline
-                ? `${flags.closed ? "Closed on" : "Apply by"} ${formatDate(job.deadline)}`
-                : "No deadline listed"}
-            </span>
-          </p>
+          {showDeadline && (
+            <p className="flex items-center gap-1.5">
+              <CalendarClock size={14} aria-hidden="true" className="shrink-0" />
+              <span className="truncate">
+                {job.deadline
+                  ? `${flags.closed ? "Closed on" : "Apply by"} ${formatDate(job.deadline)}`
+                  : "No deadline listed"}
+              </span>
+            </p>
+          )}
           <p className="text-xs text-subtle">Added {formatDate(job.Timestamp)}</p>
         </div>
       </Card>

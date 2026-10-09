@@ -1,11 +1,13 @@
 // app/admin/members/actions.ts
 "use server";
 
+import { requireAdmin } from "@/lib/adminAuth";
 import prisma from "../../../lib/prisma";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { Panel, Status } from "../../../generated/prisma/client";
 import { PANELS } from "@/lib/members";
+import { setMemberWork } from "@/lib/optionalColumns";
 
 function text(formData: FormData, key: string): string {
   const value = formData.get(key);
@@ -34,15 +36,20 @@ function readMemberForm(formData: FormData) {
     batch,
     status: status as Status,
     panel: panel as Panel,
-    currentCompany: text(formData, "currentCompany").slice(0, 120) || null,
-    currentRole: text(formData, "currentRole").slice(0, 120) || null,
+    // Saved separately, because they live in columns that may not exist
+    work: {
+      company: text(formData, "currentCompany").slice(0, 120) || null,
+      role: text(formData, "currentRole").slice(0, 120) || null,
+    },
   };
 }
 
 export async function createMember(formData: FormData) {
-  const data = readMemberForm(formData);
+  await requireAdmin();
+  const { work, ...data } = readMemberForm(formData);
 
-  await prisma.member.create({ data });
+  const member = await prisma.member.create({ data });
+  await setMemberWork(member.id, work.company, work.role);
   revalidatePath("/admin/members");
   revalidatePath("/members");
   revalidatePath("/alumni");
@@ -50,12 +57,14 @@ export async function createMember(formData: FormData) {
 }
 
 export async function updateMember(id: string, formData: FormData) {
-  const data = readMemberForm(formData);
+  await requireAdmin();
+  const { work, ...data } = readMemberForm(formData);
 
   await prisma.member.update({
     where: { id },
     data,
   });
+  await setMemberWork(id, work.company, work.role);
 
   revalidatePath("/admin/members");
   revalidatePath(`/admin/members/${id}`);
@@ -65,6 +74,7 @@ export async function updateMember(id: string, formData: FormData) {
 }
 
 export async function deleteMember(id: string) {
+  await requireAdmin();
   await prisma.member.delete({
     where: { id },
   });

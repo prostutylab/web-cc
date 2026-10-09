@@ -8,6 +8,7 @@ import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import PartnerCta from "@/sections/home/partnerCta";
 import prisma from "@/lib/prisma";
+import { getAffiliationTiers } from "@/lib/optionalColumns";
 import {
   affiliationsHref,
   AFFILIATION_TIERS,
@@ -39,7 +40,8 @@ export default async function AffiliationsPage({
 }) {
   const query = parseAffiliationQuery(await searchParams);
 
-  const all = await prisma.affiliatedCompany.findMany({
+  const [rows, tiers] = await Promise.all([
+    prisma.affiliatedCompany.findMany({
     orderBy: { sortOrder: "asc" },
     select: {
       id: true,
@@ -50,9 +52,12 @@ export default async function AffiliationsPage({
       tags: true,
       seoDescription: true,
       content: true,
-      tier: true,
     },
-  });
+  }),
+    // Title / Signature / Partner level: only if the database has the column
+    getAffiliationTiers(),
+  ]);
+  const all = rows.map((c) => ({ ...c, tier: tiers.get(c.id) ?? null }));
 
   const categories = categoryOptions(all);
   const matches = filterAffiliations(all, query);

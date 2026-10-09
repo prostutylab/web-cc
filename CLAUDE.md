@@ -229,6 +229,39 @@ Defined in globals.css. Use these in components:
 - Public pages fetch from API routes (`/api/members`, `/api/alumni`).
 - Jobs are read from our own database with Prisma (`src/app/jobs/page.tsx`, `/api/jobs`). The old external server is no longer used.
 
+### Home page rules
+- `src/app/page.tsx` is rebuilt every 5 minutes (`revalidate = 300`) and reads the 3 newest jobs with Prisma. If the query fails the jobs strip is simply hidden.
+- Event names, descriptions, images, dates and status come from `src/lib/events.ts`. Add a status or date there only when it is real. The badge appears only when data supports it.
+- Stats must be real. The department number comes from `DEPARTMENT_COUNT`. Do not hard-code new numbers. "2000+ students placed" is unverified and awaits confirmation from the club.
+- Counters use `CountUp`, which respects reduced motion. The real number is always in the HTML.
+- Job and company logos use `CompanyLogo` (falls back to an initial; non-SVG logos go through Next's image proxy so visitors' browsers do not contact third-party sites).
+- `/styleguide` is a dev-only page; `next.config.ts` rewrites it to a real 404 in production.
+- Dev tip: if CSS changes do not show up, stop `next dev`, delete `.next/dev/cache`, and start it again (a stale Turbopack cache once served old colors).
+
+### Event pages (no database; events are typed files)
+- The list of events, their canonical names, text, images, dates and status live in `src/lib/events.ts`. **Always use `event.name`** (never type "Career and Education Fest" or "Career Edge" by hand). Canonical: "BUP Career & Education Fest", "BUP Career Edge", "Board-In", "MIC: Make It Count".
+- Status (`upcoming`, `ongoing`, `completed`, `registration-open`, `registration-closed`) is computed from real dates or a registration flag. No data means no badge, and the event goes under "More events", never guessed.
+- The Education Fest page reads everything from `src/content/educationFest.ts`. When the fest is `completed` the page shows a recap (no countdown, past tense); before the end it shows the countdown and future-tense text. An empty `gallery`, `speakers` or schedule day hides that part instead of showing a placeholder. For the next edition, copy that file.
+- The fest page is rebuilt hourly (`revalidate = 3600`) so it switches state by itself. `/events` and `/events/mic` rebuild every 5 minutes.
+- MIC price and early-bird deadline come from `src/lib/mic.ts` (same source as the register form and API).
+- Facts marked `UNVERIFIED` in `educationFest.ts` (40+ organisations, 2000+ students) need the club to confirm real numbers; the word is never shown on the page.
+- Dark event sections use `bg-ink` and `text-on-dark-muted`, never `text-muted` / `text-subtle`.
+- `overflow-x: clip` on `body` stops sideways scrolling caused by off-screen animation start positions.
+- Unused old code: `src/sections/home/upcomingEvent.tsx` and `src/sections/fests/career-fest/`.
+
+### Jobs
+- All job rules live in `src/lib/jobs.ts`. Do not re-implement them in pages. `activeJobWhere()` is the filter for "still open" and must be used by every public query (list, home strip, similar jobs, `/api/jobs`).
+- **Open** means no deadline, or a deadline that has not passed (deadlines exist only if the optional column does; today no job is ever closed). Closed jobs disappear from lists but their own page still opens and says "This job is closed" (and is `noindex`). A job with no deadline is never hidden automatically; if it is older than 90 days its page warns it may be closed.
+- **Badges** come from real dates only: New (added within 7 days), Closing soon (deadline within 3 days), Closed.
+- `/jobs` filters (`?q=&type=&mode=&location=&page=`) are read on the server by `parseJobsQuery`, applied by `buildJobsWhere`, and built into links by `jobsHref`. Chips are plain links, search is a GET form, so it all works without JavaScript and every view has a shareable URL. Filtered pages are `noindex`.
+- The Apply button text comes from `parseApplyLink`: it names the real destination ("Apply with Google Form", "Apply on LinkedIn", "Apply on <host>"). Never write copy that calls a link "the official portal". A scheme-less link gets `https://`; anything that is not http(s) is rejected.
+- Job type and work mode are Prisma enums (`JobType`, `WorkMode`); labels come from `src/utils/jobs.ts`.
+- Admin job form: the logo is uploaded (ImageKit, `/cc-web/company-logos`) so new logos are self-hosted, and the save actions validate every field on the server.
+- **Database rule (important): do not change the database.** The MIC registration is live and the owner has said the database must not change. `prisma/schema.prisma` must match production exactly. Never add columns, tables, indexes, migrations or `db push`, and never write scripts that alter the schema. If a feature needs new data, store it in code (typed files like `src/lib/events.ts`) or leave it off.
+- Three optional features use columns that do not exist today: `Job.deadline`, `Member.currentCompany` / `currentRole`, `AffiliatedCompany.tier`. They are NOT in `schema.prisma`. `src/lib/optionalColumns.ts` reads and writes them with raw SQL only after checking (via `information_schema`, read-only) that the column exists; otherwise every function there returns "nothing" and the feature is off, with no errors. Use those helpers (`getClosedJobIds`, `withDeadlines`, `setJobDeadline`, `getMemberWork`, `getAffiliationTiers`, ...) and never add those fields to Prisma queries. The SQL files in `prisma/sql/optional/` are not needed and must not be run unless the owner decides to.
+- One-off data scripts are in `scripts/jobs/` (see its README). They are dry runs unless `--apply --confirm-host=<host>` is passed.
+- To test against a database that is not production, set `DATABASE_URL` for that shell only (a throwaway Postgres or PGlite). Never point tests at the live database.
+
 ### Members, alumni, affiliations (Phase 7)
 - `/members`, `/alumni` and `/affiliations` are server components: the people and companies are in the HTML. Tabs, batches, categories, search and page numbers are in the URL (`?panel=`, `?batch=`, `?category=`, `?q=`, `?page=`) and are plain links or GET forms.
 - Queries and sorting live in `src/lib/members.ts` (`getCurrentMembers`, `getAlumni`, `getAlumniBatches`, `getCurrentPresident`, `paginate`, and the designation/panel priority helpers). The API routes and the pages both use them. Never duplicate the sorting. This file imports Prisma, so never import it from a client component.
@@ -236,7 +269,7 @@ Defined in globals.css. Use these in components:
 - `MemberCard` / `MemberPhoto`: every photo is a 4:5 box cropped from the top, social links sit in a bar under the photo (never over it), broken photos fall back to initials.
 - Affiliations: `AffiliatedCompany.tier` is `title`, `signature` or `partner` (empty counts as partner). Rules for categories (spellings merged), short descriptions (falls back to the profile text) and search are in `src/lib/affiliations.ts`. The company logo is `CompanyLogo variant="box"`: the logo sits whole inside its own box, nothing is drawn over it.
 - About: "years since founding" is computed from `CLUB_FOUNDED` in `src/lib/site.ts`. Never type a number of years. The current President is read from the members table (exact designation "President"); the founder text is typed on the page.
-- `prisma/sql/2026-10-members-affiliations-fields.sql` adds the three new columns. Run it before deploying code that reads them.
+- Alumni company/role and affiliation tier need columns the database does not have. They stay off until the columns exist (see the "Database rule" under Jobs).
 
 ### SEO, sharing, structured data and errors (Phase 8)
 - Site address, name and default description are in `src/lib/seo.ts` (`SITE_URL`, `absoluteUrl()`). Do not type the domain elsewhere.

@@ -10,6 +10,7 @@ import {
   getJobFlags,
   parseApplyLink,
 } from "../../src/lib/jobs";
+import { getDbFeatures, withDeadlines } from "../../src/lib/optionalColumns";
 import { databaseHost } from "./_common";
 
 const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
@@ -34,8 +35,13 @@ function findDeadlineMention(description: string, posted: Date): { text: string;
 
 async function main() {
   console.log(`Database host: ${databaseHost()}  (read-only report)\n`);
-  const jobs = await prisma.job.findMany({ orderBy: { Timestamp: "desc" } });
+  const features = await getDbFeatures();
+  const jobs = await withDeadlines(await prisma.job.findMany({ orderBy: { Timestamp: "desc" } }));
   const now = new Date();
+  if (!features.jobDeadline) {
+    console.log("Note: the database has no deadline column, so deadlines are not available.");
+    console.log("      Deadline notes below come only from the job text.\n");
+  }
   const endpoint = process.env.IMAGEKIT_URL_ENDPOINT ?? "";
   const counts = { total: jobs.length, closed: 0, stale: 0, noDeadline: 0, offsiteLogo: 0, badLink: 0, typeCheck: 0 };
 

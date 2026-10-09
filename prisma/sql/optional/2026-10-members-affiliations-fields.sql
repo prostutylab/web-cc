@@ -1,3 +1,9 @@
+-- OPTIONAL. You do NOT need to run this. The website works without it.
+-- The database is not changed by this project (the MIC registration is live).
+-- If you never run it, the feature below simply stays switched off.
+-- If you ever do run it, the site notices the new column and switches the
+-- feature on by itself (see src/lib/optionalColumns.ts). No code change needed.
+--
 -- Adds three OPTIONAL fields. No existing row is changed or deleted, and it is
 -- safe to run more than once.
 --
@@ -7,10 +13,6 @@
 --   AffiliatedCompany.tier
 --       "title", "signature" or "partner", for the tier groups on /affiliations.
 --       Empty counts as "partner". Set it in the admin affiliation form.
---
--- Run this BEFORE deploying the code that reads these columns, for example in
--- the Supabase SQL editor, or with:
---   npx prisma db execute --file prisma/sql/2026-10-members-affiliations-fields.sql
 --
 -- Rollback (only if needed):
 --   ALTER TABLE "Member" DROP COLUMN IF EXISTS "currentCompany";

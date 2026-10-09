@@ -22,6 +22,8 @@ type Member = {
 interface MemberFormProps {
   member?: Member;
   action: (formData: FormData) => Promise<void>;
+  // Only shown when the database has the alumni company and role columns
+  showWork?: boolean;
 }
 
 const Panel = {
@@ -53,7 +55,7 @@ function SubmitButton() {
   );
 }
 
-export default function MemberForm({ member, action }: MemberFormProps) {
+export default function MemberForm({ member, action, showWork = false }: MemberFormProps) {
   return (
     <form action={action} className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -152,6 +154,8 @@ export default function MemberForm({ member, action }: MemberFormProps) {
           />
         </div>
 
+        {showWork && (
+          <>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">
             Current Company (alumni only)
@@ -180,6 +184,8 @@ export default function MemberForm({ member, action }: MemberFormProps) {
             className={inputClass}
           />
         </div>
+          </>
+        )}
       </div>
 
       {/* Photo upload — spans full width */}
