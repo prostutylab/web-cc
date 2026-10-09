@@ -37,6 +37,13 @@ model Job {
   recruitingUrl    String?
   recruiterMail    String?
   companyImage     String
+  // Last moment applications are accepted. Null means no deadline is known.
+  // Stored as a UTC instant; the admin form saves the chosen date as the end
+  // of that day in Bangladesh time (see src/lib/jobs.ts).
+  deadline         DateTime?
+
+  @@index([deadline])
+  @@index([Timestamp])
 }
 
 model Registration {

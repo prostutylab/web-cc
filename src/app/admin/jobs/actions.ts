@@ -5,6 +5,12 @@ import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { JobType, WorkMode } from "@/generated/prisma/client";
+import {
+  endOfDayDhaka,
+  JOB_TYPES,
+  parseApplyLink,
+  WORK_MODES,
+} from "@/lib/jobs";
 
 // Converts a comma-separated string into a JSON array string for storage.
 // e.g. "React, Node.js, SQL" → '["React","Node.js","SQL"]'
@@ -30,68 +36,87 @@ function serializeNewlineSeparated(raw: string | null): string | null {
   return JSON.stringify(items);
 }
 
-export async function createJob(formData: FormData) {
-  const rawLocation = (formData.get("location") as string)?.trim() || null;
-  const rawWorkMode = (formData.get("workMode") as string)?.trim() || null;
+function text(formData: FormData, key: string): string {
+  const value = formData.get(key);
+  return typeof value === "string" ? value.trim() : "";
+}
 
-  const data = {
-    Timestamp: new Date(),
-    company: formData.get("company") as string,
-    position: formData.get("position") as string,
-    location: rawLocation,
-    type: formData.get("type") as JobType,
-    salary: (formData.get("salary") as string)?.trim() || null,
-    vacancy: (formData.get("vacancy") as string)?.trim() || null,
-    workMode: (rawWorkMode as WorkMode) || null,
-    description: formData.get("description") as string,
-    responsibilities: serializeNewlineSeparated(
-      formData.get("responsibilities") as string
-    ),
-    requirements: serializeNewlineSeparated(
-      formData.get("requirements") as string
-    ),
+// Reads and checks the job form. Every value is validated here (not only in the
+// browser): the job type and work mode must be real enum values, the apply link
+// must be an http(s) address, and the deadline must be a real date.
+function readJobForm(formData: FormData) {
+  const company = text(formData, "company");
+  const position = text(formData, "position");
+  const description = text(formData, "description");
+  const companyImage = text(formData, "companyImage");
+  const type = text(formData, "type");
+  const workMode = text(formData, "workMode");
+
+  if (!company || !position || !description) {
+    throw new Error("Company, position and description are required.");
+  }
+  if (!companyImage) throw new Error("Please upload the company logo.");
+  if (!(JOB_TYPES as readonly string[]).includes(type)) {
+    throw new Error("Invalid job type.");
+  }
+  if (workMode && !(WORK_MODES as readonly string[]).includes(workMode)) {
+    throw new Error("Invalid work mode.");
+  }
+
+  const rawLink = text(formData, "recruitingUrl");
+  const link = rawLink ? parseApplyLink(rawLink) : null;
+  if (rawLink && !link) {
+    throw new Error("The apply link must be a web address starting with http or https.");
+  }
+
+  const rawDeadline = text(formData, "deadline");
+  const deadline = rawDeadline ? endOfDayDhaka(rawDeadline) : null;
+  if (rawDeadline && !deadline) throw new Error("The deadline is not a valid date.");
+
+  return {
+    company,
+    position,
+    location: text(formData, "location") || null,
+    type: type as JobType,
+    salary: text(formData, "salary") || null,
+    vacancy: text(formData, "vacancy") || null,
+    workMode: (workMode as WorkMode) || null,
+    description,
+    responsibilities: serializeNewlineSeparated(formData.get("responsibilities") as string),
+    requirements: serializeNewlineSeparated(formData.get("requirements") as string),
     skills: serializeCommaSeparated(formData.get("skills") as string),
-    recruitingUrl: (formData.get("recruitingUrl") as string)?.trim() || null,
-    recruiterMail: (formData.get("recruiterMail") as string)?.trim() || null,
-    companyImage: formData.get("companyImage") as string,
+    recruitingUrl: link?.href ?? null,
+    recruiterMail: text(formData, "recruiterMail") || null,
+    companyImage,
+    deadline,
   };
+}
+
+export async function createJob(formData: FormData) {
+  const data = { Timestamp: new Date(), ...readJobForm(formData) };
 
   await prisma.job.create({ data });
   revalidatePath("/admin/jobs");
+  revalidatePath("/jobs");
+  revalidatePath("/");
   redirect("/admin/jobs");
 }
 
 export async function updateJob(id: string, formData: FormData) {
-  const rawLocation = (formData.get("location") as string)?.trim() || null;
-  const rawWorkMode = (formData.get("workMode") as string)?.trim() || null;
-
-  const data = {
-    company: formData.get("company") as string,
-    position: formData.get("position") as string,
-    location: rawLocation,
-    type: formData.get("type") as JobType,
-    salary: (formData.get("salary") as string)?.trim() || null,
-    vacancy: (formData.get("vacancy") as string)?.trim() || null,
-    workMode: (rawWorkMode as WorkMode) || null,
-    description: formData.get("description") as string,
-    responsibilities: serializeNewlineSeparated(
-      formData.get("responsibilities") as string
-    ),
-    requirements: serializeNewlineSeparated(
-      formData.get("requirements") as string
-    ),
-    skills: serializeCommaSeparated(formData.get("skills") as string),
-    recruitingUrl: (formData.get("recruitingUrl") as string)?.trim() || null,
-    recruiterMail: (formData.get("recruiterMail") as string)?.trim() || null,
-    companyImage: formData.get("companyImage") as string,
-  };
+  const data = readJobForm(formData);
 
   await prisma.job.update({ where: { id }, data });
   revalidatePath("/admin/jobs");
+  // Public pages show jobs from the database; refresh them after an edit.
+  revalidatePath("/jobs");
+  revalidatePath(`/jobs/${id}`);
+  revalidatePath("/");
   redirect("/admin/jobs");
 }
 
 export async function deleteJob(id: string) {
   await prisma.job.delete({ where: { id } });
   revalidatePath("/admin/jobs");
+  revalidatePath("/jobs");
+  revalidatePath("/");
 }

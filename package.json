@@ -7,7 +7,10 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "jobs:report": "tsx scripts/jobs/report.ts",
+    "jobs:logos": "tsx scripts/jobs/self-host-logos.ts",
+    "jobs:fix": "tsx scripts/jobs/fix-records.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.0.0",

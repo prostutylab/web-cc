@@ -1,4 +1,5 @@
 import prisma from "@/lib/prisma";
+import { activeJobWhere } from "@/lib/jobs";
 import Affiliation from "@/sections/home/affiliation";
 import CvBankPromo from "@/sections/home/cvBankPromo";
 import EventsSection from "@/sections/home/events";
@@ -15,6 +16,7 @@ export const revalidate = 300;
 async function getLatestJobs() {
   try {
     return await prisma.job.findMany({
+      where: activeJobWhere(),
       orderBy: { Timestamp: "desc" },
       take: 3,
       select: {
@@ -26,6 +28,7 @@ async function getLatestJobs() {
         workMode: true,
         companyImage: true,
         Timestamp: true,
+        deadline: true,
       },
     });
   } catch (error) {

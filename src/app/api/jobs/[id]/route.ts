@@ -1,15 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-
-function parseJsonField(value: string | null | undefined): string[] {
-  if (!value) return [];
-  try {
-    const parsed = JSON.parse(value);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
+import { getJobFlags, parseJsonField } from "@/lib/jobs";
 
 export async function GET(
   _request: NextRequest,
@@ -24,8 +15,10 @@ export async function GET(
       return NextResponse.json({ message: "Job not found." }, { status: 404 });
     }
 
+    // A closed job can still be fetched by its id; `closed` tells the caller.
     return NextResponse.json({
       ...job,
+      closed: getJobFlags(job).closed,
       skills: parseJsonField(job.skills),
       responsibilities: parseJsonField(job.responsibilities),
       requirements: parseJsonField(job.requirements),

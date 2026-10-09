@@ -1,15 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-
-function parseJsonField(value: string | null | undefined): string[] {
-  if (!value) return [];
-  try {
-    const parsed = JSON.parse(value);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
+import { activeJobWhere, parseJsonField } from "@/lib/jobs";
 
 export async function GET(request: NextRequest) {
   try {
@@ -17,13 +8,16 @@ export async function GET(request: NextRequest) {
     const page = Math.max(parseInt(searchParams.get("page") || "1", 10) || 1, 1);
     const limit = Math.min(Math.max(parseInt(searchParams.get("limit") || "12", 10) || 12, 1), 50);
 
+    // Only jobs that are still open (no deadline, or a deadline in the future)
+    const where = activeJobWhere();
     const [jobs, total] = await Promise.all([
       prisma.job.findMany({
+        where,
         orderBy: { Timestamp: "desc" },
         skip: (page - 1) * limit,
         take: limit,
       }),
-      prisma.job.count(),
+      prisma.job.count({ where }),
     ]);
 
     const parsedJobs = jobs.map((job) => ({

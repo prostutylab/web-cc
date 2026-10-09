@@ -12,7 +12,10 @@ export default function PageSkeleton({
 }) {
   return (
     <div
-      className="loading-fade"
+      // At least one screen tall, so the footer starts below the fold. Without
+      // this the footer sat right under the short skeleton and visibly jumped
+      // down when the real (taller) page streamed in.
+      className="loading-fade min-h-[100svh]"
       role="status"
       aria-busy="true"
       aria-label="Loading page"

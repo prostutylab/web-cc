@@ -3,6 +3,8 @@
 
 import Link from "next/link";
 import { useFormStatus } from "react-dom";
+import ImageUpload from "./ImageUpload";
+import { deadlineToInput } from "@/lib/jobs";
 
 type Job = {
   id: string;
@@ -21,6 +23,7 @@ type Job = {
   recruitingUrl: string | null;
   recruiterMail: string | null;
   companyImage: string;
+  deadline: Date | null;
 };
 
 interface JobFormProps {
@@ -135,17 +138,16 @@ export default function JobForm({ job, action }: JobFormProps) {
           </Field>
 
           <Field
-            label="Company Logo URL"
+            label="Company Logo"
             required
-            hint="Paste a direct image URL (PNG, JPG, SVG)"
+            hint="Upload the logo. It is stored on our own image host, so it never breaks when another website changes."
           >
-            <input
-              type="url"
+            <ImageUpload
               name="companyImage"
               defaultValue={job?.companyImage}
+              folder="/cc-web/company-logos"
               required
-              placeholder="https://..."
-              className={inputClass}
+              aspectSquare
             />
           </Field>
         </div>
@@ -198,6 +200,18 @@ export default function JobForm({ job, action }: JobFormProps) {
               name="salary"
               defaultValue={job?.salary ?? ""}
               placeholder="e.g. 30,000 – 50,000 BDT"
+              className={inputClass}
+            />
+          </Field>
+
+          <Field
+            label="Application Deadline"
+            hint="Last day to apply, in Bangladesh time (the end of that day). The job is hidden from the list after this date. Leave empty if there is no known deadline."
+          >
+            <input
+              type="date"
+              name="deadline"
+              defaultValue={deadlineToInput(job?.deadline)}
               className={inputClass}
             />
           </Field>

@@ -92,6 +92,7 @@ cc-web/
 │   ├── lib/
 │   │   ├── events.ts          # EVENTS list + status/date helpers: single source for event names, text, images, status badges
 │   │   ├── departments.ts     # BUP_DEPARTMENTS (CV form options) and DEPARTMENT_COUNT (home stat)
+│   │   ├── jobs.ts            # Job rules: open/closed, New/Closing soon badges, deadlines, URL filters, apply-link check, similar jobs
 │   │   ├── site.ts            # NAV_LINKS, CONTACT, SOCIAL_LINKS, primary/secondary actions: single source for nav + footer
 │   │   ├── cn.ts              # class-name joiner
 │   │   ├── rateLimit.ts       # best-effort in-memory per-IP rate limit for public API routes
@@ -256,6 +257,18 @@ Defined in globals.css. Use these in components:
 - `overflow-x: clip` on `body` stops sideways scrolling caused by off-screen animation start positions.
 - Unused old code: `src/sections/home/upcomingEvent.tsx` and `src/sections/fests/career-fest/`.
 
+### Jobs
+- All job rules live in `src/lib/jobs.ts`. Do not re-implement them in pages. `activeJobWhere()` is the filter for "still open" and must be used by every public query (list, home strip, similar jobs, `/api/jobs`).
+- **Open** means no deadline, or a deadline that has not passed. Closed jobs disappear from lists but their own page still opens and says "This job is closed" (and is `noindex`). A job with no deadline is never hidden automatically; if it is older than 90 days its page warns it may be closed.
+- **Badges** come from real dates only: New (added within 7 days), Closing soon (deadline within 3 days), Closed.
+- `/jobs` filters (`?q=&type=&mode=&location=&page=`) are read on the server by `parseJobsQuery`, applied by `buildJobsWhere`, and built into links by `jobsHref`. Chips are plain links, search is a GET form, so it all works without JavaScript and every view has a shareable URL. Filtered pages are `noindex`.
+- The Apply button text comes from `parseApplyLink`: it names the real destination ("Apply with Google Form", "Apply on LinkedIn", "Apply on <host>"). Never write copy that calls a link "the official portal". A scheme-less link gets `https://`; anything that is not http(s) is rejected.
+- Job type and work mode are Prisma enums (`JobType`, `WorkMode`); labels come from `src/utils/jobs.ts`.
+- Admin job form: the logo is uploaded (ImageKit, `/cc-web/company-logos`) so new logos are self-hosted, and the save actions validate every field on the server.
+- **Database changes are never run by Claude.** `prisma/sql/*.sql` are idempotent files the owner runs. `prisma/sql/2026-10-job-deadline.sql` must be run before deploying code that reads `Job.deadline`. The Prisma migration history is already out of sync with production (several tables were created without migrations), so do not add `prisma/migrations` folders without asking.
+- One-off data scripts are in `scripts/jobs/` (see its README). They are dry runs unless `--apply --confirm-host=<host>` is passed.
+- To test against a database that is not production, set `DATABASE_URL` for that shell only (a throwaway Postgres or PGlite). Never point tests at the live database.
+
 ### Types
 - Shared `Member` and `MembersApiResponse` types live in `src/types/index.ts`.
 - Import from there — not from `MembersPage.tsx` or `alumni/page.tsx`.
@@ -276,7 +289,8 @@ batch, createdAt, status (current|alumni), panel (executive|sub_executive|execut
 ```
 id, company, position, location, type (full_time|part_time|internship|contract),
 salary, vacancy, workMode (remote|hybrid|onsite), description, responsibilities,
-requirements, skills, recruitingUrl, recruiterMail, companyImage, Timestamp
+requirements, skills, recruitingUrl, recruiterMail, companyImage, Timestamp,
+deadline? (last moment to apply, UTC; the admin form saves the chosen day as 23:59:59 Bangladesh time)
 ```
 
 **Registration**

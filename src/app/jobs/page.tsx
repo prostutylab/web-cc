@@ -1,68 +1,147 @@
-import JobList from "@/components/JobList";
+import type { Metadata } from "next";
+import { Briefcase, SearchX } from "lucide-react";
+import JobCard from "@/components/JobCard";
+import JobsSearch, { JobsChipBar } from "@/components/jobs/JobsFilters";
+import JobsPagination from "@/components/jobs/JobsPagination";
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
+import EmptyState from "@/components/ui/EmptyState";
 import prisma from "@/lib/prisma";
+import {
+  activeJobWhere,
+  buildJobsWhere,
+  hasActiveFilters,
+  JOBS_PER_PAGE,
+  locationOptions,
+  parseJobsQuery,
+} from "@/lib/jobs";
 
-export const metadata = {
-  title: "Career Opportunities",
-  description:
-    "Explore the latest job openings and career opportunities at BUP Career Club.",
-};
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-// Parses a DB field that may be:
-//   - a JSON array string:        '["React","Node.js"]'  → ["React", "Node.js"]
-//   - a legacy comma-separated:   'React, Node.js'       → ["React", "Node.js"]
-//   - a legacy newline-separated: 'React\nNode.js'       → ["React", "Node.js"]
-//   - null / empty                                        → []
-function parseJsonField(value: string | null | undefined): string[] {
-  if (!value?.trim()) return [];
-  try {
-    const parsed = JSON.parse(value);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    // Fallback: split by comma or newline for legacy plain-text data
-    return value
-      .split(/[,\n]/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-  }
-}
-
-async function getJobs(page: number = 1, limit: number = 12) {
-  const [jobs, total] = await Promise.all([
-    prisma.job.findMany({
-      orderBy: { Timestamp: "desc" },
-      skip: (page - 1) * limit,
-      take: limit,
-    }),
-    prisma.job.count(),
-  ]);
-
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}): Promise<Metadata> {
+  const query = parseJobsQuery(await searchParams);
   return {
-    jobs: jobs.map((job) => ({
-      ...job,
-      skills: parseJsonField(job.skills),
-      responsibilities: parseJsonField(job.responsibilities),
-      requirements: parseJsonField(job.requirements),
-    })),
-    total,
-    totalPages: Math.ceil(total / limit),
+    title: "Career Opportunities",
+    description:
+      "Open jobs and internships for BUP students and alumni. Search by role, company or skill, and filter by job type, work mode and location.",
+    // Filtered and later pages are for people, not for the search index.
+    robots:
+      hasActiveFilters(query) || query.page > 1
+        ? { index: false, follow: true }
+        : undefined,
   };
 }
 
-export default async function CareerPage({
+export default async function JobsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string }>;
+  searchParams: SearchParams;
 }) {
-  const { page } = await searchParams;
-  const currentPage = parseInt(page || "1", 10);
-  const { jobs, total, totalPages } = await getJobs(currentPage);
+  const query = parseJobsQuery(await searchParams);
+  const now = new Date();
+  const where = buildJobsWhere(query, now);
+
+  const [total, locationRows] = await Promise.all([
+    prisma.job.count({ where }),
+    // Location chips come from the open jobs that exist right now
+    prisma.job.findMany({
+      where: activeJobWhere(now),
+      select: { location: true },
+    }),
+  ]);
+  const totalPages = Math.max(1, Math.ceil(total / JOBS_PER_PAGE));
+  const page = Math.min(query.page, totalPages);
+  const jobs = await prisma.job.findMany({
+    where,
+    orderBy: { Timestamp: "desc" },
+    skip: (page - 1) * JOBS_PER_PAGE,
+    take: JOBS_PER_PAGE,
+    select: {
+      id: true,
+      company: true,
+      position: true,
+      location: true,
+      type: true,
+      workMode: true,
+      companyImage: true,
+      Timestamp: true,
+      deadline: true,
+    },
+  });
+  const locations = locationOptions(locationRows.map((r) => r.location));
+  const filtered = hasActiveFilters(query);
+  const current = { ...query, page };
 
   return (
-    <JobList
-      total={total}
-      jobs={jobs}
-      currentPage={currentPage}
-      totalPages={totalPages}
-    />
+    <main className="bg-surface-subtle">
+      <section className="on-dark bg-gradient-to-br from-secondary via-secondary-light to-primary pb-12 pt-28 text-white sm:pb-16 sm:pt-32">
+        <Container className="text-center">
+          <p className="mb-3 text-micro font-bold uppercase tracking-[0.2em] text-white/80">
+            Job Portal
+          </p>
+          <h1 className="heading-1">Career Opportunities</h1>
+          <p className="mx-auto mt-4 max-w-xl text-base text-[var(--text-on-dark)] sm:text-lg">
+            Open jobs and internships for BUP students and alumni.
+          </p>
+          <JobsSearch query={current} />
+        </Container>
+      </section>
+
+      <JobsChipBar query={current} locations={locations} />
+
+      <Container className="py-10 sm:py-14">
+        <p className="mb-6 text-sm text-muted sm:mb-8" aria-live="polite">
+          <span className="font-bold text-heading">{total}</span>{" "}
+          {total === 1 ? "job" : "jobs"} found
+          {query.q && (
+            <>
+              {" "}
+              for &ldquo;<span className="text-heading">{query.q}</span>&rdquo;
+            </>
+          )}
+        </p>
+
+        {jobs.length > 0 ? (
+          <>
+          <h2 className="sr-only">Job listings</h2>
+          <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+            {jobs.map((job) => (
+              <li key={job.id}>
+                <JobCard job={job} now={now} />
+              </li>
+            ))}
+          </ul>
+          </>
+        ) : filtered ? (
+          <EmptyState
+            icon={<SearchX size={24} />}
+            title="No jobs match your filters"
+            description="Try a different search, or remove a filter."
+            action={
+              <Button href="/jobs" variant="outline" size="sm">
+                Clear all filters
+              </Button>
+            }
+          />
+        ) : (
+          <EmptyState
+            icon={<Briefcase size={24} />}
+            title="No open jobs right now"
+            description="New jobs are added from time to time. Submit your CV to the Talent Hub so recruiters in our network can find you."
+            action={
+              <Button href="/cv-bank" size="sm">
+                Go to the Talent Hub
+              </Button>
+            }
+          />
+        )}
+
+        <JobsPagination query={current} totalPages={totalPages} />
+      </Container>
+    </main>
   );
 }

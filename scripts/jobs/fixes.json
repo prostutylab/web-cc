@@ -1,0 +1,17 @@
+{
+  "_help": "Each entry is a proposed fix to one job. Nothing is applied until you set approved to true AND run npm run jobs:fix with --apply. Edit or delete any entry you disagree with. Dates are the LAST DAY to apply, in Bangladesh time, written YYYY-MM-DD.",
+  "fixes": [
+    {
+      "id": "32a46e17-72d1-4028-b182-9d58ff0be216",
+      "approved": false,
+      "reason": "UPAY: the title is \"HR Internship\" but the job type is Full Time.",
+      "set": { "type": "internship" }
+    },
+    {
+      "id": "83fae70b-2d13-4fed-8db5-29aefd0855f4",
+      "approved": false,
+      "reason": "HSBC: the description says \"Deadline: 07th May\" but there is no deadline field and no year. The job was added on 5 May 2026, so the year is taken to be 2026. Once applied, this job counts as closed and disappears from the public list.",
+      "set": { "deadline": "2026-05-07" }
+    }
+  ]
+}
