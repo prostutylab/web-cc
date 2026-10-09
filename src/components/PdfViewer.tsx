@@ -105,7 +105,7 @@ export default function PDFViewer({ pdfUrl, title }: PDFViewerProps) {
 
         {error ? (
           <div className="p-6 sm:p-8 text-center">
-            <div className="text-red-500 mb-4">
+            <div className="text-error mb-4">
               <svg
                 className="w-12 h-12 sm:w-16 sm:h-16 mx-auto"
                 fill="none"

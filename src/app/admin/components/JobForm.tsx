@@ -94,7 +94,7 @@ function Field({
     <div>
       <label className="block text-sm font-medium text-gray-700 mb-1">
         {label}
-        {required && <span className="text-red-500 ml-1">*</span>}
+        {required && <span className="text-error ml-1">*</span>}
       </label>
       {children}
       {hint && <p className="mt-1 text-xs text-gray-400">{hint}</p>}

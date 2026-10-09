@@ -1,313 +1,358 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import Image from "next/image";
 import {
-  Trophy,
-  Users,
+  Award,
+  MessageSquare,
   Mic,
   Target,
-  Award,
-  ArrowRight,
-  MessageSquare,
-  Star,
-  Globe,
+  Trophy,
+  Users,
 } from "lucide-react";
+import Badge from "@/components/ui/Badge";
+import Button from "@/components/ui/Button";
+import Card from "@/components/ui/Card";
+import Container from "@/components/ui/Container";
+import PageHero from "@/components/ui/PageHero";
+import SectionHeading from "@/components/ui/SectionHeading";
+import {
+  getEvent,
+  getEventStatus,
+  getMicEarlyBirdLastDay,
+  getMicPriceNote,
+} from "@/lib/events";
+import { CONTACT } from "@/lib/site";
+
+const event = getEvent("mic");
+
+export const metadata: Metadata = {
+  title: `${event.name} ${event.edition}`,
+  description:
+    "Make It Count is a public speaking competition hosted by BUP Career Club. See the registration fee, the early-bird deadline and how the competition works.",
+};
+
+// Registration state and price change with the date, so rebuild often.
+export const revalidate = 300;
+
+const offers = [
+  {
+    icon: Users,
+    title: "A competition for students",
+    text: "Students from colleges and universities compete in one public speaking competition.",
+    tone: "from-primary to-secondary",
+  },
+  {
+    icon: MessageSquare,
+    title: "A stage for your ideas",
+    text: "Share your ideas and give your opinion in front of an audience.",
+    tone: "from-orange-700 to-orange-800",
+  },
+  {
+    icon: Mic,
+    title: "Feedback on your speaking",
+    text: "Practise public speaking and get feedback on how to improve it.",
+    tone: "from-secondary to-primary",
+  },
+];
+
+const rounds = [
+  {
+    icon: MessageSquare,
+    round: "Round 1",
+    title: "Preliminary round",
+    text: "Initial screening where participants present their ideas and show their speaking skills. This round filters the most promising speakers.",
+    tone: "from-primary to-secondary",
+  },
+  {
+    icon: Users,
+    round: "Round 2",
+    title: "Semi-final",
+    text: "A harder round with more challenging topics and stricter evaluation. Participants face tougher competition and a more detailed assessment.",
+    tone: "from-orange-700 to-orange-800",
+  },
+  {
+    icon: Trophy,
+    round: "Round 3",
+    title: "Grand final",
+    text: "The best speakers compete for the championship title.",
+    tone: "from-secondary to-primary",
+  },
+];
+
+const reasons = [
+  {
+    icon: Mic,
+    title: "Improve your speaking",
+    text: "Build confidence in public speaking through practice and feedback.",
+  },
+  {
+    icon: Users,
+    title: "Meet other students",
+    text: "Meet other students who share your interest in speaking.",
+  },
+  {
+    icon: Award,
+    title: "Be recognised",
+    text: "The best speaker is named champion.",
+  },
+  {
+    icon: Target,
+    title: "Grow personally",
+    text: "Challenge yourself, face your fear of speaking and build your skills as a communicator.",
+  },
+];
 
 export default function MICPage() {
+  const open = getEventStatus(event) === "registration-open";
+  const priceNote = getMicPriceNote();
+  const lastDay = getMicEarlyBirdLastDay();
+
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 bg-gradient-to-br from-primary via-primary/90 to-secondary text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6">
-            Make It Count
-          </h1>
+    <main>
+      <PageHero
+        eyebrow={`MIC ${event.edition}`}
+        title="Make It Count"
+        description="A public speaking competition hosted by BUP Career Club."
+      >
+        {open && event.registerHref && (
+          <Button href={event.registerHref} variant="light" size="lg">
+            Register now
+          </Button>
+        )}
+        <Button href="#about" variant="outline-light" size="lg">
+          About the competition
+        </Button>
+      </PageHero>
 
-          <div className="inline-flex items-center justify-center mb-6">
-            <span className="block w-20 h-1 rounded-full bg-white/60"></span>
-          </div>
-
-          <p className="text-lg sm:text-xl font-medium max-w-3xl mx-auto leading-relaxed text-white/90">
-            A National Public Speaking Competition
-          </p>
-        </div>
-      </section>
-
-      {/* About MIC */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-6">
-              About Make It Count
-            </h2>
-            <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
-          </div>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 xl:gap-12 items-center lg:items-stretch my-20">
-              {/* Image Container */}
-              <div className="w-full lg:w-1/2 hover:-translate-y-1 transition-all flex-shrink-0">
-                <img
-                  src="https://ik.imagekit.io/byifopar1n/utilities/mic.png?updatedAt=1749865132899"
-                  alt="MIC event"
-                  className="w-full h-auto rounded-lg shadow-md object-cover lg:h-full"
-                />
-              </div>
-
-              {/* Content Container */}
-              <div className="w-full lg:w-1/2 hover:-translate-y-1 transition-all bg-white rounded-xl shadow-lg p-6 sm:p-8 lg:p-10 xl:p-12 flex flex-col justify-center">
-                <div className="space-y-6">
-                  <p className="text-gray-700 text-base sm:text-lg leading-relaxed">
-                    Every great change in history began with someone brave
-                    enough to speak up. MIC gives you that platform to make your
-                    voice count and your ideas heard.MIC is an excellent
-                    platform for showcasing your public speaking talent while
-                    receiving feedback on improving them. It is a stage for you
-                    to ideate and express; voice your opinion, jot out the nubs
-                    and demand to be heard.
-                  </p>
-                </div>
-              </div>
+      {/* Registration */}
+      <section
+        aria-labelledby="mic-registration-title"
+        className="bg-surface-muted py-12 sm:py-16"
+      >
+        <Container size="medium">
+          <Card padding="lg">
+            <div className="flex flex-wrap items-center gap-3">
+              <Badge variant={open ? "success" : "neutral"}>
+                {open ? "Registration open" : "Registration closed"}
+              </Badge>
+              <h2 id="mic-registration-title" className="heading-2">
+                {event.name} {event.edition}
+              </h2>
             </div>
 
-            {/* Event Breakdown */}
-            <div className="text-center mb-12">
-              <h3 className="text-2xl sm:text-3xl font-bold text-secondary mb-2">
-                What it offers?
-              </h3>
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            <div className="bg-gradient-to-br hover:-translate-y-1 transition-all from-primary to-secondary rounded-xl p-8 text-white text-center">
-              <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Globe className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-bold mb-4">National Platform</h3>
-              <p className="text-white/90">
-                A prestigious stage that brings together the brightest minds
-                from institutions across the country
-              </p>
-            </div>
-
-            <div className="bg-gradient-to-br hover:-translate-y-1 transition-all from-orange-500 to-orange-600 rounded-xl p-8 text-white text-center">
-              <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <MessageSquare className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-bold mb-4">Voice Your Ideas</h3>
-              <p className="text-white/90">
-                Express your thoughts, share innovative ideas, and contribute to
-                meaningful conversations
-              </p>
-            </div>
-
-            <div className="bg-gradient-to-br hover:-translate-y-1 transition-all from-secondary to-primary rounded-xl p-8 text-white text-center">
-              <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <Star className="w-8 h-8" />
-              </div>
-              <h3 className="text-xl font-bold mb-4">Excellence Recognition</h3>
-              <p className="text-white/90">
-                Showcase your public speaking talent while receiving valuable
-                feedback for improvement
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* MIC 2022 Highlights */}
-      <section className="py-16 sm:py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gradient-to-br from-secondary to-primary rounded-xl p-8 lg:p-12 text-white">
-            <div className="text-center mb-8">
-              <Trophy className="w-16 h-16 mx-auto mb-4 text-orange-300" />
-              <h3 className="text-2xl sm:text-3xl font-bold mb-4">
-                A Legacy of Excellence
-              </h3>
-            </div>
-            <div className="max-w-4xl mx-auto text-center">
-              <p className="text-white/90 text-lg leading-relaxed mb-6">
-                Make It Count 2022 started its journey with over 350
-                participants hailing from 25 institutions all across the
-                country. After three rigorous rounds of evaluation, the best
-                speaker among the talented bunch was awarded as the champion.
-              </p>
-              <p className="text-white/90 text-lg leading-relaxed">
-                MIC 2022 has proved to be one of the most fruitful in its
-                history. With this high benchmark in mind, BUP Career Club aims
-                toward even a better event in the coming years.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Competition Format */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-6">
-              Competition Format
-            </h2>
-            <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Round 1 */}
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300">
-              <div className="bg-gradient-to-br from-primary to-secondary p-6 text-white">
-                <div className="flex justify-between items-center mb-4">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-                    <MessageSquare className="w-6 h-6" />
+            {open ? (
+              <>
+                <dl className="mt-6 grid gap-4 sm:grid-cols-3">
+                  <div>
+                    <dt className="text-sm font-semibold text-muted">Fee</dt>
+                    <dd className="mt-1 text-heading">{priceNote}</dd>
                   </div>
-                  <span className="text-xl font-bold">Round 1</span>
-                </div>
-                <h3 className="text-xl font-bold mb-2">Preliminary Round</h3>
-              </div>
-              <div className="p-6">
-                <p className="text-gray-700 leading-relaxed">
-                  Initial screening where participants present their ideas and
-                  demonstrate their speaking abilities. This round filters the
-                  most promising speakers.
-                </p>
-              </div>
-            </div>
-
-            {/* Round 2 */}
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300">
-              <div className="bg-gradient-to-br from-orange-500 to-orange-600 p-6 text-white">
-                <div className="flex justify-between items-center mb-4">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-                    <Users className="w-6 h-6" />
+                  <div>
+                    <dt className="text-sm font-semibold text-muted">Categories</dt>
+                    <dd className="mt-1 text-heading">College and University</dd>
                   </div>
-                  <span className="text-xl font-bold">Round 2</span>
-                </div>
-                <h3 className="text-xl font-bold mb-2">Semi-Final</h3>
-              </div>
-              <div className="p-6">
-                <p className="text-gray-700 leading-relaxed">
-                  Advanced round with more challenging topics and stricter
-                  evaluation criteria. Participants face tougher competition and
-                  detailed assessment.
-                </p>
-              </div>
-            </div>
-
-            {/* Round 3 */}
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300">
-              <div className="bg-gradient-to-br from-secondary to-primary p-6 text-white">
-                <div className="flex justify-between items-center mb-4">
-                  <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-                    <Trophy className="w-6 h-6" />
+                  <div>
+                    <dt className="text-sm font-semibold text-muted">
+                      Date and venue
+                    </dt>
+                    <dd className="mt-1 text-heading">Not announced yet</dd>
                   </div>
-                  <span className="text-xl font-bold">Round 3</span>
+                </dl>
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  {event.registerHref && (
+                    <Button href={event.registerHref} size="lg">
+                      Register now
+                    </Button>
+                  )}
+                  {lastDay && (
+                    <p className="text-sm font-medium text-heading">
+                      Register by {lastDay} for the early-bird price.
+                    </p>
+                  )}
                 </div>
-                <h3 className="text-xl font-bold mb-2">Grand Final</h3>
-              </div>
-              <div className="p-6">
-                <p className="text-gray-700 leading-relaxed">
-                  The ultimate showdown where the best speakers compete for the
-                  championship title. Only the most eloquent and impactful
-                  speakers reach this stage.
+              </>
+            ) : (
+              <>
+                <p className="mt-4 text-body">
+                  Registration for this edition has closed. The next edition has
+                  not been announced yet. Email us to hear about it first.
                 </p>
-              </div>
-            </div>
-          </div>
-        </div>
+                <div className="mt-6">
+                  <Button
+                    href={`mailto:${CONTACT.email}?subject=Updates%20about%20the%20next%20MIC`}
+                    variant="outline"
+                  >
+                    Email us
+                  </Button>
+                </div>
+              </>
+            )}
+          </Card>
+        </Container>
       </section>
 
-      {/* Why Participate */}
-      <section className="py-16 sm:py-20 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-secondary mb-6">
-              Why Participate in MIC?
+      {/* About */}
+      <section
+        id="about"
+        aria-labelledby="mic-about-title"
+        className="scroll-mt-24 bg-surface py-14 sm:py-20"
+      >
+        <Container>
+          <SectionHeading title="About Make It Count" id="mic-about-title" />
+          <div className="mt-10 grid items-center gap-8 lg:grid-cols-2">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl shadow-md">
+              <Image
+                src={event.image}
+                alt="Make It Count poster"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <Card padding="lg">
+              <p className="text-base leading-relaxed text-body sm:text-lg">
+                Every great change in history began with someone brave enough to
+                speak up. MIC gives you a platform to make your voice count and
+                your ideas heard.
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-body sm:text-lg">
+                It is a place to practise public speaking and get feedback on
+                it. Share your ideas, give your opinion and ask to be heard.
+              </p>
+            </Card>
+          </div>
+
+          <h3 className="heading-2 mb-8 mt-16 text-center">What MIC offers</h3>
+          <ul className="grid gap-6 md:grid-cols-3">
+            {offers.map(({ icon: Icon, title, text, tone }) => (
+              <li
+                key={title}
+                className={`on-dark rounded-xl bg-gradient-to-br ${tone} p-8 text-center text-white`}
+              >
+                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-white/20">
+                  <Icon className="h-7 w-7" aria-hidden="true" />
+                </div>
+                <h4 className="heading-4 mb-3">{title}</h4>
+                <p className="text-white/90">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* MIC 2022 */}
+      <section
+        aria-labelledby="mic-2022-title"
+        className="bg-surface-muted py-14 sm:py-20"
+      >
+        <Container size="medium">
+          <div className="on-dark rounded-xl bg-gradient-to-br from-secondary to-primary p-8 text-center text-white lg:p-12">
+            <Trophy className="mx-auto mb-4 h-14 w-14 text-white" aria-hidden="true" />
+            <h2 id="mic-2022-title" className="heading-2">
+              MIC 2022 in brief
             </h2>
-            <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+            <p className="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-[var(--text-on-dark)]">
+              Make It Count 2022 started with over 350 participants from 25
+              institutions across the country. After three rounds of
+              evaluation, the best speaker was named champion.
+            </p>
+            <p className="mx-auto mt-4 max-w-3xl text-lg leading-relaxed text-[var(--text-on-dark)]">
+              BUP Career Club aims to make each edition better than the one
+              before.
+            </p>
           </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-all duration-300">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Mic className="w-8 h-8 text-primary" />
-              </div>
-              <h3 className="text-lg font-bold text-secondary mb-3">
-                Enhance Speaking Skills
-              </h3>
-              <p className="text-gray-600 text-sm">
-                Develop confidence and eloquence in public speaking through
-                expert feedback and practice
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-all duration-300">
-              <div className="w-16 h-16 bg-orange-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="w-8 h-8 text-orange-500" />
-              </div>
-              <h3 className="text-lg font-bold text-secondary mb-3">
-                Network Building
-              </h3>
-              <p className="text-gray-600 text-sm">
-                Connect with like-minded individuals and build lasting
-                professional relationships
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-all duration-300">
-              <div className="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Award className="w-8 h-8 text-secondary" />
-              </div>
-              <h3 className="text-lg font-bold text-secondary mb-3">
-                Recognition & Prizes
-              </h3>
-              <p className="text-gray-600 text-sm">
-                Gain national recognition and compete for prestigious awards and
-                prizes
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-all duration-300">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Target className="w-8 h-8 text-primary" />
-              </div>
-              <h3 className="text-lg font-bold text-secondary mb-3">
-                Personal Growth
-              </h3>
-              <p className="text-gray-600 text-sm">
-                Challenge yourself, overcome fears, and unlock your potential as
-                a communicator
-              </p>
-            </div>
-          </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Call to Action */}
-
-      <section className="py-16 sm:py-20 bg-gradient-to-br from-secondary to-primary">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
-            Ready to Make It Count?
-          </h2>
-          <p className="text-white/80 text-lg mb-8 leading-relaxed">
-            Join Bangladesh&apos;s most prestigious public speaking competition.
-            Share your ideas, inspire others, and compete with the nation&apos;s
-            brightest minds. Your voice has the power to create change - make it
-            count.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/events/mic/register"
-              className="bg-orange-700 text-white px-8 py-4 rounded-lg font-bold hover:bg-orange-800 transition-colors duration-300 inline-flex items-center justify-center"
-            >
-              Register Now <ArrowRight className="w-5 h-5 ml-2" />
-            </Link>
-            <Link
-              href="/events"
-              className="bg-white text-secondary px-8 py-4 rounded-lg font-bold hover:bg-gray-100 transition-colors duration-300 inline-flex items-center justify-center"
-            >
-              View other events <ArrowRight className="w-5 h-5 ml-2" />
-            </Link>
-          </div>
-        </div>
+      {/* Format */}
+      <section
+        aria-labelledby="mic-format-title"
+        className="bg-surface py-14 sm:py-20"
+      >
+        <Container>
+          <SectionHeading title="Competition format" id="mic-format-title" />
+          <ol className="mt-10 grid gap-8 md:grid-cols-3">
+            {rounds.map(({ icon: Icon, round, title, text, tone }) => (
+              <li
+                key={round}
+                className="overflow-hidden rounded-xl bg-white shadow-lg"
+              >
+                <div
+                  className={`on-dark bg-gradient-to-br ${tone} p-6 text-white`}
+                >
+                  <div className="mb-4 flex items-center justify-between">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-white/20">
+                      <Icon className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                    <span className="text-xl font-bold">{round}</span>
+                  </div>
+                  <h3 className="heading-4">{title}</h3>
+                </div>
+                <p className="p-6 leading-relaxed text-body">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
       </section>
-    </div>
+
+      {/* Why participate */}
+      <section
+        aria-labelledby="mic-why-title"
+        className="bg-surface-muted py-14 sm:py-20"
+      >
+        <Container>
+          <SectionHeading title="Why take part in MIC?" id="mic-why-title" />
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {reasons.map(({ icon: Icon, title, text }) => (
+              <li key={title}>
+                <Card className="h-full text-center">
+                  <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <Icon className="h-7 w-7" aria-hidden="true" />
+                  </div>
+                  <h3 className="heading-4 mb-2">{title}</h3>
+                  <p className="text-sm text-body">{text}</p>
+                </Card>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* Call to action */}
+      <section
+        aria-labelledby="mic-cta-title"
+        className="on-dark bg-gradient-to-br from-secondary to-primary py-14 text-white sm:py-20"
+      >
+        <Container size="narrow">
+          <div className="text-center">
+            <h2 id="mic-cta-title" className="heading-1">
+              Ready to make it count?
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-on-dark)]">
+              {open
+                ? `Register for Make It Count ${event.edition}. ${priceNote}`
+                : "Registration for this edition has closed. Email us to hear about the next one."}
+            </p>
+            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+              {open && event.registerHref ? (
+                <Button href={event.registerHref} variant="light" size="lg">
+                  Register now
+                </Button>
+              ) : (
+                <Button
+                  href={`mailto:${CONTACT.email}?subject=Updates%20about%20the%20next%20MIC`}
+                  variant="light"
+                  size="lg"
+                >
+                  Email us
+                </Button>
+              )}
+              <Button href="/events" variant="outline-light" size="lg">
+                View other events
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </main>
   );
 }

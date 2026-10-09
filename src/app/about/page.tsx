@@ -13,39 +13,12 @@ import {
 import EventCard from "@/components/EventCard";
 import FadeIn from "@/components/FadeIn";
 import AboutAnimatedSections from "@/components/AboutAnimatedSections";
+import { EVENTS, getEvent } from "@/lib/events";
 
-const events = [
-  {
-    title: "Career & Education Fest",
-    description: `This is the largest job fest of Bangladesh University Of Professionals`,
-    image:
-      "https://ik.imagekit.io/byifopar1n/utilities/career-fest.jpg?updatedAt=1749863601229",
-    href: "/events/career-fest",
-  },
-  {
-    title: "Career Edge",
-    description:
-      "Let's give you an edge in your career path. Put you ahead from the rest of the world.",
-    image:
-      "https://ik.imagekit.io/byifopar1n/utilities/careeredge.png?updatedAt=1749861413800",
-    href: "/events/career-edge",
-  },
-  {
-    title: "Board In",
-    description:
-      "Every successful career begins with a choice — a decision to take the first step...",
-    image:
-      "https://ik.imagekit.io/byifopar1n/utilities/boardin.png?updatedAt=1749780723468",
-    href: "/events/board-in",
-  },
-  {
-    title: "MIC- Make It Count",
-    description: `MIC – Make It Count is one of the country's most prestigious public speaking contests hosted by BUP Career Club`,
-    image:
-      "https://ik.imagekit.io/byifopar1n/utilities/mic.png?updatedAt=1749865132899",
-    href: "/events/mic",
-  },
-];
+const fest = getEvent("education-fest");
+const edge = getEvent("career-edge");
+const boardIn = getEvent("board-in");
+const mic = getEvent("mic");
 
 export const metadata = {
   title: "About Us",
@@ -229,14 +202,12 @@ export default function AboutPage() {
                 </p>
                 <p className="text-gray-700 leading-relaxed text-lg">
                   Every year, BUP Career Club organizes four signature events that
-                  define its legacy. BUP Career and Education Fest, its flagship
-                  event, brings together top companies for a three-day job fair
-                  and insightful seminars. MIC - Make It Count is a prestigious
-                  public speaking competition that attracts talented speakers from
-                  all over the country. BUP Career Edge offers intensive workshops
-                  designed to enhance the skill sets of undergraduate and graduate
-                  students. Lastly, Board-In serves as the club's annual
-                  recruitment event. Alongside these, the club regularly arranges
+                  define its legacy. {fest.name}, its flagship event, brings
+                  together companies for a job fair and seminars. {mic.name} is a
+                  public speaking competition for students. {edge.name} offers
+                  intensive workshops designed to enhance the skill sets of
+                  undergraduate and graduate students. Lastly, {boardIn.name}{" "}
+                  serves as the club&apos;s annual recruitment event. Alongside these, the club regularly arranges
                   seminars, webinars, and roadshows featuring renowned
                   organizations and industry leaders to further enrich students'
                   career journeys. Through these initiatives, BUP Career Club
@@ -284,13 +255,13 @@ export default function AboutPage() {
           </FadeIn>
 
           <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10">
-            {events.map((event, idx) => (
-              <FadeIn key={idx} direction="up" delay={idx * 0.1}>
+            {EVENTS.map((event, idx) => (
+              <FadeIn key={event.slug} direction="up" delay={idx * 0.1}>
                 <EventCard
                   src={event.image}
                   href={event.href}
                   description={event.description}
-                  title={event.title}
+                  title={event.name}
                 />
               </FadeIn>
             ))}

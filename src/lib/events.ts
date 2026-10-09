@@ -4,9 +4,13 @@ import {
   MIC_REGULAR_PRICE,
 } from "@/lib/mic";
 
-// The club's events, in one place, so the home page, the events list and the
-// About page show the same names, text and images. Phase 4 moves the event
-// pages onto this list too and decides the final names.
+// The club's events, in one place, so the home page, the events list, the
+// About page and the footer show the same names, text and images.
+//
+// NAMES: use `name` everywhere an event is named (headings, cards, links,
+// page titles). Do not type event names by hand. The canonical names are:
+//   "BUP Career & Education Fest", "BUP Career Edge", "Board-In",
+//   "MIC: Make It Count" (always "&", never "and").
 //
 // Only put a date or a registration state here when it is real. A status
 // badge is shown only when the data below supports one.
@@ -38,7 +42,7 @@ export interface ClubEvent {
 export const EVENTS: ClubEvent[] = [
   {
     slug: "education-fest",
-    name: "BUP Career and Education Fest",
+    name: "BUP Career & Education Fest",
     edition: "2026",
     description:
       "Our flagship job fair and seminars for students and companies.",
@@ -50,7 +54,7 @@ export const EVENTS: ClubEvent[] = [
   },
   {
     slug: "career-edge",
-    name: "Career Edge",
+    name: "BUP Career Edge",
     description:
       "Intensive skill workshops for undergraduate and graduate students.",
     image: "/edge-banner.jpeg",
@@ -136,6 +140,35 @@ export function formatEventDates(event: ClubEvent): string | null {
   return `${day(start)} ${monthYear(start)} to ${day(end)} ${monthYear(end)}`;
 }
 
+// Splits the events for the /events page. "Other" holds events with no date or
+// registration data, so they are never labelled upcoming or past by guesswork.
+export function groupEvents(now: Date = new Date()): {
+  upcoming: ClubEvent[];
+  past: ClubEvent[];
+  other: ClubEvent[];
+} {
+  const upcoming: ClubEvent[] = [];
+  const past: ClubEvent[] = [];
+  const other: ClubEvent[] = [];
+  for (const event of EVENTS) {
+    const status = getEventStatus(event, now);
+    if (status === "upcoming" || status === "ongoing" || status === "registration-open") {
+      upcoming.push(event);
+    } else if (status === "completed" || status === "registration-closed") {
+      past.push(event);
+    } else {
+      other.push(event);
+    }
+  }
+  return { upcoming, past, other };
+}
+
+export function getEvent(slug: string): ClubEvent {
+  const event = EVENTS.find((e) => e.slug === slug);
+  if (!event) throw new Error(`Unknown event: ${slug}`);
+  return event;
+}
+
 // The event to feature on the home page: the first one that is open for
 // registration or has not finished, otherwise the most recent finished one.
 export function getFeaturedEvent(now: Date = new Date()): {
@@ -157,15 +190,22 @@ export function getFeaturedEvent(now: Date = new Date()): {
   return finished ? { event: finished, status: "completed" } : null;
 }
 
+// Last day of the MIC early-bird price, e.g. "13 October 2026". Null once it
+// has passed.
+export function getMicEarlyBirdLastDay(now: Date = new Date()): string | null {
+  if (now >= MIC_EARLY_BIRD_ENDS_AT) return null;
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Dhaka",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(MIC_EARLY_BIRD_ENDS_AT.getTime() - 60 * 1000));
+}
+
 // Short price line for MIC, from the same constants the register page uses.
 export function getMicPriceNote(now: Date = new Date()): string {
-  if (now < MIC_EARLY_BIRD_ENDS_AT) {
-    const lastDay = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Dhaka",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }).format(new Date(MIC_EARLY_BIRD_ENDS_AT.getTime() - 60 * 1000));
+  const lastDay = getMicEarlyBirdLastDay(now);
+  if (lastDay) {
     return `Early-bird price of BDT ${MIC_EARLY_BIRD_PRICE} until ${lastDay}, then BDT ${MIC_REGULAR_PRICE}.`;
   }
   return `Registration fee: BDT ${MIC_REGULAR_PRICE}.`;

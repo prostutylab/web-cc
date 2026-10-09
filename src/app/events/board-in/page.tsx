@@ -7,6 +7,17 @@ import {
   ArrowRight,
 } from "lucide-react";
 
+import type { Metadata } from "next";
+import { getEvent } from "@/lib/events";
+
+const boardIn = getEvent("board-in");
+
+export const metadata: Metadata = {
+  title: boardIn.name,
+  description:
+    "Board-In is BUP Career Club's annual recruitment event. See how to apply to join the club.",
+};
+
 export default async function BoardInPage({
   searchParams,
 }: {

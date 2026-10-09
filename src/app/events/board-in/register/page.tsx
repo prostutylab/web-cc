@@ -339,7 +339,7 @@ export default function BoardInRegisterPage() {
               {/* Name */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Name <span className="text-red-500">*</span>
+                  Name <span className="text-error">*</span>
                 </label>
                 <input
                   type="text"
@@ -358,7 +358,7 @@ export default function BoardInRegisterPage() {
               {/* Email */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Email <span className="text-red-500">*</span>
+                  Email <span className="text-error">*</span>
                 </label>
                 <input
                   type="email"
@@ -377,7 +377,7 @@ export default function BoardInRegisterPage() {
               {/* Department */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Department <span className="text-red-500">*</span>
+                  Department <span className="text-error">*</span>
                 </label>
                 <select
                   value={formData.department}
@@ -401,7 +401,7 @@ export default function BoardInRegisterPage() {
               {/* Batch */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Batch <span className="text-red-500">*</span>
+                  Batch <span className="text-error">*</span>
                 </label>
                 <select
                   value={formData.batch}
@@ -422,7 +422,7 @@ export default function BoardInRegisterPage() {
               {/* University ID */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  University ID <span className="text-red-500">*</span>
+                  University ID <span className="text-error">*</span>
                 </label>
                 <input
                   type="text"
@@ -442,7 +442,7 @@ export default function BoardInRegisterPage() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Why do you want to join BUP Career Club? (100 words. Do not use AI){" "}
-                  <span className="text-red-500">*</span>
+                  <span className="text-error">*</span>
                 </label>
                 <textarea
                   value={formData.whyJoinClub}
@@ -462,7 +462,7 @@ export default function BoardInRegisterPage() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   The Cluster of Departments you are interested to join{" "}
-                  <span className="text-red-500">*</span>
+                  <span className="text-error">*</span>
                 </label>
                 <select
                   value={formData.interestedCluster}
@@ -503,7 +503,7 @@ export default function BoardInRegisterPage() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Why are you interested to join these departments? (100 words){" "}
-                  <span className="text-red-500">*</span>
+                  <span className="text-error">*</span>
                 </label>
                 <textarea
                   value={formData.whyInterestedCluster}
@@ -528,7 +528,7 @@ export default function BoardInRegisterPage() {
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Mention two strengths & two weaknesses that you possess. How do you
                   think these attributes might affect/enhance your career progression?
-                  (100 words) <span className="text-red-500">*</span>
+                  (100 words) <span className="text-error">*</span>
                 </label>
                 <textarea
                   value={formData.strengthsWeaknesses}
@@ -550,7 +550,7 @@ export default function BoardInRegisterPage() {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   If you were in a movie, which movie would it be and which character
-                  would you play? <span className="text-red-500">*</span>
+                  would you play? <span className="text-error">*</span>
                 </label>
                 <input
                   type="text"
@@ -605,7 +605,7 @@ export default function BoardInRegisterPage() {
               {/* Facebook URL */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Facebook ID URL <span className="text-red-500">*</span>
+                  Facebook ID URL <span className="text-error">*</span>
                 </label>
                 <input
                   type="url"
@@ -638,7 +638,7 @@ export default function BoardInRegisterPage() {
               {/* CV Upload */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Upload CV <span className="text-red-500">*</span>
+                  Upload CV <span className="text-error">*</span>
                 </label>
                 {!cvPreview ? (
                   <div className="mt-1">

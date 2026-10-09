@@ -104,7 +104,7 @@ export function StepTwoForm({
       {/* Segment Selection */}
       <div>
         <h3 className="text-lg font-semibold text-foreground">
-          Select Your Segment <span className="text-red-500">*</span>
+          Select Your Segment <span className="text-error">*</span>
         </h3>
         <h3 className="text-sm font-semibold text-red-600 mb-4">
           NOTE: You are eligible to attend only one segment.
@@ -184,14 +184,14 @@ export function StepTwoForm({
           </button>
         </div>
         {errors.segment && (
-          <p className="text-red-500 text-sm mt-2">{errors.segment}</p>
+          <p className="text-error text-sm mt-2">{errors.segment}</p>
         )}
       </div>
 
       {/* Payment Method Selection */}
       <div>
         <h3 className="text-lg font-semibold text-foreground mb-4">
-          Select Payment Method <span className="text-red-500">*</span>
+          Select Payment Method <span className="text-error">*</span>
         </h3>
         <div className="grid grid-cols-1 gap-3">
           {/* Cash Payment */}
@@ -235,7 +235,7 @@ export function StepTwoForm({
           </button>
         </div>
         {errors.paymentMethod && (
-          <p className="text-red-500 text-sm mt-2">{errors.paymentMethod}</p>
+          <p className="text-error text-sm mt-2">{errors.paymentMethod}</p>
         )}
       </div>
 
@@ -338,7 +338,7 @@ export function StepTwoForm({
               </button>
             </div>
             {couponError && (
-              <p className="text-xs text-red-500 mt-2 font-semibold">
+              <p className="text-xs text-error mt-2 font-semibold">
                 ✗ {couponError}
               </p>
             )}

@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Events",
   description:
-    "Explore our signature events that define our vision and set us apart. Discover what makes our journey truly exceptional.",
+    "Events run by BUP Career Club: a job fair, skill workshops, a public speaking competition and the club's annual recruitment event.",
 };
 
 export default function EventsLayout({ children }: { children: React.ReactNode }) {

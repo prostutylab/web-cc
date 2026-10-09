@@ -1,15 +1,9 @@
 import { ArrowRight } from "lucide-react";
-import EventCard from "@/components/EventCard";
+import EventGrid from "@/components/EventGrid";
 import Button from "@/components/ui/Button";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
-import {
-  EVENTS,
-  formatEventDates,
-  getEventStatus,
-  STATUS_LABELS,
-  STATUS_VARIANTS,
-} from "@/lib/events";
+import { EVENTS } from "@/lib/events";
 
 // All events as equal-height cards. The status badge and dates appear only for
 // events that have real data for them (see lib/events.ts).
@@ -31,24 +25,7 @@ const EventsSection = () => {
           </Button>
         </div>
 
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {EVENTS.map((event) => {
-            const status = getEventStatus(event);
-            return (
-              <li key={event.slug}>
-                <EventCard
-                  src={event.image}
-                  href={event.href}
-                  title={event.name}
-                  description={event.description}
-                  dates={formatEventDates(event)}
-                  statusLabel={status ? STATUS_LABELS[status] : undefined}
-                  statusVariant={status ? STATUS_VARIANTS[status] : undefined}
-                />
-              </li>
-            );
-          })}
-        </ul>
+        <EventGrid events={EVENTS} />
       </Container>
     </section>
   );

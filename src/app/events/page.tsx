@@ -1,114 +1,85 @@
-"use client";
+import { CalendarX } from "lucide-react";
+import { FaFacebookF } from "react-icons/fa6";
+import EventGrid from "@/components/EventGrid";
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
+import EmptyState from "@/components/ui/EmptyState";
+import PageHero from "@/components/ui/PageHero";
+import SectionHeading from "@/components/ui/SectionHeading";
+import { groupEvents } from "@/lib/events";
+import { SOCIAL_LINKS } from "@/lib/site";
 
-import EventCard from "@/components/EventCard";
-import FadeIn from "@/components/FadeIn";
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+// Statuses depend on today's date, so rebuild every 5 minutes.
+export const revalidate = 300;
 
-const events = [
-  {
-    title: "Career & Education Fest",
-    description: `This is the largest job fest of Bangladesh University Of Professionals`,
-    image:
-      "/events/fest-banner.webp",
-    href: "/events/education-fest",
-  },
-  {
-    title: "Career Edge",
-    description:
-      "Let's give you an edge in your career path. Put you ahead from the rest of the world.",
-    image: "/edge-banner.jpeg",
-    href: "/events/career-edge",
-  },
-  {
-    title: "Board In",
-    description:
-      "Every successful career begins with a choice — a decision to take the first step...",
-    image:
-      "https://ik.imagekit.io/byifopar1n/utilities/boardin.png?updatedAt=1749780723468",
-    href: "/events/board-in",
-  },
-  {
-    title: "MIC- Make It Count",
-    description: `MIC – Make It Count is one of the country's most prestigious public speaking contests hosted by BUP Career Club`,
-    image:
-      "https://ik.imagekit.io/byifopar1n/utilities/mic.png?updatedAt=1749865132899",
-    href: "/events/mic",
-  },
-];
-
-const EASE: [number, number, number, number] = [0.22, 0.61, 0.36, 1];
-
-const Events = () => {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const heroInView = useInView(heroRef, { once: true });
-
-  const gridRef = useRef<HTMLDivElement>(null);
-  const gridInView = useInView(gridRef, { once: true, margin: "-80px 0px" });
+export default function EventsPage() {
+  const { upcoming, past, other } = groupEvents();
+  const facebook = SOCIAL_LINKS.find((s) => s.name === "Facebook");
 
   return (
-    <>
+    <main>
+      <PageHero
+        eyebrow="BUP Career Club"
+        title="Events"
+        description="The events we run for BUP students: a job fair, workshops, a public speaking competition and our annual recruitment event."
+      />
+
       <section
-        ref={heroRef}
-        className="relative py-24 lg:py-32 bg-gradient-to-br from-primary via-primary/90 to-secondary text-white overflow-hidden"
+        aria-labelledby="upcoming-title"
+        className="py-12 sm:py-16"
       >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.h1
-            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6 text-white"
-            initial={{ opacity: 0, y: 28 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, ease: EASE }}
-          >
-            Our Signature Events
-          </motion.h1>
-
-          <motion.div
-            className="inline-flex items-center justify-center mb-6"
-            initial={{ opacity: 0, scaleX: 0 }}
-            animate={heroInView ? { opacity: 1, scaleX: 1 } : {}}
-            transition={{ duration: 0.5, delay: 0.2, ease: EASE }}
-          >
-            <span className="block w-20 h-1 rounded-full bg-white/60"></span>
-          </motion.div>
-
-          <motion.p
-            className="text-lg sm:text-xl font-medium max-w-3xl mx-auto leading-relaxed text-white/90"
-            initial={{ opacity: 0, y: 18 }}
-            animate={heroInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.3, ease: EASE }}
-          >
-            These are the moments that define us, shape our vision, and set us
-            apart. Discover what makes our journey truly exceptional.
-          </motion.p>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-20 lg:py-24 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div
-            ref={gridRef}
-            className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10"
-          >
-            {events.map((event, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 36 }}
-                animate={gridInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 36 }}
-                transition={{ duration: 0.5, delay: idx * 0.1, ease: EASE }}
-              >
-                <EventCard
-                  src={event.image}
-                  href={event.href}
-                  description={event.description}
-                  title={event.title}
-                />
-              </motion.div>
-            ))}
+        <Container>
+          <SectionHeading
+            title="Upcoming events"
+            id="upcoming-title"
+            align="left"
+          />
+          <div className="mt-8">
+            {upcoming.length > 0 ? (
+              <EventGrid events={upcoming} columns="lg:grid-cols-3" />
+            ) : (
+              <EmptyState
+                icon={<CalendarX size={24} />}
+                title="No upcoming events right now"
+                description="We have no event open for registration at the moment. Follow us to hear about the next one."
+                action={
+                  facebook && (
+                    <Button href={facebook.href} variant="outline" size="sm">
+                      <FaFacebookF size={14} aria-hidden="true" />
+                      Follow on Facebook
+                    </Button>
+                  )
+                }
+              />
+            )}
           </div>
-        </div>
+        </Container>
       </section>
-    </>
-  );
-};
 
-export default Events;
+      {past.length > 0 && (
+        <section
+          aria-labelledby="past-title"
+          className="bg-surface-muted py-12 sm:py-16"
+        >
+          <Container>
+            <SectionHeading title="Past events" id="past-title" align="left" />
+            <div className="mt-8">
+              <EventGrid events={past} columns="lg:grid-cols-3" />
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {other.length > 0 && (
+        <section aria-labelledby="more-title" className="py-12 sm:py-16">
+          <Container>
+            <SectionHeading title="More events" id="more-title" align="left" />
+            <div className="mt-8">
+              <EventGrid events={other} columns="lg:grid-cols-3" />
+            </div>
+          </Container>
+        </section>
+      )}
+    </main>
+  );
+}

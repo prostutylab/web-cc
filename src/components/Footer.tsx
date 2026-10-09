@@ -7,6 +7,7 @@ import {
   FaLinkedinIn,
   FaYoutube,
 } from "react-icons/fa6";
+import { getEvent } from "@/lib/events";
 import {
   CONTACT,
   NAV_LINKS,
@@ -27,8 +28,8 @@ const socialIcons = {
 const studentLinks = [
   { href: PRIMARY_ACTION.href, text: "Submit your CV (Talent Hub)" },
   { href: SECONDARY_ACTION.href, text: SECONDARY_ACTION.text },
-  { href: "/events/board-in", text: "Board-In" },
-  { href: "/events/mic", text: "MIC" },
+  { href: "/events/board-in", text: getEvent("board-in").name },
+  { href: "/events/mic", text: getEvent("mic").name },
 ];
 
 const companyLinks = [

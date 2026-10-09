@@ -75,11 +75,11 @@ function Field({
     <div>
       <label className="block text-sm font-semibold text-secondary mb-1.5">
         {label}
-        {required && <span className="ml-0.5 text-red-500">*</span>}
+        {required && <span className="ml-0.5 text-error">*</span>}
       </label>
       {children}
       {hint && !error && <p className="text-xs text-subtle mt-1">{hint}</p>}
-      {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+      {error && <p className="text-xs text-error mt-1">{error}</p>}
     </div>
   );
 }
@@ -387,7 +387,7 @@ export default function CvBankForm() {
         {/* Career Interests — scrollable checkbox listbox */}
         <div className="mb-6">
           <label className="block text-sm font-semibold text-secondary mb-1.5">
-            Career Interests<span className="ml-0.5 text-red-500">*</span>
+            Career Interests<span className="ml-0.5 text-error">*</span>
             <span className="ml-2 text-xs font-normal text-subtle">
               Select all that apply
             </span>
@@ -430,7 +430,7 @@ export default function CvBankForm() {
             })}
           </div>
           {errors.careerInterests && (
-            <p className="text-xs text-red-500 mt-1">
+            <p className="text-xs text-error mt-1">
               {errors.careerInterests}
             </p>
           )}
@@ -579,7 +579,7 @@ export default function CvBankForm() {
         />
 
         {(errors.cv || uploadError) && (
-          <p className="text-xs text-red-500 mt-2">
+          <p className="text-xs text-error mt-2">
             {errors.cv || uploadError}
           </p>
         )}

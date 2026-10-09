@@ -116,6 +116,12 @@
   --color-secondary-light: #0d2040;
   --color-accent:          #1c9090;
   --color-accent-strong:   #137373;
+  /* ink: the very dark navy used by the event pages (bg-ink).
+     on-dark-muted: secondary text on ink, secondary or primary: 7.5:1 on ink,
+     6.9:1 on secondary. Use it instead of text-muted / text-subtle on dark
+     backgrounds, because those two are dark greys made for white. */
+  --color-ink:             #020c2b;
+  --color-on-dark-muted:   #94a3b8;
 
   /* Surface */
   --color-surface:        #ffffff;
@@ -178,6 +184,11 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
+  /* Scroll-in animations start a few pixels outside the screen (FadeIn slides
+     in from the side). Without this, those off-screen starting positions made
+     pages scroll sideways on phones. "clip" (unlike "hidden") does not create
+     a scroll container, so sticky and fixed elements keep working. */
+  overflow-x: clip;
 }
 
 @layer base {

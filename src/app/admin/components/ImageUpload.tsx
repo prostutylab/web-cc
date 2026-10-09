@@ -142,7 +142,7 @@ export default function ImageUpload({
               </div>
               <div className="text-center px-4">
                 {state === "error" ? (
-                  <p className="text-sm text-red-500 font-medium">{errorMsg}</p>
+                  <p className="text-sm text-error font-medium">{errorMsg}</p>
                 ) : (
                   <>
                     <p className="text-sm font-semibold text-gray-600">

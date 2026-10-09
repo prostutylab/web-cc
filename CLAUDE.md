@@ -76,6 +76,8 @@ cc-web/
 │   │   ├── LogoCard.tsx       # Logo card inside ScrollingRow
 │   │   ├── InputField.tsx
 │   │   └── MembersPage.tsx    # Client component for /members
+│   ├── content/
+│   │   └── educationFest.ts   # ALL text/data for the Education Fest page (days, sessions, sponsors, recap, gallery)
 │   ├── sections/
 │   │   ├── home/
 │   │   │   ├── hero.tsx       # Dark hero: headline + "For Students" / "For Recruiters" buttons
@@ -86,7 +88,7 @@ cc-web/
 │   │   │   ├── events.tsx     # Homepage events grid
 │   │   │   ├── affiliation.tsx # Signature partners + scrolling partner logos
 │   │   │   └── partnerCta.tsx  # "Partner with us" block (id="partner")
-│   │   └── fests/             # Per-event page sections (career-fest, career-edge, etc.)
+│   │   └── fests/             # education-fest/ sections (live). career-fest/ is old 2025 code, unused.
 │   ├── lib/
 │   │   ├── events.ts          # EVENTS list + status/date helpers: single source for event names, text, images, status badges
 │   │   ├── departments.ts     # BUP_DEPARTMENTS (CV form options) and DEPARTMENT_COUNT (home stat)
@@ -135,6 +137,8 @@ cc-web/
 | `--color-primary-bright` | `#1877f2` | Original bright blue. Decoration only, never behind text (4.2:1 with white fails AA) |
 | `--accent` / `bg-accent` | `#1c9090` | Logo teal. Fills and large decoration only |
 | `--accent-strong` / `text-accent-strong` | `#137373` | Teal safe for text and buttons |
+| `bg-ink` | `#020c2b` | Very dark navy sections (event pages) |
+| `text-on-dark-muted` | `#94a3b8` | Secondary text on `ink` / `secondary` backgrounds. NEVER use `text-muted` or `text-subtle` on dark backgrounds (they are dark greys for white backgrounds) |
 | `--primary-light` | `#4a9eff` | Light accents, dark-section borders |
 | `--secondary` / `bg-secondary` | `#0b2630` | Dark backgrounds, secondary buttons |
 | `--secondary-light` | `#0d2040` | Hero background base |
@@ -240,6 +244,17 @@ Defined in globals.css. Use these in components:
 - Job and company logos use `CompanyLogo` (falls back to an initial; non-SVG logos go through Next's image proxy so visitors' browsers do not contact third-party sites).
 - `/styleguide` is a dev-only page; `next.config.ts` rewrites it to a real 404 in production.
 - Dev tip: if CSS changes do not show up, stop `next dev`, delete `.next/dev/cache`, and start it again (a stale Turbopack cache once served old colors).
+
+### Event pages (no database; events are typed files)
+- The list of events, their canonical names, text, images, dates and status live in `src/lib/events.ts`. **Always use `event.name`** (never type "Career and Education Fest" or "Career Edge" by hand). Canonical: "BUP Career & Education Fest", "BUP Career Edge", "Board-In", "MIC: Make It Count".
+- Status (`upcoming`, `ongoing`, `completed`, `registration-open`, `registration-closed`) is computed from real dates or a registration flag. No data means no badge, and the event goes under "More events", never guessed.
+- The Education Fest page reads everything from `src/content/educationFest.ts`. When the fest is `completed` the page shows a recap (no countdown, past tense); before the end it shows the countdown and future-tense text. An empty `gallery`, `speakers` or schedule day hides that part instead of showing a placeholder. For the next edition, copy that file.
+- The fest page is rebuilt hourly (`revalidate = 3600`) so it switches state by itself. `/events` and `/events/mic` rebuild every 5 minutes.
+- MIC price and early-bird deadline come from `src/lib/mic.ts` (same source as the register form and API).
+- Facts marked `UNVERIFIED` in `educationFest.ts` (40+ organisations, 2000+ students) need the club to confirm real numbers; the word is never shown on the page.
+- Dark event sections use `bg-ink` and `text-on-dark-muted`, never `text-muted` / `text-subtle`.
+- `overflow-x: clip` on `body` stops sideways scrolling caused by off-screen animation start positions.
+- Unused old code: `src/sections/home/upcomingEvent.tsx` and `src/sections/fests/career-fest/`.
 
 ### Types
 - Shared `Member` and `MembersApiResponse` types live in `src/types/index.ts`.

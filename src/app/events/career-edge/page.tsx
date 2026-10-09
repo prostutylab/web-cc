@@ -11,8 +11,12 @@ import {
   Award,
 } from "lucide-react";
 
+import { getEvent } from "@/lib/events";
+
+const edge = getEvent("career-edge");
+
 export const metadata = {
-  title: "Career Edge 2025",
+  title: `${edge.name} 2025`,
   description:
     "BUP Career Club presents Career Edge 2025, a five-day skill-development experience designed to elevate students' potential through masterclasses, assessments, seminars, and a competitive hackathon.",
 };
@@ -24,7 +28,7 @@ export default function CareerEdgePage() {
       <section className="relative py-24 bg-gradient-to-br from-primary via-primary/90 to-secondary text-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6">
-            Career Edge 2025
+            {edge.name} 2025
           </h1>
 
           <div className="inline-flex items-center justify-center mb-6">

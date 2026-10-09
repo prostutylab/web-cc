@@ -8,7 +8,11 @@ export default function CountdownSection() {
   return (
     <section className="py-16 lg:py-24" style={{ backgroundColor: "#020C2B" }}>
       <div className="container mx-auto px-6">
-        <CountdownTimer targetDate={eventStartDate} endDate={eventEndDate} />
+        <CountdownTimer
+          startDate={eventStartDate}
+          endDate={eventEndDate}
+          eventName="Career Fest 2025"
+        />
       </div>
     </section>
   );
