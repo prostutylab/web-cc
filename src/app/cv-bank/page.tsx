@@ -114,7 +114,7 @@ const jsonLd = {
           "@type": "HowToStep",
           position: 2,
           name: "Upload Your CV",
-          text: "Attach your updated CV as a PDF (max 1MB). Make sure it highlights your strongest work.",
+          text: "Attach your updated CV as a PDF (max 3MB). Make sure it highlights your strongest work.",
         },
         {
           "@type": "HowToStep",
@@ -156,7 +156,7 @@ const jsonLd = {
           name: "What file format is accepted?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Only PDF files are accepted. The maximum file size is 1MB.",
+            text: "Only PDF files are accepted. The maximum file size is 3MB.",
           },
         },
       ],
@@ -192,7 +192,7 @@ const steps = [
   {
     number: "02",
     title: "Upload Your CV",
-    body: "Attach your updated CV as a PDF (max 1MB). Make sure it highlights your strongest work.",
+    body: "Attach your updated CV as a PDF (max 3MB). Make sure it highlights your strongest work.",
   },
   {
     number: "03",
@@ -216,7 +216,7 @@ const faqs = [
   },
   {
     q: "What file format is accepted?",
-    a: "PDF only, with a maximum file size of 1MB.",
+    a: "PDF only, with a maximum file size of 3MB.",
   },
 ];
 

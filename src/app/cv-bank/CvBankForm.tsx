@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Upload, X, FileText, CheckCircle } from "lucide-react";
 import { BUP_DEPARTMENTS } from "@/lib/departments";
+import Chip from "@/components/ui/Chip";
 
 const BATCH_OPTIONS = ["2026", "2025", "2024", "2023", "2022", "2021", "2020"];
 
@@ -153,8 +154,8 @@ export default function CvBankForm() {
       setUploadError("Only PDF files are allowed.");
       return;
     }
-    if (file.size > 1 * 1024 * 1024) {
-      setUploadError("File must be smaller than 1MB.");
+    if (file.size > 3 * 1024 * 1024) {
+      setUploadError("File must be smaller than 3MB.");
       return;
     }
 
@@ -206,7 +207,7 @@ export default function CvBankForm() {
     if (!form.batch.trim()) errs.batch = "Batch / session is required.";
     if (careerInterests.length === 0)
       errs.careerInterests = "Select at least one career interest.";
-    if (!cvUrl) errs.cv = "Please upload your CV (PDF, max 1MB).";
+    if (!cvUrl) errs.cv = "Please upload your CV (PDF, max 3MB).";
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -387,47 +388,25 @@ export default function CvBankForm() {
         {/* Career Interests — scrollable checkbox listbox */}
         <div className="mb-6">
           <label className="block text-sm font-semibold text-secondary mb-1.5">
-            Career Interests<span className="ml-0.5 text-error">*</span>
+            Career Interests<span className="ml-0.5 text-error" aria-hidden="true">*</span>
             <span className="ml-2 text-xs font-normal text-subtle">
               Select all that apply
             </span>
           </label>
           <div
-            className={[
-              "border rounded-xl overflow-y-auto bg-white",
-              errors.careerInterests ? "border-red-400" : "border-gray-300",
-            ].join(" ")}
-            style={{ maxHeight: "180px" }}
+            role="group"
+            aria-label="Career interests"
+            className="flex flex-wrap gap-2"
           >
-            {CAREER_INTEREST_OPTIONS.map((interest, idx) => {
-              const active = careerInterests.includes(interest);
-              return (
-                <label
-                  key={interest}
-                  className={[
-                    "flex items-center gap-3 px-4 py-2.5 cursor-pointer select-none transition-colors text-sm",
-                    idx !== CAREER_INTEREST_OPTIONS.length - 1
-                      ? "border-b border-gray-100"
-                      : "",
-                    active ? "bg-blue-50" : "hover:bg-gray-50",
-                  ].join(" ")}
-                >
-                  <input
-                    type="checkbox"
-                    checked={active}
-                    onChange={() => toggleInterest(interest)}
-                    className="w-4 h-4 rounded accent-primary shrink-0"
-                  />
-                  <span
-                    className={
-                      active ? "text-primary font-medium" : "text-gray-700"
-                    }
-                  >
-                    {interest}
-                  </span>
-                </label>
-              );
-            })}
+            {CAREER_INTEREST_OPTIONS.map((interest) => (
+              <Chip
+                key={interest}
+                selected={careerInterests.includes(interest)}
+                onClick={() => toggleInterest(interest)}
+              >
+                {interest}
+              </Chip>
+            ))}
           </div>
           {errors.careerInterests && (
             <p className="text-xs text-error mt-1">
@@ -529,7 +508,7 @@ export default function CvBankForm() {
               <p className="font-semibold text-secondary text-sm">
                 Click to upload or drag &amp; drop
               </p>
-              <p className="text-subtle text-xs mt-1">PDF only · Max 1MB</p>
+              <p className="text-subtle text-xs mt-1">PDF only · Max 3MB</p>
             </div>
           </div>
         ) : (

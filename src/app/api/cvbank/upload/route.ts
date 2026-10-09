@@ -20,10 +20,10 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }
 
-    // Enforce 1MB limit
-    if (file.size > 1 * 1024 * 1024) {
+    // Enforce 3MB limit
+    if (file.size > 3 * 1024 * 1024) {
       return NextResponse.json(
-        { error: "File size must be less than 1MB" },
+        { error: "File size must be less than 3MB" },
         { status: 400 }
       );
     }
