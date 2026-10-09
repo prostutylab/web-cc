@@ -24,11 +24,6 @@ export const metadata: Metadata = {
   title: "Affiliations",
   description:
     "The companies and organisations that partner with BUP Career Club, grouped by partnership level. Search by name or filter by category.",
-  openGraph: {
-    title: "Affiliations | BUP Career Club",
-    description: "The companies and organisations that partner with BUP Career Club.",
-    url: "https://bupcareerclub.com/affiliations",
-  },
 };
 
 // Partner organisations per page. Title and signature partners are few and are

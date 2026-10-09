@@ -338,10 +338,10 @@ export default function BoardInRegisterPage() {
 
               {/* Name */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="bi-field-1" className="block text-sm font-medium text-gray-700 mb-2">
                   Name <span className="text-error">*</span>
                 </label>
-                <input
+                <input id="bi-field-1"
                   type="text"
                   value={formData.name}
                   onChange={(e) => handleFormChange("name", e.target.value)}
@@ -357,10 +357,10 @@ export default function BoardInRegisterPage() {
 
               {/* Email */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="bi-field-2" className="block text-sm font-medium text-gray-700 mb-2">
                   Email <span className="text-error">*</span>
                 </label>
-                <input
+                <input id="bi-field-2"
                   type="email"
                   value={formData.email}
                   onChange={(e) => handleFormChange("email", e.target.value)}
@@ -376,10 +376,10 @@ export default function BoardInRegisterPage() {
 
               {/* Department */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="bi-field-3" className="block text-sm font-medium text-gray-700 mb-2">
                   Department <span className="text-error">*</span>
                 </label>
-                <select
+                <select id="bi-field-3"
                   value={formData.department}
                   onChange={(e) => handleFormChange("department", e.target.value)}
                   className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
@@ -400,10 +400,10 @@ export default function BoardInRegisterPage() {
 
               {/* Batch */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="bi-field-4" className="block text-sm font-medium text-gray-700 mb-2">
                   Batch <span className="text-error">*</span>
                 </label>
-                <select
+                <select id="bi-field-4"
                   value={formData.batch}
                   onChange={(e) => handleFormChange("batch", e.target.value)}
                   className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
@@ -421,10 +421,10 @@ export default function BoardInRegisterPage() {
 
               {/* University ID */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="bi-field-5" className="block text-sm font-medium text-gray-700 mb-2">
                   University ID <span className="text-error">*</span>
                 </label>
-                <input
+                <input id="bi-field-5"
                   type="text"
                   value={formData.universityId}
                   onChange={(e) => handleFormChange("universityId", e.target.value)}
@@ -440,11 +440,11 @@ export default function BoardInRegisterPage() {
 
               {/* Why Join Club */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="bi-field-6" className="block text-sm font-medium text-gray-700 mb-2">
                   Why do you want to join BUP Career Club? (100 words. Do not use AI){" "}
                   <span className="text-error">*</span>
                 </label>
-                <textarea
+                <textarea id="bi-field-6"
                   value={formData.whyJoinClub}
                   onChange={(e) => handleFormChange("whyJoinClub", e.target.value)}
                   rows={5}
@@ -460,11 +460,11 @@ export default function BoardInRegisterPage() {
 
               {/* Interested Cluster */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="bi-field-7" className="block text-sm font-medium text-gray-700 mb-2">
                   The Cluster of Departments you are interested to join{" "}
                   <span className="text-error">*</span>
                 </label>
-                <select
+                <select id="bi-field-7"
                   value={formData.interestedCluster}
                   onChange={(e) => handleFormChange("interestedCluster", e.target.value)}
                   className={`w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent ${
@@ -501,11 +501,11 @@ export default function BoardInRegisterPage() {
 
               {/* Why Interested Cluster */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="bi-field-8" className="block text-sm font-medium text-gray-700 mb-2">
                   Why are you interested to join these departments? (100 words){" "}
                   <span className="text-error">*</span>
                 </label>
-                <textarea
+                <textarea id="bi-field-8"
                   value={formData.whyInterestedCluster}
                   onChange={(e) =>
                     handleFormChange("whyInterestedCluster", e.target.value)
@@ -525,12 +525,12 @@ export default function BoardInRegisterPage() {
 
               {/* Strengths & Weaknesses */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="bi-field-9" className="block text-sm font-medium text-gray-700 mb-2">
                   Mention two strengths & two weaknesses that you possess. How do you
                   think these attributes might affect/enhance your career progression?
                   (100 words) <span className="text-error">*</span>
                 </label>
-                <textarea
+                <textarea id="bi-field-9"
                   value={formData.strengthsWeaknesses}
                   onChange={(e) => handleFormChange("strengthsWeaknesses", e.target.value)}
                   rows={5}
@@ -548,11 +548,11 @@ export default function BoardInRegisterPage() {
 
               {/* Movie Character */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="bi-field-10" className="block text-sm font-medium text-gray-700 mb-2">
                   If you were in a movie, which movie would it be and which character
                   would you play? <span className="text-error">*</span>
                 </label>
-                <input
+                <input id="bi-field-10"
                   type="text"
                   value={formData.movieCharacter}
                   onChange={(e) => handleFormChange("movieCharacter", e.target.value)}
@@ -604,10 +604,10 @@ export default function BoardInRegisterPage() {
 
               {/* Facebook URL */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="bi-field-11" className="block text-sm font-medium text-gray-700 mb-2">
                   Facebook ID URL <span className="text-error">*</span>
                 </label>
-                <input
+                <input id="bi-field-11"
                   type="url"
                   value={formData.facebookUrl}
                   onChange={(e) => handleFormChange("facebookUrl", e.target.value)}
@@ -623,10 +623,10 @@ export default function BoardInRegisterPage() {
 
               {/* LinkedIn URL */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="bi-field-12" className="block text-sm font-medium text-gray-700 mb-2">
                   LinkedIn ID URL (if any)
                 </label>
-                <input
+                <input id="bi-field-12"
                   type="url"
                   value={formData.linkedinUrl}
                   onChange={(e) => handleFormChange("linkedinUrl", e.target.value)}

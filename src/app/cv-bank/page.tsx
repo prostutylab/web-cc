@@ -28,30 +28,8 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true },
   },
-  openGraph: {
-    title: "CV Bank | BUP Career Club — Get Noticed by Top Recruiters",
-    description:
-      "Submit your CV once and let verified recruiters find you. Free for all Bangladesh University of Professionals students. Join the BUP Career Club CV Bank today.",
-    url: "https://bupcareerclub.com/cv-bank",
-    siteName: "BUP Career Club",
-    images: [
-      {
-        url: "/logo.png",
-        width: 200,
-        height: 167,
-        alt: "BUP Career Club CV Bank",
-      },
-    ],
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "CV Bank | BUP Career Club",
-    description:
-      "Submit your CV once and get noticed by top recruiters. Free for every BUP student.",
-    images: ["/logo.png"],
-  },
+  // Share card: the page title and description above, plus the site share image
+  // from src/app/opengraph-image.tsx (the old 200x167 logo is no longer used).
 };
 
 /* ── JSON-LD Structured Data ───────────────────────────────────────────────── */
@@ -338,8 +316,9 @@ export default function CvBankPage() {
 
             <ol className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto list-none">
               {steps.map((step, i) => (
-                <FadeIn key={step.number} direction="up" delay={i * 0.12}>
-                  <li className="bg-white rounded-xl shadow-lg p-8 hover:-translate-y-1 transition-all border border-gray-100">
+                <li key={step.number}>
+                <FadeIn direction="up" delay={i * 0.12} className="h-full">
+                  <div className="h-full bg-white rounded-xl shadow-lg p-8 hover:-translate-y-1 transition-all border border-gray-100">
                     <p
                       className="text-5xl font-extrabold mb-4"
                       aria-hidden="true"
@@ -357,8 +336,9 @@ export default function CvBankPage() {
                       {step.title}
                     </h3>
                     <p className="text-gray-600 leading-relaxed">{step.body}</p>
-                  </li>
+                  </div>
                 </FadeIn>
+                </li>
               ))}
             </ol>
           </div>
@@ -379,18 +359,20 @@ export default function CvBankPage() {
               </div>
             </FadeIn>
 
-            <dl className="space-y-4">
+            <ul className="space-y-4">
               {faqs.map((faq, i) => (
-                <FadeIn key={faq.q} direction="up" delay={i * 0.08}>
-                  <div className="bg-white rounded-xl border border-gray-100 shadow-sm px-6 py-5">
-                    <dt className="font-bold text-secondary mb-2">{faq.q}</dt>
-                    <dd className="text-gray-600 leading-relaxed text-sm">
-                      {faq.a}
-                    </dd>
-                  </div>
-                </FadeIn>
+                <li key={faq.q}>
+                  <FadeIn direction="up" delay={i * 0.08}>
+                    <div className="bg-white rounded-xl border border-gray-100 shadow-sm px-6 py-5">
+                      <h3 className="font-bold text-secondary mb-2">{faq.q}</h3>
+                      <p className="text-gray-600 leading-relaxed text-sm">
+                        {faq.a}
+                      </p>
+                    </div>
+                  </FadeIn>
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
         </section>
 

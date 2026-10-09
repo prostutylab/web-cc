@@ -30,9 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url: `https://bupcareerclub.com/companies/${slug}`,
       type: "article",
-      images: [{ url: company.logoUrl, alt: `${company.name} logo` }],
+      images: [{ url: `/companies/${slug}/opengraph-image`, width: 1200, height: 630, alt: company.name }],
     },
-    twitter: { card: "summary", title: `${title} | BUP Career Club`, description, images: [company.logoUrl] },
+    twitter: { card: "summary_large_image", title: `${title} | BUP Career Club`, description, images: [`/companies/${slug}/opengraph-image`] },
     alternates: { canonical: `https://bupcareerclub.com/companies/${slug}` },
   };
 }

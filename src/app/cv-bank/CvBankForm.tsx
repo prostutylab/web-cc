@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { cloneElement, isValidElement, useEffect, useId, useRef, useState } from "react";
 import { Upload, X, FileText, CheckCircle } from "lucide-react";
 import { BUP_DEPARTMENTS } from "@/lib/departments";
 import Chip from "@/components/ui/Chip";
@@ -59,6 +59,8 @@ const inputCls = (error?: string) =>
     error ? "border-red-400 bg-red-50/30" : "border-gray-300",
   ].join(" ");
 
+// A form row: label, the control, a hint and an error. The label is tied to the
+// control (htmlFor / id), and an error is announced and linked to it.
 function Field({
   label,
   required,
@@ -72,15 +74,37 @@ function Field({
   hint?: string;
   children: React.ReactNode;
 }) {
+  const id = useId();
+  const messageId = `${id}-message`;
+  const control = isValidElement<Record<string, unknown>>(children)
+    ? cloneElement(children, {
+        id,
+        "aria-invalid": error ? true : undefined,
+        "aria-describedby": error || hint ? messageId : undefined,
+      })
+    : children;
   return (
     <div>
-      <label className="block text-sm font-semibold text-secondary mb-1.5">
+      <label htmlFor={id} className="block text-sm font-semibold text-secondary mb-1.5">
         {label}
-        {required && <span className="ml-0.5 text-error">*</span>}
+        {required && (
+          <span className="ml-0.5 text-error" aria-hidden="true">
+            *
+          </span>
+        )}
+        {required && <span className="sr-only"> (required)</span>}
       </label>
-      {children}
-      {hint && !error && <p className="text-xs text-subtle mt-1">{hint}</p>}
-      {error && <p className="text-xs text-error mt-1">{error}</p>}
+      {control}
+      {hint && !error && (
+        <p id={messageId} className="text-xs text-subtle mt-1">
+          {hint}
+        </p>
+      )}
+      {error && (
+        <p id={messageId} role="alert" className="text-xs text-error mt-1">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

@@ -11,6 +11,8 @@ import {
   Users,
 } from "lucide-react";
 import CopyRecruiterEmail from "@/components/CopyRecruiterEmail";
+import JsonLd from "@/components/JsonLd";
+import { jobPostingJsonLd } from "@/lib/jsonLd";
 import JobCard from "@/components/JobCard";
 import ShareButton from "@/components/jobs/ShareButton";
 import Badge from "@/components/ui/Badge";
@@ -140,6 +142,8 @@ export default async function JobDetailPage({
 
   return (
     <main className="min-h-screen bg-surface-muted">
+      {/* Search engines get the job as a vacancy only while it is open */}
+      <JsonLd data={flags.closed ? null : jobPostingJsonLd(job)} />
       {/* ── Header ── */}
       <div className="on-dark bg-gradient-to-br from-secondary to-secondary-light pb-12 pt-28 text-white sm:pb-14 sm:pt-32">
         <Container>

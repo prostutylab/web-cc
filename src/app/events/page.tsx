@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CalendarX } from "lucide-react";
 import { FaFacebookF } from "react-icons/fa6";
 import EventGrid from "@/components/EventGrid";
@@ -8,6 +9,12 @@ import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { groupEvents } from "@/lib/events";
 import { SOCIAL_LINKS } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Events",
+  description:
+    "Events run by BUP Career Club: a job fair, skill workshops, a public speaking competition and the club's annual recruitment event.",
+};
 
 // Statuses depend on today's date, so rebuild every 5 minutes.
 export const revalidate = 300;

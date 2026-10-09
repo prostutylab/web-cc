@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import MicRegisterForm from "./MicRegisterForm";
 
 export const metadata: Metadata = {
-  title: "MIC Registration | BUP Career Club",
+  title: "MIC Registration",
   description: "Register for Make It Count 2026, a public speaking event.",
 };
 

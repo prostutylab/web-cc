@@ -238,6 +238,18 @@ Defined in globals.css. Use these in components:
 - About: "years since founding" is computed from `CLUB_FOUNDED` in `src/lib/site.ts`. Never type a number of years. The current President is read from the members table (exact designation "President"); the founder text is typed on the page.
 - `prisma/sql/2026-10-members-affiliations-fields.sql` adds the three new columns. Run it before deploying code that reads them.
 
+### SEO, sharing, structured data and errors (Phase 8)
+- Site address, name and default description are in `src/lib/seo.ts` (`SITE_URL`, `absoluteUrl()`). Do not type the domain elsewhere.
+- Every page needs a `title` and `description` (the root layout adds the "BUP Career Club | " prefix). **Never set a plain `title` in an intermediate layout**: it replaces the title template for every page below it (this removed the prefix on all event pages once). Never set `openGraph.title/description/url` site-wide: share cards use each page's own title and description.
+- Canonical address: the root layout sets `alternates.canonical = "./"`, so each page points to its own path and query strings (filters, page numbers) are dropped.
+- Pages that must stay out of search results get `robots: { index: false }` (admin, login, success, registration forms, filtered or later list pages, closed jobs).
+- Share images (1200x630) are generated: `src/app/opengraph-image.tsx` (default, also used for X/Twitter), and per page `jobs/[id]`, `companies/[slug]` and each `events/*` folder. They use `renderOg()` in `src/lib/ogImage.tsx`. A page that defines its own `openGraph` object must name its image, or the share image disappears.
+- `src/app/sitemap.ts` (open jobs, companies, events and main pages; refreshed hourly) and `src/app/robots.ts` replace the old hand-written routes. Do not add `robot.txt` or `sitemap.xml` route files back.
+- Structured data: build it in `src/lib/jsonLd.ts` and print it with `<JsonLd>` (it escapes `<`, so database text cannot break out of the script tag). Organization is site-wide. JobPosting only for OPEN jobs, and `validThrough` only when a deadline exists. Event data only for events with real dates (the Education Fest); MIC has none, so none is output. Never invent a date to satisfy a schema.
+- Errors: `src/app/error.tsx` and `global-error.tsx` never show the technical message (only a reference code); `not-found.tsx` is the designed 404. Keep it that way.
+- Accessibility: a "Skip to main content" link is the first thing in the body (target `#main-content`). Every form control needs a label tied to it (`htmlFor`/`id`); `InputField` and the CV form's `Field` do this. Lists need real `<li>` children and definition lists need `<dt>`/`<dd>` directly inside the group (no wrapper `<div>` from `FadeIn` between them).
+- Tests: `npm test` runs Vitest (dev dependency only). Tests live next to the code (`*.test.ts`) and cover the rules in `src/lib` and the input checks of the API routes (with the database and storage mocked). Add a test when you add a rule. Keep date-dependent tests on fixed dates.
+
 ### Types
 - The old `src/types/index.ts` (client member types) was removed in Phase 7. Use `MemberRow` from `src/lib/members.ts`.
 

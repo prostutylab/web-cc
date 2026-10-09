@@ -8,6 +8,8 @@ import ScheduleSection from "@/sections/fests/education-fest/Schedule";
 import GallerySection from "@/sections/fests/education-fest/Gallery";
 import SponsorsSection from "@/sections/fests/education-fest/Sponsors";
 import NextEditionSection from "@/sections/fests/education-fest/NextEdition";
+import JsonLd from "@/components/JsonLd";
+import { eventJsonLd } from "@/lib/jsonLd";
 import { formatEventDates, getEvent } from "@/lib/events";
 
 const event = getEvent("education-fest");
@@ -25,6 +27,7 @@ export const revalidate = 3600;
 export default function EducationFest() {
   return (
     <main>
+      <JsonLd data={eventJsonLd(event, "Shadhinota Auditorium, Bangladesh University of Professionals")} />
       <HeroSection />
       <AboutSection />
       <CountdownSection />
