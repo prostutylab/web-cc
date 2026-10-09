@@ -10,7 +10,7 @@ Read it fully before making any changes.
 **BUP Career Club** is the official website of Bangladesh University of Professionals' Career Club.
 It is a public-facing marketing + admin portal that:
 - Showcases club events, members, and alumni
-- Publishes job listings sourced from an external server
+- Publishes job listings (stored in our own database)
 - Accepts event registrations and Board-In (membership) applications
 - Provides a protected admin panel for content management
 
@@ -47,7 +47,7 @@ cc-web/
 │   └── logo.png, favicon.svg
 ├── src/
 │   ├── app/                   # Next.js App Router
-│   │   ├── layout.tsx         # Root layout — Navbar + Footer (no Navbar on "/")
+│   │   ├── layout.tsx         # Root layout — MotionProvider, Navbar, Footer (footer hidden on /admin)
 │   │   ├── globals.css        # ⚑ DESIGN SYSTEM — single source of truth
 │   │   ├── page.tsx           # Homepage: HeroSection + EventsSection + Affiliation
 │   │   ├── api/
@@ -63,8 +63,11 @@ cc-web/
 │   │   ├── alumni/            # Public alumni page
 │   │   └── about/
 │   ├── components/            # Shared/reusable components
-│   │   ├── Navbar.tsx         # ⚑ Floating dark glass navbar — returns null on "/" (hero has own)
-│   │   ├── Footer.tsx
+│   │   ├── Navbar.tsx         # ⚑ Floating dark glass navbar + accessible mobile menu (client)
+│   │   ├── Footer.tsx         # Server component, columns + contact + copyright
+│   │   ├── HideOnPaths.tsx    # Client wrapper that hides children under given path prefixes
+│   │   ├── MotionProvider.tsx # Framer Motion reduced-motion config
+│   │   ├── ui/                # Design-system components (Button, Badge, Card, Chip, ...)
 │   │   ├── MemberCard.tsx
 │   │   ├── EventCard.tsx
 │   │   ├── JobList.tsx
@@ -80,6 +83,10 @@ cc-web/
 │   │   │   └── affiliation.tsx # Signature partners + scrolling partner logos
 │   │   └── fests/             # Per-event page sections (career-fest, career-edge, etc.)
 │   ├── lib/
+│   │   ├── site.ts            # NAV_LINKS, CONTACT, SOCIAL_LINKS, primary/secondary actions: single source for nav + footer
+│   │   ├── cn.ts              # class-name joiner
+│   │   ├── rateLimit.ts       # best-effort in-memory per-IP rate limit for public API routes
+│   │   ├── uploads.ts         # file-type detection by bytes, server-chosen storage names
 │   │   ├── prisma.ts          # Prisma singleton with PrismaPg adapter
 │   │   └── members.ts         # getDesignationPriority, getPanelPriority (source of truth)
 │   ├── utils/
@@ -195,10 +202,13 @@ Defined in globals.css. Use these in components:
 
 ## 5. Key Architecture Decisions
 
-### Navbar
-- The global `Navbar` component (in layout.tsx) **returns `null` when `pathname === "/"`**.
-- The homepage hero section (`src/sections/home/hero.tsx`) contains its own embedded dark navbar.
-- All other pages use the global floating dark glass navbar.
+### Navbar and Footer
+- The global `Navbar` (in layout.tsx) shows on every page including `/`, and returns `null` only under `/admin`. The home hero has no navbar of its own.
+- Talent Hub is the primary button, Job Portal the outline one. Each shows once: in the bar from `sm` up, inside the menu below `sm`.
+- The mobile menu has a backdrop, Escape to close, a focus trap, `aria-expanded`, and closes on route change. Keep those when editing it.
+- Nav links, contact details and social links live in `src/lib/site.ts`. Do not hard-code them elsewhere.
+- The `Footer` is a server component. `HideOnPaths` hides it on `/admin`.
+- Loading states use `PageSkeleton` / `Skeleton` in `loading.tsx` files. They fade in after 150ms. Do not add full-screen "Loading..." overlays.
 
 ### Auth
 - **Supabase Auth** protects `/admin/*` routes via `middleware.ts`.
@@ -208,7 +218,7 @@ Defined in globals.css. Use these in components:
 ### Data Fetching
 - Admin pages fetch directly from Prisma (Server Components — no API round-trip).
 - Public pages fetch from API routes (`/api/members`, `/api/alumni`).
-- Jobs come from an external server at `cc-web-server.onrender.com`.
+- Jobs are read from our own database with Prisma (`src/app/jobs/page.tsx`, `/api/jobs`). The old external server is no longer used.
 
 ### Member Sorting
 - `getDesignationPriority` and `getPanelPriority` live in `src/lib/members.ts` — this is the canonical source.
@@ -317,7 +327,7 @@ SUPABASE_SERVICE_ROLE_KEY   # Server-only — never expose to client
 
 ## 10. Common Gotchas
 
-1. **Navbar is null on homepage** — The global Navbar returns null on `/`. If you add a new page that should share the global navbar, it works automatically. Only `/` has a custom embedded nav.
+1. **Navbar** — The global Navbar appears on every public page, including `/`. New pages get it automatically. It is the only navbar.
 
 2. **`departmenet` typo** — Registration.departmenet is a real column in production PostgreSQL. Do not rename it without a Prisma migration.
 

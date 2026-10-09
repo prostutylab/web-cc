@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
+import HideOnPaths from "@/components/HideOnPaths";
 
 export const metadata: Metadata = {
   title: {
@@ -65,7 +66,9 @@ export default function RootLayout({
         <MotionProvider>
           <Navbar />
           {children}
-          <Footer />
+          <HideOnPaths prefixes={["/admin"]}>
+            <Footer />
+          </HideOnPaths>
         </MotionProvider>
       </body>
     </html>

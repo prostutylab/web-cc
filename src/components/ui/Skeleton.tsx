@@ -3,11 +3,22 @@ import { cn } from "@/lib/cn";
 // Grey placeholder block shown while content loads. Hidden from screen readers;
 // put aria-busy on the region that is loading. The pulse stops when the visitor
 // has "reduce motion" turned on (see globals.css).
-export function Skeleton({ className }: { className?: string }) {
+// tone="dark" is for placeholders on a navy or blue background.
+export function Skeleton({
+  className,
+  tone = "light",
+}: {
+  className?: string;
+  tone?: "light" | "dark";
+}) {
   return (
     <div
       aria-hidden="true"
-      className={cn("animate-pulse rounded-md bg-surface-subtle", className)}
+      className={cn(
+        "animate-pulse rounded-md",
+        tone === "dark" ? "bg-white/15" : "bg-surface-subtle",
+        className
+      )}
     />
   );
 }

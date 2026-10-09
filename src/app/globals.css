@@ -287,6 +287,21 @@ body {
   color: var(--primary-light);
 }
 
+/* ── Short fades ──
+   loading-fade: a loading skeleton appears only if the page takes longer than
+   150ms, so quick navigations never flash a placeholder.
+   menu-in: the mobile menu opening. */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+.loading-fade { animation: fade-in 200ms ease 150ms both; }
+.menu-in      { animation: menu-in 150ms ease both; }
+
 /* ── 5. Component Tokens ── */
 
 /* Card */
