@@ -1,7 +1,6 @@
-// One partner logo in the scrolling strip. Every tile is the same size and
-// every logo is drawn at the same height, so the row looks even. On devices
-// with a mouse the logos are grey until hovered (see .logo-tile in globals.css);
-// touch screens always show the full colour.
+// One partner logo in the scrolling strip. Every tile is the same size and every
+// logo is drawn at the same height, so the row looks even. Logos always show in
+// their real colours.
 const LogoCard = ({
   name,
   logo,
@@ -15,17 +14,17 @@ const LogoCard = ({
 }) => (
   <div
     aria-hidden={decorative || undefined}
-    className="logo-tile mx-3 flex h-24 w-40 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-4 shadow-[var(--shadow-sm)]"
+    className="logo-tile mx-3 flex h-40 w-72 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-4 shadow-[var(--shadow-sm)]"
   >
     {/* eslint-disable-next-line @next/next/no-img-element */}
     <img
       src={logo || "/placeholder.svg"}
       alt={decorative ? "" : `${name} logo`}
-      width={120}
-      height={40}
+      width={240}
+      height={96}
       loading="lazy"
       decoding="async"
-      className="h-10 w-auto max-w-[7.5rem] object-contain"
+      className="h-28 w-auto max-w-[15rem] object-contain"
     />
   </div>
 );

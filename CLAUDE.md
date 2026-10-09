@@ -84,7 +84,6 @@ cc-web/
 │   │   │   ├── offers.tsx     # Three student cards overlapping the hero
 │   │   │   ├── featuredEvent.tsx # Upcoming/latest event, from lib/events.ts
 │   │   │   ├── cvBankPromo.tsx   # Talent Hub promo + stat tiles (CountUp)
-│   │   │   ├── latestJobs.tsx    # Three newest jobs (hidden when none)
 │   │   │   ├── events.tsx     # Homepage events grid
 │   │   │   ├── affiliation.tsx # Signature partners + scrolling partner logos
 │   │   │   └── partnerCta.tsx  # "Partner with us" block (id="partner")
@@ -230,7 +229,7 @@ Defined in globals.css. Use these in components:
 - Jobs are read from our own database with Prisma (`src/app/jobs/page.tsx`, `/api/jobs`). The old external server is no longer used.
 
 ### Home page rules
-- `src/app/page.tsx` is rebuilt every 5 minutes (`revalidate = 300`) and reads the 3 newest jobs with Prisma. If the query fails the jobs strip is simply hidden.
+- `src/app/page.tsx` is rebuilt every 5 minutes (`revalidate = 300`) so the featured event status stays fresh. It reads no database data (the old "Latest jobs" strip was removed on request).
 - Event names, descriptions, images, dates and status come from `src/lib/events.ts`. Add a status or date there only when it is real. The badge appears only when data supports it.
 - Stats must be real. The department number comes from `DEPARTMENT_COUNT`. Do not hard-code new numbers. "2000+ students placed" is unverified and awaits confirmation from the club.
 - Counters use `CountUp`, which respects reduced motion. The real number is always in the HTML.

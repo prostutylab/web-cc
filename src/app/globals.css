@@ -299,21 +299,6 @@ body {
   color: var(--primary-light);
 }
 
-/* ── Partner logo tiles ──
-   On devices with a mouse the logos start grey and turn to full colour on
-   hover. Touch screens (no hover) always show colour. */
-@media (hover: hover) {
-  .logo-tile img {
-    filter: grayscale(1);
-    opacity: 0.85;
-    transition: filter var(--transition-base), opacity var(--transition-base);
-  }
-  .logo-tile:hover img {
-    filter: none;
-    opacity: 1;
-  }
-}
-
 /* ── Short fades ──
    loading-fade: a loading skeleton appears only if the page takes longer than
    150ms, so quick navigations never flash a placeholder.

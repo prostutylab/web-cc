@@ -59,17 +59,17 @@ export default function SponsorsSection() {
           {FEST.participants.map((org) => (
             <li
               key={org.name}
-              className="logo-tile flex h-20 items-center justify-center rounded-xl bg-white p-3"
+              className="flex h-28 items-center justify-center rounded-xl bg-white p-4"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={org.logo}
                 alt={org.name}
-                width={120}
-                height={40}
+                width={160}
+                height={64}
                 loading="lazy"
                 decoding="async"
-                className="h-9 w-auto max-w-[7rem] object-contain"
+                className="h-14 w-auto max-w-[9rem] object-contain"
               />
             </li>
           ))}
