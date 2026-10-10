@@ -45,3 +45,6 @@ next-env.d.ts
 
 # one-off job script backups (contain old values; keep locally)
 /scripts/jobs/backups/
+
+# MIC coupon sheet (member names, never commit)
+/mic-coupons/

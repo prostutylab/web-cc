@@ -16,7 +16,7 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+      className="w-full px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover disabled:opacity-50"
     >
       {pending ? "Creating..." : "Create Coupon"}
     </button>
@@ -35,7 +35,7 @@ export default function CreateCouponForm() {
           name="code"
           required
           placeholder="e.g., SAVE20"
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 uppercase"
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary uppercase"
           style={{ textTransform: "uppercase" }}
         />
       </div>
@@ -47,7 +47,7 @@ export default function CreateCouponForm() {
         <select
           name="type"
           required
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary"
         >
           <option value={CouponType.percentage}>Percentage</option>
           <option value={CouponType.amount}>Fixed Amount</option>
@@ -65,7 +65,7 @@ export default function CreateCouponForm() {
           step="0.01"
           min="0"
           placeholder="e.g., 20 or 500"
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary"
         />
       </div>
 

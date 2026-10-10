@@ -16,7 +16,7 @@ export default async function NewAffiliationPage() {
           <ChevronLeft className="w-4 h-4" />
           Back to Affiliations
         </Link>
-        <h1 className="text-3xl font-bold text-gray-900">New Affiliation</h1>
+        <h1 className="a-title">New Affiliation</h1>
         <p className="text-gray-500 mt-1 text-sm">
           Add a new affiliated company profile
         </p>

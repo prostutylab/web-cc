@@ -36,20 +36,20 @@ export default async function MicRegistrationDetailPage({
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="a-header">
         <div>
           <Link
             href="/admin/mic-registrations"
-            className="text-blue-600 hover:text-blue-700 text-sm font-medium mb-2 inline-block"
+            className="text-primary hover:text-primary-hover text-sm font-medium mb-2 inline-block"
           >
             ← Back to MIC Registrations
           </Link>
-          <h1 className="text-3xl font-bold">MIC Registration Details</h1>
+          <h1 className="a-title">MIC Registration Details</h1>
         </div>
         <MicVerifyButton id={r.id} verified={r.verified} />
       </div>
 
-      <div className="bg-white rounded-lg shadow p-6">
+      <div className="a-card p-6">
         <dl className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {details.map((d) => (
             <div key={d.label} className="border-b border-gray-100 pb-4">

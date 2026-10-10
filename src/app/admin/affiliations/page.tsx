@@ -13,16 +13,16 @@ export default async function AffiliationsAdminPage() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-8">
+      <div className="a-header">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Affiliations</h1>
+          <h1 className="a-title">Affiliations</h1>
           <p className="text-gray-500 mt-1 text-sm">
             Manage affiliated company profiles. Use ↑↓ to set display order.
           </p>
         </div>
         <Link
           href="/admin/affiliations/new"
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
+          className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover transition-colors text-sm font-medium"
         >
           <Plus className="w-4 h-4" />
           Add Affiliation
@@ -34,33 +34,33 @@ export default async function AffiliationsAdminPage() {
           <p className="text-gray-400 text-sm">No affiliations added yet.</p>
           <Link
             href="/admin/affiliations/new"
-            className="mt-4 inline-flex items-center gap-2 text-blue-600 font-medium text-sm hover:underline"
+            className="mt-4 inline-flex items-center gap-2 text-primary font-medium text-sm hover:underline"
           >
             <Plus className="w-4 h-4" />
             Add your first affiliation
           </Link>
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+        <div className="a-card">
           <table className="min-w-full divide-y divide-gray-100">
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider w-24">
                   Order
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                <th className="px-3 py-3 sm:px-5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   Company
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                <th className="px-3 py-3 sm:px-5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   Slug
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                <th className="px-3 py-3 sm:px-5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   Category
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                <th className="px-3 py-3 sm:px-5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   Tags
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                <th className="px-3 py-3 sm:px-5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
@@ -105,7 +105,7 @@ export default async function AffiliationsAdminPage() {
                       </div>
                     </td>
 
-                    <td className="px-6 py-4">
+                    <td className="px-3 py-3.5 sm:px-5">
                       <div className="flex items-center gap-3">
                         <img
                           src={company.logoUrl}
@@ -117,20 +117,20 @@ export default async function AffiliationsAdminPage() {
                         </span>
                       </div>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-3 py-3.5 sm:px-5">
                       <code className="text-xs bg-gray-100 px-2 py-1 rounded text-gray-600">
                         {company.slug}
                       </code>
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-500">
+                    <td className="px-3 py-3.5 sm:px-5 text-sm text-gray-500">
                       {company.category || "—"}
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-3 py-3.5 sm:px-5">
                       <div className="flex flex-wrap gap-1">
                         {company.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="text-micro px-2 py-0.5 bg-blue-50 text-blue-600 rounded-full font-medium"
+                            className="text-micro px-2 py-0.5 bg-blue-50 text-primary rounded-full font-medium"
                           >
                             {tag}
                           </span>
@@ -142,7 +142,7 @@ export default async function AffiliationsAdminPage() {
                         )}
                       </div>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-3 py-3.5 sm:px-5">
                       <div className="flex items-center gap-3">
                         <Link
                           href={`/companies/${company.slug}`}
@@ -154,7 +154,7 @@ export default async function AffiliationsAdminPage() {
                         </Link>
                         <Link
                           href={`/admin/affiliations/${company.id}/edit`}
-                          className="text-blue-500 hover:text-blue-700 transition-colors"
+                          className="text-blue-500 hover:text-primary-hover transition-colors"
                           title="Edit"
                         >
                           <Pencil className="w-4 h-4" />

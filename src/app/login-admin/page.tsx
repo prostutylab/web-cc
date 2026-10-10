@@ -32,49 +32,59 @@ export default function LoginAdmin() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center">
-      <div className="w-full max-w-md space-y-8 p-8">
-        <h2 className="text-2xl font-bold text-center">Admin Login</h2>
+    <div className="flex min-h-screen items-center justify-center bg-ink px-4 py-10">
+      <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-[var(--shadow-xl)] sm:p-8">
+        <div className="mb-6 text-center">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-base font-bold text-white">
+            CC
+          </span>
+          <h1 className="mt-4 text-2xl font-bold text-heading">Admin login</h1>
+          <p className="mt-1 text-sm text-muted">BUP Career Club</p>
+        </div>
 
         <form onSubmit={handleLogin} className="space-y-4">
           {error && (
-            <div className="bg-red-50 text-red-600 p-3 rounded">{error}</div>
+            <div role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-error">
+              {error}
+            </div>
           )}
 
           <div>
-            <label htmlFor="email" className="block text-sm font-medium">
+            <label htmlFor="email" className="mb-1 block text-sm font-medium text-body">
               Email
             </label>
             <input
               id="email"
               type="email"
+              autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="mt-1 block w-full rounded border p-2"
+              className="block min-h-11 w-full rounded-lg border border-slate-300 px-3 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium">
+            <label htmlFor="password" className="mb-1 block text-sm font-medium text-body">
               Password
             </label>
             <input
               id="password"
               type="password"
+              autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="mt-1 block w-full rounded border p-2"
+              className="block min-h-11 w-full rounded-lg border border-slate-300 px-3 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 disabled:opacity-50"
+            className="min-h-11 w-full rounded-lg bg-primary font-semibold text-white hover:bg-primary-hover disabled:opacity-50"
           >
-            {loading ? "Logging in..." : "Login"}
+            {loading ? "Logging in..." : "Log in"}
           </button>
         </form>
       </div>

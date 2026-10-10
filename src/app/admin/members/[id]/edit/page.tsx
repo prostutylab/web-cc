@@ -24,8 +24,8 @@ export default async function EditMemberPage({
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-8">Edit Member</h1>
-      <div className="bg-white rounded-lg shadow p-6">
+      <h1 className="a-title">Edit Member</h1>
+      <div className="a-card p-6">
         <MemberForm
           member={{
             ...member,
