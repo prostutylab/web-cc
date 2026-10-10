@@ -135,13 +135,13 @@ export default function MembersFilter({
     panelValue || statusValue || batchValue || searchValue;
 
   return (
-    <div className="bg-white rounded-lg shadow p-6 mb-6">
+    <div className="a-card p-6 mb-6">
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-semibold text-gray-900">Filters</h2>
         {hasActiveFilters && (
           <button
             onClick={clearFilters}
-            className="text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors"
+            className="text-sm text-primary hover:text-primary-hover font-medium transition-colors"
           >
             Clear All
           </button>
@@ -163,7 +163,7 @@ export default function MembersFilter({
             placeholder="Enter name..."
             value={searchValue}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
           />
         </div>
 
@@ -179,7 +179,7 @@ export default function MembersFilter({
             id="panel"
             value={panelValue}
             onChange={(e) => handlePanelChange(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors bg-white"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors bg-white"
           >
             <option value="">All Panels</option>
             <option value={Panel.executive}>Executive</option>
@@ -202,7 +202,7 @@ export default function MembersFilter({
             id="status"
             value={statusValue}
             onChange={(e) => handleStatusChange(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors bg-white"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors bg-white"
           >
             <option value="">All Status</option>
             <option value={Status.current}>Current</option>
@@ -222,7 +222,7 @@ export default function MembersFilter({
             id="batch"
             value={batchValue}
             onChange={(e) => handleBatchChange(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors bg-white"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors bg-white"
           >
             <option value="">All Batches</option>
             {batches.map((batch) => (

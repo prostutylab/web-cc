@@ -31,7 +31,7 @@ export default async function EditAffiliationPage({
           <ChevronLeft className="w-4 h-4" />
           Back to Affiliations
         </Link>
-        <h1 className="text-3xl font-bold text-gray-900">
+        <h1 className="a-title">
           Edit — {company.name}
         </h1>
         <p className="text-gray-500 mt-1 text-sm">

@@ -8,7 +8,7 @@ export default async function BoardInPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-8">Board-In Registrations</h1>
+      <h1 className="a-title">Board-In Registrations</h1>
       <BoardInTable registrations={registrations} />
     </div>
   );

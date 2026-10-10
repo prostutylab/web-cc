@@ -34,7 +34,7 @@ export default function SuccessPage() {
       </h1>
       <p className="text-lg text-gray-700 max-w-md">
         Thank you for registering. We will send you a confirmation message
-        Shortly
+        shortly.
       </p>
 
       <button

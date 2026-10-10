@@ -127,7 +127,7 @@ export default function ImageUpload({
           {state === "uploading" ? (
             <>
               <Loader2 className="w-8 h-8 text-blue-500 animate-spin" />
-              <p className="text-sm text-blue-600 font-medium">
+              <p className="text-sm text-primary font-medium">
                 Converting &amp; uploading…
               </p>
             </>

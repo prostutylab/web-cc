@@ -10,7 +10,7 @@ export default async function MicRegistrationsPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-8">MIC Registrations</h1>
+      <h1 className="a-title">MIC Registrations</h1>
       <MicRegistrationTable registrations={registrations} />
     </div>
   );

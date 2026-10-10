@@ -8,7 +8,7 @@ export default async function RegistrationsPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-8">Registrations</h1>
+      <h1 className="a-title">Registrations</h1>
       <RegistrationsTable registrations={registrations} />
     </div>
   );

@@ -56,11 +56,11 @@ export default async function MembersPage({
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Members</h1>
+      <div className="a-header">
+        <h1 className="a-title">Members</h1>
         <Link
           href="/admin/members/new"
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover"
         >
           Add New Member
         </Link>
@@ -71,30 +71,30 @@ export default async function MembersPage({
         currentFilters={params}
       />
 
-      <div className="bg-white rounded-lg shadow overflow-hidden">
+      <div className="a-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                   Image
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                   Name
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                   Designation
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                   Panel
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                   Batch
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                   Status
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+                <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                   Actions
                 </th>
               </tr>
@@ -102,30 +102,30 @@ export default async function MembersPage({
             <tbody className="bg-white divide-y divide-gray-200">
               {members.map((member) => (
                 <tr key={member.id}>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap">
                     <img
                       src={member.imageUrl}
                       alt={member.name}
                       className="h-10 w-10 rounded-full object-cover"
                     />
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap">
                     <div className="text-sm font-medium text-gray-900">
                       {member.name}
                     </div>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm text-gray-500">
                     {member.designation || "-"}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm text-gray-500">
                     <span className="px-2 py-1 bg-purple-100 text-purple-800 rounded">
                       {member.panel.replace("_", " ")}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm text-gray-500">
                     {member.batch}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
+                  <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap">
                     <span
                       className={`px-2 py-1 rounded text-xs font-medium ${
                         member.status === "current"
@@ -136,10 +136,10 @@ export default async function MembersPage({
                       {member.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                  <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm font-medium space-x-2">
                     <Link
                       href={`/admin/members/${member.id}`}
-                      className="text-blue-600 hover:text-blue-900"
+                      className="text-primary hover:text-primary-hover"
                     >
                       View
                     </Link>

@@ -19,17 +19,17 @@ export default async function MemberDetailPage({
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Member Details</h1>
+      <div className="a-header">
+        <h1 className="a-title">Member Details</h1>
         <Link
           href={`/admin/members/${member.id}/edit`}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover"
         >
           Edit Member
         </Link>
       </div>
 
-      <div className="bg-white rounded-lg shadow p-8">
+      <div className="a-card p-8">
         <div className="flex gap-8">
           <img
             src={member.imageUrl}
@@ -83,7 +83,7 @@ export default async function MemberDetailPage({
                   href={member.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-700"
+                  className="text-primary hover:text-primary-hover"
                 >
                   Facebook
                 </Link>
@@ -93,7 +93,7 @@ export default async function MemberDetailPage({
                   href={member.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-600 hover:text-blue-700"
+                  className="text-primary hover:text-primary-hover"
                 >
                   LinkedIn
                 </Link>

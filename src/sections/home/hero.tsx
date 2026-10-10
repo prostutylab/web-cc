@@ -58,7 +58,7 @@ function Line({ text }: { text: string }) {
           >
             {char}
           </motion.span>
-        )
+        ),
       )}
     </span>
   );
@@ -77,7 +77,7 @@ export default function HeroSection() {
           sizes="100vw"
           className="object-cover object-center opacity-40"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-secondary-light/75 via-secondary-light/70 to-secondary-light" />
+        <div className="absolute inset-0 bg-gradient-to-b from-secondary-light/50 via-secondary-light/40 to-secondary-light" />
       </div>
 
       {/* Height follows the content on phones, so the cards below start
@@ -116,8 +116,9 @@ export default function HeroSection() {
             animate="visible"
             custom={0}
           >
-            We connect BUP students with employers through events, a job portal
-            and a Talent Hub where you can submit your CV.
+            We bridge the gap between academic excellence and industry success
+            by connecting students with meaningful opportunities, networks, and
+            skills through our events and initiatives.
           </motion.p>
 
           <motion.div
@@ -130,8 +131,8 @@ export default function HeroSection() {
             <Button href="/cv-bank" size="lg">
               For Students
             </Button>
-            <Button href="/#partner" size="lg" variant="outline-light">
-              For Recruiters
+            <Button href="/events" size="lg" variant="outline-light">
+              Browse Events
             </Button>
           </motion.div>
         </div>

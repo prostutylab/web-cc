@@ -114,7 +114,7 @@ function LinkInput({
         placeholder="https://example.com"
         className="text-sm outline-none w-52 text-gray-700"
       />
-      <button type="button" onClick={submit} className="text-xs font-semibold text-blue-600 hover:text-blue-700 whitespace-nowrap">Set</button>
+      <button type="button" onClick={submit} className="text-xs font-semibold text-primary hover:text-primary-hover whitespace-nowrap">Set</button>
       <button type="button" onClick={onClose} className="text-xs text-gray-400 hover:text-gray-600">Cancel</button>
     </div>
   );

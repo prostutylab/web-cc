@@ -33,8 +33,7 @@ export default function CvBankPromo() {
                 Get noticed by recruiters
               </h2>
               <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-[var(--text-on-dark)] sm:text-lg lg:mx-0">
-                Submit your CV once to the Talent Hub. You do not need to send
-                it again for every application.
+                Submit your CV once to the Talent Hub.
               </p>
               <div className="mt-8 flex justify-center lg:justify-start">
                 <Button href="/cv-bank" variant="light" size="lg">

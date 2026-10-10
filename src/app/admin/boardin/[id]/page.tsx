@@ -83,15 +83,15 @@ export default async function BoardInDetailPage({
       <div className="mb-8">
         <Link
           href="/admin/boardin"
-          className="text-blue-600 hover:text-blue-700 text-sm font-medium mb-2 inline-block"
+          className="text-primary hover:text-primary-hover text-sm font-medium mb-2 inline-block"
         >
           ← Back to Board-In Registrations
         </Link>
-        <h1 className="text-3xl font-bold">Registration Details</h1>
+        <h1 className="a-title">Registration Details</h1>
       </div>
 
-      <div className="bg-white rounded-lg shadow overflow-hidden">
-        <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
+      <div className="a-card overflow-hidden">
+        <div className="px-3 py-3.5 sm:px-5 bg-gray-50 border-b border-gray-200">
           <h2 className="text-lg font-semibold text-gray-900">
             Registration Information
           </h2>
@@ -115,7 +115,7 @@ export default async function BoardInDetailPage({
                       href={detail.value}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-blue-600 hover:text-blue-800 flex items-center gap-1"
+                      className="text-primary hover:text-blue-800 flex items-center gap-1"
                     >
                       {detail.value}
                       <ExternalLink className="w-4 h-4" />

@@ -23,8 +23,8 @@ export default async function CvBankAdminPage() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold">Talent Hub</h1>
+      <div className="a-header">
+        <h1 className="a-title">Talent Hub</h1>
         <span className="text-sm text-gray-500">{total} submission{total !== 1 ? "s" : ""}</span>
       </div>
 
@@ -99,7 +99,7 @@ export default async function CvBankAdminPage() {
                         href={entry.cvUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 font-medium"
+                        className="inline-flex items-center gap-1.5 text-primary hover:text-blue-800 font-medium"
                       >
                         <Download size={14} />
                         View

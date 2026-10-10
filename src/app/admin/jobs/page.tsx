@@ -14,11 +14,11 @@ export default async function JobsPage() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Jobs</h1>
+      <div className="a-header">
+        <h1 className="a-title">Jobs</h1>
         <Link
           href="/admin/jobs/new"
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          className="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover"
         >
           Add New Job
         </Link>
@@ -26,16 +26,16 @@ export default async function JobsPage() {
 
       <div className="grid gap-6">
         {jobs.map((job) => (
-          <div key={job.id} className="bg-white rounded-lg shadow p-6">
-            <div className="flex gap-4">
+          <div key={job.id} className="a-card p-6">
+            <div className="flex flex-col gap-4 sm:flex-row">
               <img
                 src={job.companyImage}
                 alt={job.company}
-                className="w-20 h-20 object-contain rounded"
+                className="h-16 w-16 shrink-0 rounded-lg border border-border bg-white object-contain p-1 sm:h-20 sm:w-20"
               />
 
-              <div className="flex-1">
-                <div className="flex justify-between items-start">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 className="text-xl font-bold text-gray-900">
                       {job.position}
@@ -45,7 +45,7 @@ export default async function JobsPage() {
                   <div className="flex gap-2">
                     <Link
                       href={`/admin/jobs/${job.id}/edit`}
-                      className="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm"
+                      className="px-3 py-1 bg-primary text-white rounded hover:bg-primary-hover text-sm"
                     >
                       Edit
                     </Link>
@@ -100,7 +100,7 @@ export default async function JobsPage() {
         ))}
 
         {jobs.length === 0 && (
-          <div className="bg-white rounded-lg shadow p-12 text-center text-gray-500">
+          <div className="a-card p-12 text-center text-gray-500">
             No jobs found. Add your first job posting!
           </div>
         )}

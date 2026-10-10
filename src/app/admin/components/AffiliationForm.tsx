@@ -35,7 +35,7 @@ function toSlug(name: string): string {
 
 const labelClass = "block text-sm font-semibold text-gray-700 mb-1.5";
 const inputClass =
-  "w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow";
+  "w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-shadow";
 const hintClass = "mt-1 text-xs text-gray-400";
 
 export default function AffiliationForm({
@@ -63,7 +63,7 @@ export default function AffiliationForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* ── Basic Info ── */}
-      <section className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
+      <section className="a-card p-6">
         <h2 className="text-base font-bold text-gray-800 mb-5">
           Basic Information
         </h2>
@@ -94,7 +94,7 @@ export default function AffiliationForm({
             />
             <p className={hintClass}>
               Public URL:{" "}
-              <code className="text-blue-600">
+              <code className="text-primary">
                 /companies/{slugValue || "…"}
               </code>
             </p>
@@ -140,7 +140,7 @@ export default function AffiliationForm({
       </section>
 
       {/* ── Logo ── */}
-      <section className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
+      <section className="a-card p-6">
         <h2 className="text-base font-bold text-gray-800 mb-5">
           Company Logo
         </h2>
@@ -174,7 +174,7 @@ export default function AffiliationForm({
       </section>
 
       {/* ── Tags ── */}
-      <section className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
+      <section className="a-card p-6">
         <h2 className="text-base font-bold text-gray-800 mb-5">Tags</h2>
         <label className={labelClass}>Tags (comma-separated)</label>
         <input
@@ -190,7 +190,7 @@ export default function AffiliationForm({
       </section>
 
       {/* ── SEO ── */}
-      <section className="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
+      <section className="a-card p-6">
         <h2 className="text-base font-bold text-gray-800 mb-1">
           SEO Settings
         </h2>
@@ -234,7 +234,7 @@ export default function AffiliationForm({
         <button
           type="submit"
           disabled={isPending}
-          className="px-6 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 disabled:opacity-60 transition-colors"
+          className="px-6 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary-hover disabled:opacity-60 transition-colors"
         >
           {isPending ? "Saving…" : submitLabel}
         </button>

@@ -104,7 +104,7 @@ export default function BlockEditor({ name, initialBlocks = [] }: BlockEditorPro
   };
 
   const inputClass = (multiline = false) =>
-    `w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none transition-shadow ${
+    `w-full border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none transition-shadow ${
       multiline ? "min-h-[100px]" : ""
     }`;
 
@@ -211,7 +211,7 @@ export default function BlockEditor({ name, initialBlocks = [] }: BlockEditorPro
         <button
           type="button"
           onClick={() => setShowAddMenu((v) => !v)}
-          className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-blue-600 border border-blue-200 rounded-lg hover:bg-blue-50 transition-colors w-full justify-center"
+          className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-primary border border-blue-200 rounded-lg hover:bg-blue-50 transition-colors w-full justify-center"
         >
           <Plus className="w-4 h-4" />
           Add Block

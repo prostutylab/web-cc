@@ -68,21 +68,21 @@ export default async function RegistrationDetailPage({
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-8">
+      <div className="a-header">
         <div>
           <Link
             href="/admin/registrations"
-            className="text-blue-600 hover:text-blue-700 text-sm font-medium mb-2 inline-block"
+            className="text-primary hover:text-primary-hover text-sm font-medium mb-2 inline-block"
           >
             ← Back to Registrations
           </Link>
-          <h1 className="text-3xl font-bold">Registration Details</h1>
+          <h1 className="a-title">Registration Details</h1>
         </div>
         {!registration.verified && <VerifyButton id={registration.id} />}
       </div>
 
-      <div className="bg-white rounded-lg shadow overflow-hidden">
-        <div className="px-6 py-4 bg-gray-50 border-b border-gray-200">
+      <div className="a-card overflow-hidden">
+        <div className="px-3 py-3.5 sm:px-5 bg-gray-50 border-b border-gray-200">
           <h2 className="text-lg font-semibold text-gray-900">
             Registration Information
           </h2>
@@ -110,7 +110,7 @@ export default async function RegistrationDetailPage({
         </div>
 
         {registration.verified && (
-          <div className="px-6 py-4 bg-green-50 border-t border-green-100">
+          <div className="px-3 py-3.5 sm:px-5 bg-green-50 border-t border-green-100">
             <div className="flex items-center text-green-800">
               <span className="text-2xl mr-2">✓</span>
               <span className="font-medium">
@@ -122,7 +122,7 @@ export default async function RegistrationDetailPage({
       </div>
 
       {/* Payment Information Card */}
-      <div className="mt-6 bg-white rounded-lg shadow p-6">
+      <div className="mt-6 a-card p-6">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">
           Payment Summary
         </h3>
@@ -162,7 +162,7 @@ export default async function RegistrationDetailPage({
             <span className="text-lg font-semibold text-gray-900">
               Total Amount:
             </span>
-            <span className="text-2xl font-bold text-blue-600">
+            <span className="text-2xl font-bold text-primary">
               ৳{registration.amount}
             </span>
           </div>

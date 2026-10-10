@@ -33,14 +33,14 @@ export default function RegistrationsTable({
             placeholder="Search by full name..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
           />
         </div>
         <div className="sm:w-48">
           <select
             value={selectedSegment}
             onChange={(e) => setSelectedSegment(e.target.value)}
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent bg-white"
           >
             <option value="all">All Segments</option>
             <option value="data">Data</option>
@@ -56,41 +56,41 @@ export default function RegistrationsTable({
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-lg shadow overflow-x-auto">
+      <div className="a-card overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-200">
           <thead className="bg-gray-50">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                 NO.
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                 Full Name
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                 Email
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                 Segment
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                 Amount
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                 Payment Method
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                 Transaction ID
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                 Payment Number
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                 Status
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                 Time
               </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">
+              <th className="px-3 py-3 sm:px-5 text-left text-xs font-medium text-gray-500 uppercase">
                 Actions
               </th>
             </tr>
@@ -98,16 +98,16 @@ export default function RegistrationsTable({
           <tbody className="bg-white divide-y divide-gray-200">
             {filteredRegistrations.map((reg, idx) => (
               <tr key={reg.id} className={reg.verified ? "bg-green-50" : ""}>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm font-medium text-gray-900">
                   {idx + 1}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm font-medium text-gray-900">
                   {reg.fullName}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm text-gray-500">
                   {reg.email}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap">
+                <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap">
                   <span
                     className={`px-2 py-1 rounded text-xs font-medium ${
                       reg.segment === "data"
@@ -118,19 +118,19 @@ export default function RegistrationsTable({
                     {reg.segment}
                   </span>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-semibold">
+                <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm text-gray-900 font-semibold">
                   ৳{reg.amount}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm text-gray-500">
                   {reg.paymentMethod}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm text-gray-500">
                   {reg.transactionId || "-"}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm text-gray-500">
                   {reg.paymentNumber || "-"}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap">
+                <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap">
                   <span
                     className={`px-2 py-1 rounded text-xs font-medium ${
                       reg.verified
@@ -141,16 +141,16 @@ export default function RegistrationsTable({
                     {reg.verified ? "Verified" : "Pending"}
                   </span>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm text-gray-500">
                   {reg.createdAt
                     ? new Date(reg.createdAt).toLocaleString()
                     : "-"}
                 </td>
 
-                <td className="px-6 py-4 whitespace-nowrap text-sm space-x-2">
+                <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm space-x-2">
                   <Link
                     href={`/admin/registrations/${reg.id}`}
-                    className="text-blue-600 hover:text-blue-900 font-medium"
+                    className="text-primary hover:text-primary-hover font-medium"
                   >
                     View Details
                   </Link>

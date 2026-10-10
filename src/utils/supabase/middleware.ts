@@ -48,7 +48,7 @@ export async function updateSession(request: NextRequest) {
   if (user && request.nextUrl.pathname === "/login-admin") {
     // logged in user trying to access login page, redirect to admin dashboard
     const url = request.nextUrl.clone();
-    url.pathname = "/admin/dashboard";
+    url.pathname = "/admin";
     return NextResponse.redirect(url);
   }
 

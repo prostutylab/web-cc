@@ -37,7 +37,7 @@ export default async function CvBankDetailPage({
             href={entry.cvUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 text-white text-sm font-medium hover:bg-blue-700 transition-colors"
+            className="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary-hover transition-colors"
           >
             <Download size={15} />
             Download CV
@@ -72,7 +72,7 @@ export default async function CvBankDetailPage({
                 href={entry.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-blue-600 hover:underline text-sm"
+                className="inline-flex items-center gap-1.5 text-primary hover:underline text-sm"
               >
                 <ExternalLink size={13} />
                 {entry.linkedinUrl}
@@ -93,7 +93,7 @@ export default async function CvBankDetailPage({
         )}
 
         {/* Footer */}
-        <div className="px-6 py-4 bg-gray-50 border-t border-gray-100 text-xs text-gray-400">
+        <div className="px-3 py-3.5 sm:px-5 bg-gray-50 border-t border-gray-100 text-xs text-gray-400">
           Submitted on{" "}
           {new Date(entry.createdAt).toLocaleDateString("en-GB", {
             day: "2-digit",
