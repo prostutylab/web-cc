@@ -30,9 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url: `https://bupcareerclub.com/companies/${slug}`,
       type: "article",
-      images: [{ url: company.logoUrl, alt: `${company.name} logo` }],
+      images: [{ url: `/companies/${slug}/opengraph-image`, width: 1200, height: 630, alt: company.name }],
     },
-    twitter: { card: "summary", title: `${title} | BUP Career Club`, description, images: [company.logoUrl] },
+    twitter: { card: "summary_large_image", title: `${title} | BUP Career Club`, description, images: [`/companies/${slug}/opengraph-image`] },
     alternates: { canonical: `https://bupcareerclub.com/companies/${slug}` },
   };
 }
@@ -109,7 +109,7 @@ export default async function CompanyPage({ params }: Props) {
 
               <div className="flex-1 min-w-0">
                 {company.category && (
-                  <span className="inline-block text-[11px] font-bold uppercase tracking-widest mb-2.5 px-2.5 py-1 rounded-full"
+                  <span className="inline-block text-micro font-bold uppercase tracking-widest mb-2.5 px-2.5 py-1 rounded-full"
                     style={{ background: "rgba(74,158,255,0.15)", color: "#7fc4ff", border: "1px solid rgba(74,158,255,0.22)" }}>
                     {company.category}
                   </span>
@@ -142,7 +142,7 @@ export default async function CompanyPage({ params }: Props) {
                   <div className="flex flex-wrap items-center gap-1.5 mt-4">
                     <Tag className="w-3 h-3 text-white/20" />
                     {company.tags.map((tag) => (
-                      <span key={tag} className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
+                      <span key={tag} className="text-micro font-semibold px-2 py-0.5 rounded-full"
                         style={{ background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.5)", border: "1px solid rgba(255,255,255,0.1)" }}>
                         {tag}
                       </span>
@@ -229,7 +229,7 @@ export default async function CompanyPage({ params }: Props) {
                   <p className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: "var(--text-subtle)" }}>Topics</p>
                   <div className="flex flex-wrap gap-1.5">
                     {company.tags.map((tag) => (
-                      <span key={tag} className="text-[11px] font-semibold px-2.5 py-1 rounded-full"
+                      <span key={tag} className="text-micro font-semibold px-2.5 py-1 rounded-full"
                         style={{ background: "var(--primary-muted)", color: "var(--primary)" }}>
                         {tag}
                       </span>
@@ -242,7 +242,7 @@ export default async function CompanyPage({ params }: Props) {
               <div className="rounded-2xl border p-4 text-center"
                 style={{ background: "linear-gradient(135deg, #0b2040 0%, #091830 100%)", borderColor: "rgba(74,158,255,0.2)" }}>
                 <img src="/logo.png" alt="BUP Career Club" className="w-8 h-8 object-contain mx-auto mb-2 opacity-90" />
-                <p className="text-[11px] font-bold text-white/60 uppercase tracking-wider">Official Partner</p>
+                <p className="text-micro font-bold text-white/60 uppercase tracking-wider">Official Partner</p>
                 <p className="text-white font-semibold text-sm mt-0.5">BUP Career Club</p>
               </div>
             </aside>
@@ -278,7 +278,7 @@ export default async function CompanyPage({ params }: Props) {
                         {rel.name}
                       </p>
                       {rel.category && (
-                        <p className="text-[11px] mt-0.5 truncate" style={{ color: "var(--text-muted)" }}>{rel.category}</p>
+                        <p className="text-micro mt-0.5 truncate" style={{ color: "var(--text-muted)" }}>{rel.category}</p>
                       )}
                     </div>
                     <ChevronRight className="w-4 h-4 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" style={{ color: "var(--primary)" }} />

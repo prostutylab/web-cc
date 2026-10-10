@@ -230,14 +230,14 @@ function BubbleToolbar({ editor }: { editor: Editor }) {
             active={editor.isActive("heading", { level: 2 })}
             title="Heading 2"
           >
-            <span className="font-bold text-[11px]">H2</span>
+            <span className="font-bold text-micro">H2</span>
           </BubBtn>
           <BubBtn
             onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
             active={editor.isActive("heading", { level: 3 })}
             title="Heading 3"
           >
-            <span className="font-bold text-[11px]">H3</span>
+            <span className="font-bold text-micro">H3</span>
           </BubBtn>
         </div>
       )}
@@ -376,7 +376,7 @@ export default function RichTextEditor({
           <Quote className="w-4 h-4" />
         </Btn>
         <Btn onClick={() => editor.chain().focus().toggleCodeBlock().run()} active={editor.isActive("codeBlock")} title="Code block">
-          <span className="font-mono text-[11px] font-bold">{`</>`}</span>
+          <span className="font-mono text-micro font-bold">{`</>`}</span>
         </Btn>
         <Btn onClick={() => editor.chain().focus().setHorizontalRule().run()} title="Horizontal rule">
           <Minus className="w-4 h-4" />
@@ -400,7 +400,7 @@ export default function RichTextEditor({
       </div>
 
       {/* ── Footer: word / char count ── */}
-      <div className="px-4 py-2 bg-gray-50 border-t border-gray-100 flex items-center justify-end gap-4 text-[11px] text-gray-400">
+      <div className="px-4 py-2 bg-gray-50 border-t border-gray-100 flex items-center justify-end gap-4 text-micro text-gray-400">
         <span>{wordCount} words</span>
         <span>{html.replace(/<[^>]*>/g, "").length} characters</span>
       </div>

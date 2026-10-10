@@ -10,7 +10,7 @@ Read it fully before making any changes.
 **BUP Career Club** is the official website of Bangladesh University of Professionals' Career Club.
 It is a public-facing marketing + admin portal that:
 - Showcases club events, members, and alumni
-- Publishes job listings sourced from an external server
+- Publishes job listings (stored in our own database)
 - Accepts event registrations and Board-In (membership) applications
 - Provides a protected admin panel for content management
 
@@ -47,7 +47,7 @@ cc-web/
 │   └── logo.png, favicon.svg
 ├── src/
 │   ├── app/                   # Next.js App Router
-│   │   ├── layout.tsx         # Root layout — Navbar + Footer (no Navbar on "/")
+│   │   ├── layout.tsx         # Root layout — MotionProvider, Navbar, Footer (footer hidden on /admin)
 │   │   ├── globals.css        # ⚑ DESIGN SYSTEM — single source of truth
 │   │   ├── page.tsx           # Homepage: HeroSection + EventsSection + Affiliation
 │   │   ├── api/
@@ -63,8 +63,11 @@ cc-web/
 │   │   ├── alumni/            # Public alumni page
 │   │   └── about/
 │   ├── components/            # Shared/reusable components
-│   │   ├── Navbar.tsx         # ⚑ Floating dark glass navbar — returns null on "/" (hero has own)
-│   │   ├── Footer.tsx
+│   │   ├── Navbar.tsx         # ⚑ Floating dark glass navbar + accessible mobile menu (client)
+│   │   ├── Footer.tsx         # Server component, columns + contact + copyright
+│   │   ├── HideOnPaths.tsx    # Client wrapper that hides children under given path prefixes
+│   │   ├── MotionProvider.tsx # Framer Motion reduced-motion config
+│   │   ├── ui/                # Design-system components (Button, Badge, Card, Chip, ...)
 │   │   ├── MemberCard.tsx
 │   │   ├── EventCard.tsx
 │   │   ├── JobList.tsx
@@ -73,21 +76,31 @@ cc-web/
 │   │   ├── LogoCard.tsx       # Logo card inside ScrollingRow
 │   │   ├── InputField.tsx
 │   │   └── MembersPage.tsx    # Client component for /members
+│   ├── content/
+│   │   └── educationFest.ts   # ALL text/data for the Education Fest page (days, sessions, sponsors, recap, gallery)
 │   ├── sections/
 │   │   ├── home/
-│   │   │   ├── hero.tsx       # Full-screen dark hero with embedded navbar + cards
-│   │   │   ├── events.tsx     # Homepage events section
-│   │   │   └── affiliation.tsx # Signature partners + scrolling partner logos
-│   │   └── fests/             # Per-event page sections (career-fest, career-edge, etc.)
+│   │   │   ├── hero.tsx       # Dark hero: headline + "For Students" / "For Recruiters" buttons
+│   │   │   ├── offers.tsx     # Three student cards overlapping the hero
+│   │   │   ├── featuredEvent.tsx # Upcoming/latest event, from lib/events.ts
+│   │   │   ├── cvBankPromo.tsx   # Talent Hub promo + stat tiles (CountUp)
+│   │   │   ├── events.tsx     # Homepage events grid
+│   │   │   ├── affiliation.tsx # Signature partners + scrolling partner logos
+│   │   │   └── partnerCta.tsx  # "Partner with us" block (id="partner")
+│   │   └── fests/             # education-fest/ sections (live). career-fest/ is old 2025 code, unused.
 │   ├── lib/
+│   │   ├── events.ts          # EVENTS list + status/date helpers: single source for event names, text, images, status badges
+│   │   ├── departments.ts     # BUP_DEPARTMENTS (CV form options) and DEPARTMENT_COUNT (home stat)
+│   │   ├── jobs.ts            # Job rules: open/closed, New/Closing soon badges, deadlines, URL filters, apply-link check, similar jobs
+│   │   ├── site.ts            # NAV_LINKS, CONTACT, SOCIAL_LINKS, primary/secondary actions: single source for nav + footer
+│   │   ├── cn.ts              # class-name joiner
+│   │   ├── rateLimit.ts       # best-effort in-memory per-IP rate limit for public API routes
+│   │   ├── uploads.ts         # file-type detection by bytes, server-chosen storage names
 │   │   ├── prisma.ts          # Prisma singleton with PrismaPg adapter
-│   │   └── members.ts         # getDesignationPriority, getPanelPriority (source of truth)
+│   │   └── members.ts         # Member/alumni queries + sorting (source of truth), getCurrentPresident
 │   ├── utils/
-│   │   ├── members.ts         # sortMembersByDesignation (imports from lib/members)
 │   │   ├── jobs.ts            # formatWorkMode, formatJobType
 │   │   └── supabase/          # client.ts, server.ts, admin.ts, middleware.ts
-│   ├── types/
-│   │   └── index.ts           # Shared: Member, MembersApiResponse
 │   └── generated/
 │       └── prisma/            # Auto-generated Prisma client — DO NOT EDIT
 ├── CLAUDE.md                  # This file
@@ -116,8 +129,13 @@ cc-web/
 
 | Token | Value | Usage |
 |---|---|---|
-| `--primary` / `text-primary` / `bg-primary` | `#1877f2` | Buttons, links, accents |
-| `--primary-hover` / `bg-primary-hover` | `#1456c4` | Hover state for primary |
+| `--primary` / `text-primary` / `bg-primary` | `#1565d8` | Buttons, links, accents (white text on it is 5.4:1, AA) |
+| `--primary-hover` / `bg-primary-hover` | `#104fb0` | Hover state for primary |
+| `--color-primary-bright` | `#1877f2` | Original bright blue. Decoration only, never behind text (4.2:1 with white fails AA) |
+| `--accent` / `bg-accent` | `#1c9090` | Logo teal. Fills and large decoration only |
+| `--accent-strong` / `text-accent-strong` | `#137373` | Teal safe for text and buttons |
+| `bg-ink` | `#020c2b` | Very dark navy sections (event pages) |
+| `text-on-dark-muted` | `#94a3b8` | Secondary text on `ink` / `secondary` backgrounds. NEVER use `text-muted` or `text-subtle` on dark backgrounds (they are dark greys for white backgrounds) |
 | `--primary-light` | `#4a9eff` | Light accents, dark-section borders |
 | `--secondary` / `bg-secondary` | `#0b2630` | Dark backgrounds, secondary buttons |
 | `--secondary-light` | `#0d2040` | Hero background base |
@@ -126,12 +144,24 @@ cc-web/
 | `--surface-subtle` | `#f1f5f9` | Light section backgrounds |
 | `--text-heading` / `text-heading` | `#0f172a` | All h1–h6 text |
 | `--text-body` / `text-body` | `#334155` | Body paragraphs |
-| `--text-muted` / `text-muted` | `#64748b` | Secondary descriptions |
-| `--text-subtle` / `text-subtle` | `#94a3b8` | Placeholder, disabled |
+| `--text-muted` / `text-muted` | `#475569` | Secondary descriptions |
+| `--text-subtle` / `text-subtle` | `#5b6b82` | Hints and captions (5.4:1 on white) |
 | `--border` | `#e2e8f0` | Default borders |
-| `--success` | `#16a34a` | Success states |
-| `--error` | `#dc2626` | Error states |
-| `--warning` | `#d97706` | Warning states |
+| `--success` | `#166534` | Success states |
+| `--error` | `#b91c1c` | Error states |
+| `--warning` | `#92400e` | Warning states |
+
+### 4.2a How tokens are defined
+
+Colors live ONCE in `@theme static { --color-* }` in `globals.css`; the `:root` variables (`--primary`, ...) are aliases. Change a color only there. Never write `bg-[#1877f2]` style arbitrary hex classes for brand colors: use `bg-primary`, `bg-secondary`, `text-primary-light`, etc. Every text/background pair must meet WCAG AA (4.5:1). Never put text on `primary-bright` or `accent`.
+
+Headings inside a `.text-white` or `.on-dark` ancestor inherit its color (base-layer rule). Use `.on-dark` on any navy or blue section whose text is light.
+
+Type scale: `text-micro` (11px, smallest allowed), `text-display`, `text-h1`..`text-h4` (fluid), or the classes `.heading-display`, `.heading-1`..`.heading-4`. Do not add one-off sizes like `text-[13px]`.
+
+Shared components are in `src/components/ui/`: Button, Badge, Card, Chip, Container, SectionHeading, Skeleton, EmptyState, PageHero. Use them for new work. All interactive ones are at least 44px tall. In development, `/styleguide` shows them all.
+
+Motion: `globals.css` turns off CSS animation under `prefers-reduced-motion`, and `MotionProvider` (root layout) does the same for Framer Motion. Any new JS-driven animation or counter must check `useReducedMotion()`.
 
 ### 4.3 Shadows
 
@@ -180,10 +210,13 @@ Defined in globals.css. Use these in components:
 
 ## 5. Key Architecture Decisions
 
-### Navbar
-- The global `Navbar` component (in layout.tsx) **returns `null` when `pathname === "/"`**.
-- The homepage hero section (`src/sections/home/hero.tsx`) contains its own embedded dark navbar.
-- All other pages use the global floating dark glass navbar.
+### Navbar and Footer
+- The global `Navbar` (in layout.tsx) shows on every page including `/`, and returns `null` only under `/admin`. The home hero has no navbar of its own.
+- Talent Hub is the primary button, Job Portal the outline one. Each shows once: in the bar from `sm` up, inside the menu below `sm`.
+- The mobile menu has a backdrop, Escape to close, a focus trap, `aria-expanded`, and closes on route change. Keep those when editing it.
+- Nav links, contact details and social links live in `src/lib/site.ts`. Do not hard-code them elsewhere.
+- The `Footer` is a server component. `HideOnPaths` hides it on `/admin`.
+- Loading states use `PageSkeleton` / `Skeleton` in `loading.tsx` files. They fade in after 150ms. Do not add full-screen "Loading..." overlays.
 
 ### Auth
 - **Supabase Auth** protects `/admin/*` routes via `middleware.ts`.
@@ -193,16 +226,64 @@ Defined in globals.css. Use these in components:
 ### Data Fetching
 - Admin pages fetch directly from Prisma (Server Components — no API round-trip).
 - Public pages fetch from API routes (`/api/members`, `/api/alumni`).
-- Jobs come from an external server at `cc-web-server.onrender.com`.
+- Jobs are read from our own database with Prisma (`src/app/jobs/page.tsx`, `/api/jobs`). The old external server is no longer used.
 
-### Member Sorting
-- `getDesignationPriority` and `getPanelPriority` live in `src/lib/members.ts` — this is the canonical source.
-- `src/utils/members.ts` imports from lib and exposes `sortMembersByDesignation` for client use.
-- Never duplicate these functions.
+### Home page rules
+- `src/app/page.tsx` is rebuilt every 5 minutes (`revalidate = 300`) so the featured event status stays fresh. It reads no database data (the old "Latest jobs" strip was removed on request).
+- Event names, descriptions, images, dates and status come from `src/lib/events.ts`. Add a status or date there only when it is real. The badge appears only when data supports it.
+- Stats must be real. The department number comes from `DEPARTMENT_COUNT`. Do not hard-code new numbers. "2000+ students placed" is unverified and awaits confirmation from the club.
+- Counters use `CountUp`, which respects reduced motion. The real number is always in the HTML.
+- Job and company logos use `CompanyLogo` (falls back to an initial; non-SVG logos go through Next's image proxy so visitors' browsers do not contact third-party sites).
+- `/styleguide` is a dev-only page; `next.config.ts` rewrites it to a real 404 in production.
+- Dev tip: if CSS changes do not show up, stop `next dev`, delete `.next/dev/cache`, and start it again (a stale Turbopack cache once served old colors).
+
+### Event pages (no database; events are typed files)
+- The list of events, their canonical names, text, images, dates and status live in `src/lib/events.ts`. **Always use `event.name`** (never type "Career and Education Fest" or "Career Edge" by hand). Canonical: "BUP Career & Education Fest", "BUP Career Edge", "Board-In", "MIC: Make It Count".
+- Status (`upcoming`, `ongoing`, `completed`, `registration-open`, `registration-closed`) is computed from real dates or a registration flag. No data means no badge, and the event goes under "More events", never guessed.
+- The Education Fest page reads everything from `src/content/educationFest.ts`. When the fest is `completed` the page shows a recap (no countdown, past tense); before the end it shows the countdown and future-tense text. An empty `gallery`, `speakers` or schedule day hides that part instead of showing a placeholder. For the next edition, copy that file.
+- The fest page is rebuilt hourly (`revalidate = 3600`) so it switches state by itself. `/events` and `/events/mic` rebuild every 5 minutes.
+- MIC price and early-bird deadline come from `src/lib/mic.ts` (same source as the register form and API).
+- Facts marked `UNVERIFIED` in `educationFest.ts` (40+ organisations, 2000+ students) need the club to confirm real numbers; the word is never shown on the page.
+- Dark event sections use `bg-ink` and `text-on-dark-muted`, never `text-muted` / `text-subtle`.
+- `overflow-x: clip` on `body` stops sideways scrolling caused by off-screen animation start positions.
+- Unused old code: `src/sections/home/upcomingEvent.tsx` and `src/sections/fests/career-fest/`.
+
+### Jobs
+- All job rules live in `src/lib/jobs.ts`. Do not re-implement them in pages. `activeJobWhere()` is the filter for "still open" and must be used by every public query (list, home strip, similar jobs, `/api/jobs`).
+- **Open** means no deadline, or a deadline that has not passed (deadlines exist only if the optional column does; today no job is ever closed). Closed jobs disappear from lists but their own page still opens and says "This job is closed" (and is `noindex`). A job with no deadline is never hidden automatically; if it is older than 90 days its page warns it may be closed.
+- **Badges** come from real dates only: New (added within 7 days), Closing soon (deadline within 3 days), Closed.
+- `/jobs` filters (`?q=&type=&mode=&location=&page=`) are read on the server by `parseJobsQuery`, applied by `buildJobsWhere`, and built into links by `jobsHref`. Chips are plain links, search is a GET form, so it all works without JavaScript and every view has a shareable URL. Filtered pages are `noindex`.
+- The Apply button text comes from `parseApplyLink`: it names the real destination ("Apply with Google Form", "Apply on LinkedIn", "Apply on <host>"). Never write copy that calls a link "the official portal". A scheme-less link gets `https://`; anything that is not http(s) is rejected.
+- Job type and work mode are Prisma enums (`JobType`, `WorkMode`); labels come from `src/utils/jobs.ts`.
+- Admin job form: the logo is uploaded (ImageKit, `/cc-web/company-logos`) so new logos are self-hosted, and the save actions validate every field on the server.
+- **Database rule (important): do not change the database.** The MIC registration is live and the owner has said the database must not change. `prisma/schema.prisma` must match production exactly. Never add columns, tables, indexes, migrations or `db push`, and never write scripts that alter the schema. If a feature needs new data, store it in code (typed files like `src/lib/events.ts`) or leave it off.
+- Three optional features use columns that do not exist today: `Job.deadline`, `Member.currentCompany` / `currentRole`, `AffiliatedCompany.tier`. They are NOT in `schema.prisma`. `src/lib/optionalColumns.ts` reads and writes them with raw SQL only after checking (via `information_schema`, read-only) that the column exists; otherwise every function there returns "nothing" and the feature is off, with no errors. Use those helpers (`getClosedJobIds`, `withDeadlines`, `setJobDeadline`, `getMemberWork`, `getAffiliationTiers`, ...) and never add those fields to Prisma queries. The SQL files in `prisma/sql/optional/` are not needed and must not be run unless the owner decides to.
+- One-off data scripts are in `scripts/jobs/` (see its README). They are dry runs unless `--apply --confirm-host=<host>` is passed.
+- To test against a database that is not production, set `DATABASE_URL` for that shell only (a throwaway Postgres or PGlite). Never point tests at the live database.
+
+### Members, alumni, affiliations (Phase 7)
+- `/members`, `/alumni` and `/affiliations` are server components: the people and companies are in the HTML. Tabs, batches, categories, search and page numbers are in the URL (`?panel=`, `?batch=`, `?category=`, `?q=`, `?page=`) and are plain links or GET forms.
+- Queries and sorting live in `src/lib/members.ts` (`getCurrentMembers`, `getAlumni`, `getAlumniBatches`, `getCurrentPresident`, `paginate`, and the designation/panel priority helpers). The API routes and the pages both use them. Never duplicate the sorting. This file imports Prisma, so never import it from a client component.
+- Alumni batch buttons come from the data. `Member.currentCompany` and `currentRole` show on an alumni card only when filled in, and only fill them in for alumni who agreed.
+- `MemberCard` / `MemberPhoto`: every photo is a 4:5 box cropped from the top, social links sit in a bar under the photo (never over it), broken photos fall back to initials.
+- Affiliations: `AffiliatedCompany.tier` is `title`, `signature` or `partner` (empty counts as partner). Rules for categories (spellings merged), short descriptions (falls back to the profile text) and search are in `src/lib/affiliations.ts`. The company logo is `CompanyLogo variant="box"`: the logo sits whole inside its own box, nothing is drawn over it.
+- About: "years since founding" is computed from `CLUB_FOUNDED` in `src/lib/site.ts`. Never type a number of years. The current President is read from the members table (exact designation "President"); the founder text is typed on the page.
+- Alumni company/role and affiliation tier need columns the database does not have. They stay off until the columns exist (see the "Database rule" under Jobs).
+
+### SEO, sharing, structured data and errors (Phase 8)
+- Site address, name and default description are in `src/lib/seo.ts` (`SITE_URL`, `absoluteUrl()`). Do not type the domain elsewhere.
+- Every page needs a `title` and `description` (the root layout adds the "BUP Career Club | " prefix). **Never set a plain `title` in an intermediate layout**: it replaces the title template for every page below it (this removed the prefix on all event pages once). Never set `openGraph.title/description/url` site-wide: share cards use each page's own title and description.
+- Canonical address: the root layout sets `alternates.canonical = "./"`, so each page points to its own path and query strings (filters, page numbers) are dropped.
+- Pages that must stay out of search results get `robots: { index: false }` (admin, login, success, registration forms, filtered or later list pages, closed jobs).
+- Share images (1200x630) are generated: `src/app/opengraph-image.tsx` (default, also used for X/Twitter), and per page `jobs/[id]`, `companies/[slug]` and each `events/*` folder. They use `renderOg()` in `src/lib/ogImage.tsx`. A page that defines its own `openGraph` object must name its image, or the share image disappears.
+- `src/app/sitemap.ts` (open jobs, companies, events and main pages; refreshed hourly) and `src/app/robots.ts` replace the old hand-written routes. Do not add `robot.txt` or `sitemap.xml` route files back.
+- Structured data: build it in `src/lib/jsonLd.ts` and print it with `<JsonLd>` (it escapes `<`, so database text cannot break out of the script tag). Organization is site-wide. JobPosting only for OPEN jobs, and `validThrough` only when a deadline exists. Event data only for events with real dates (the Education Fest); MIC has none, so none is output. Never invent a date to satisfy a schema.
+- Errors: `src/app/error.tsx` and `global-error.tsx` never show the technical message (only a reference code); `not-found.tsx` is the designed 404. Keep it that way.
+- Accessibility: a "Skip to main content" link is the first thing in the body (target `#main-content`). Every form control needs a label tied to it (`htmlFor`/`id`); `InputField` and the CV form's `Field` do this. Lists need real `<li>` children and definition lists need `<dt>`/`<dd>` directly inside the group (no wrapper `<div>` from `FadeIn` between them).
+- Tests: `npm test` runs Vitest (dev dependency only). Tests live next to the code (`*.test.ts`) and cover the rules in `src/lib` and the input checks of the API routes (with the database and storage mocked). Add a test when you add a rule. Keep date-dependent tests on fixed dates.
 
 ### Types
-- Shared `Member` and `MembersApiResponse` types live in `src/types/index.ts`.
-- Import from there — not from `MembersPage.tsx` or `alumni/page.tsx`.
+- The old `src/types/index.ts` (client member types) was removed in Phase 7. Use `MemberRow` from `src/lib/members.ts`.
 
 ---
 
@@ -220,7 +301,8 @@ batch, createdAt, status (current|alumni), panel (executive|sub_executive|execut
 ```
 id, company, position, location, type (full_time|part_time|internship|contract),
 salary, vacancy, workMode (remote|hybrid|onsite), description, responsibilities,
-requirements, skills, recruitingUrl, recruiterMail, companyImage, Timestamp
+requirements, skills, recruitingUrl, recruiterMail, companyImage, Timestamp,
+deadline? (last moment to apply, UTC; the admin form saves the chosen day as 23:59:59 Bangladesh time)
 ```
 
 **Registration**
@@ -252,7 +334,7 @@ movieCharacter, softwareSkills (String[]), facebookUrl, linkedinUrl, cvUrl
 
 | Route | Method | Auth | Description |
 |---|---|---|---|
-| `/api/members` | GET | None | Paginated members. Params: `page`, `limit`, `status`, `panel`, `batch` |
+| `/api/members` | GET | None | Paginated members (same queries as the page). Params: `page`, `limit` (max 50), `status`, `panel`, `batch` |
 | `/api/alumni` | GET | None | Paginated alumni. Params: `page`, `limit`, `batch` |
 | `/api/register` | POST | None | Create Registration record |
 | `/api/validate-coupon` | POST | None | Validate coupon code |
@@ -302,7 +384,7 @@ SUPABASE_SERVICE_ROLE_KEY   # Server-only — never expose to client
 
 ## 10. Common Gotchas
 
-1. **Navbar is null on homepage** — The global Navbar returns null on `/`. If you add a new page that should share the global navbar, it works automatically. Only `/` has a custom embedded nav.
+1. **Navbar** — The global Navbar appears on every public page, including `/`. New pages get it automatically. It is the only navbar.
 
 2. **`departmenet` typo** — Registration.departmenet is a real column in production PostgreSQL. Do not rename it without a Prisma migration.
 

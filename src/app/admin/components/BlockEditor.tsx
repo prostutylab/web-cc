@@ -127,7 +127,7 @@ export default function BlockEditor({ name, initialBlocks = [] }: BlockEditorPro
           {/* Block header */}
           <div className="flex items-center justify-between px-4 py-2 bg-gray-50 border-b border-gray-200">
             <span
-              className={`text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${TYPE_COLORS[block.type]}`}
+              className={`text-micro font-bold uppercase tracking-wider px-2 py-0.5 rounded-md ${TYPE_COLORS[block.type]}`}
             >
               {TYPE_LABELS[block.type]}
             </span>

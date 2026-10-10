@@ -1,15 +1,30 @@
-const LogoCard = ({ name, logo }: { name: string; logo: string }) => (
+// One partner logo in the scrolling strip. Every tile is the same size and every
+// logo is drawn at the same height, so the row looks even. Logos always show in
+// their real colours.
+const LogoCard = ({
+  name,
+  logo,
+  decorative = false,
+}: {
+  name: string;
+  logo: string;
+  // The strip repeats the logos to loop smoothly. Repeats are hidden from
+  // screen readers so each partner is read out once.
+  decorative?: boolean;
+}) => (
   <div
-    className="flex-shrink-0 p-4 w-32 h-32 bg-white rounded-xl flex items-center justify-center mx-4"
-    style={{
-      border: "1px solid var(--border)",
-      boxShadow: "var(--shadow-sm)",
-    }}
+    aria-hidden={decorative || undefined}
+    className="logo-tile mx-3 flex h-40 w-72 shrink-0 items-center justify-center rounded-xl border border-border bg-white p-4 shadow-[var(--shadow-sm)]"
   >
+    {/* eslint-disable-next-line @next/next/no-img-element */}
     <img
       src={logo || "/placeholder.svg"}
-      alt={`${name} logo`}
-      className="hover:scale-105 transition-all max-w-full max-h-full object-contain"
+      alt={decorative ? "" : `${name} logo`}
+      width={240}
+      height={96}
+      loading="lazy"
+      decoding="async"
+      className="h-28 w-auto max-w-[15rem] object-contain"
     />
   </div>
 );

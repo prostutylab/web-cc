@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import JobForm from "@/app/admin/components/JobForm";
+import { getDbFeatures, withDeadlines } from "@/lib/optionalColumns";
 import { updateJob } from "../../actions";
 
 export default async function EditJobPage({
@@ -10,13 +11,14 @@ export default async function EditJobPage({
 }) {
   const { id } = await params;
 
-  const job = await prisma.job.findUnique({
+  const found = await prisma.job.findUnique({
     where: { id },
   });
 
-  if (!job) {
+  if (!found) {
     notFound();
   }
+  const [[job], features] = await Promise.all([withDeadlines([found]), getDbFeatures()]);
 
   const updateJobWithId = updateJob.bind(null, id);
 
@@ -24,7 +26,7 @@ export default async function EditJobPage({
     <div>
       <h1 className="text-3xl font-bold mb-8">Edit Job</h1>
       <div className="bg-white rounded-lg shadow p-6">
-        <JobForm job={job} action={updateJobWithId} />
+        <JobForm job={job} action={updateJobWithId} showDeadline={features.jobDeadline} />
       </div>
     </div>
   );

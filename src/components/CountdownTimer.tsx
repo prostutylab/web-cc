@@ -1,195 +1,76 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { cn } from "@/lib/cn";
 
-interface CountdownTimerProps {
-  targetDate: string; // Event start date
-  endDate: string; // Event end date
-  title?: string;
-  description?: string;
-  buttonText?: string;
-  onButtonClick?: () => void;
-}
-
-interface TimeLeft {
-  days: number;
-  hours: number;
-  minutes: number;
-  seconds: number;
-}
-
+// Countdown for an event that has not finished. Before the start it counts
+// down to the start; during the event it counts down to the end. After the end
+// it renders nothing: the event page shows a recap instead (see the fest page).
 export default function CountdownTimer({
-  targetDate,
+  startDate,
   endDate,
-  title = "The countdown to BUP Career and Education Fest 2026 is on!",
-  buttonText = "Register",
-}: CountdownTimerProps) {
-  const [timeLeft, setTimeLeft] = useState<TimeLeft>({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-  });
-  const [eventStatus, setEventStatus] = useState<
-    "upcoming" | "ongoing" | "finished"
-  >("upcoming");
+  eventName,
+}: {
+  startDate: string;
+  endDate: string;
+  eventName: string;
+}) {
+  const [now, setNow] = useState<number | null>(null);
 
   useEffect(() => {
-    const calculateTimeLeft = () => {
-      const now = new Date();
-      const startDate = new Date(targetDate);
-      const eventEndDate = new Date(endDate);
+    const tick = () => setNow(Date.now());
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
 
-      // Check if event is ongoing
-      if (now >= startDate && now <= eventEndDate) {
-        setEventStatus("ongoing");
-        const difference = +eventEndDate - +now;
-        if (difference > 0) {
-          setTimeLeft({
-            days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-            hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-            minutes: Math.floor((difference / 1000 / 60) % 60),
-            seconds: Math.floor((difference / 1000) % 60),
-          });
-        }
-      }
-      // Check if event is finished
-      else if (now > eventEndDate) {
-        setEventStatus("finished");
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-      }
-      // Event is upcoming
-      else {
-        setEventStatus("upcoming");
-        const difference = +startDate - +now;
-        if (difference > 0) {
-          setTimeLeft({
-            days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-            hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-            minutes: Math.floor((difference / 1000 / 60) % 60),
-            seconds: Math.floor((difference / 1000) % 60),
-          });
-        }
-      }
-    };
+  // Not mounted yet: render nothing so server and client HTML match.
+  if (now === null) return null;
 
-    calculateTimeLeft();
-    const timer = setInterval(calculateTimeLeft, 1000);
+  const start = new Date(startDate).getTime();
+  const end = new Date(endDate).getTime();
+  if (now > end) return null;
 
-    return () => clearInterval(timer);
-  }, [targetDate, endDate]);
-
-  const getDisplayContent = () => {
-    switch (eventStatus) {
-      case "ongoing":
-        return {
-          title: "EVENT IS LIVE NOW!",
-          description:
-            "The BUP Career & Education Fest is currently ongoing. Don't miss out on the remaining opportunities!",
-          buttonText: "Join Now",
-          countdownLabel: "Event ends in:",
-          showCountdown: true,
-        };
-      case "finished":
-        return {
-          title: "THANK YOU FOR YOUR INTEREST!",
-          description:
-            "The BUP Career & Education Fest 2025 has concluded successfully. We'll be back next year with even more exciting opportunities. Stay tuned for updates!",
-          buttonText: "Stay Updated",
-          countdownLabel: "",
-          showCountdown: false,
-        };
-      default:
-        return {
-          title,
-          buttonText,
-          countdownLabel: "Event starts in: 17 May, 2026",
-          showCountdown: true,
-        };
-    }
-  };
-
-  const content = getDisplayContent();
+  const ongoing = now >= start;
+  const target = ongoing ? end : start;
+  const total = Math.max(0, Math.floor((target - now) / 1000));
+  const units = [
+    { label: "Days", value: Math.floor(total / 86400) },
+    { label: "Hours", value: Math.floor((total % 86400) / 3600) },
+    { label: "Mins", value: Math.floor((total % 3600) / 60) },
+    { label: "Secs", value: total % 60 },
+  ];
 
   return (
     <div
-      className={`rounded-2xl p-8 lg:p-12 text-white shadow-2xl mx-auto ${
-        eventStatus === "ongoing"
-          ? "bg-gradient-to-br from-green-500 via-green-600 to-green-700"
-          : eventStatus === "finished"
-            ? "bg-gradient-to-br from-gray-600 via-gray-700 to-gray-800"
-            : "bg-gradient-to-br from-blue-500 via-blue-600 to-blue-700"
-      }`}
+      className={cn(
+        "on-dark mx-auto max-w-4xl rounded-2xl p-6 text-center text-white shadow-2xl sm:p-10",
+        ongoing
+          ? "bg-success"
+          : "bg-gradient-to-br from-primary via-primary to-secondary-light"
+      )}
     >
-      {/* Header Section */}
-      <div className="mb-8">
-        <h2 className="text-3xl lg:text-4xl font-bold text-center mb-4 leading-tight">
-          {content.title}
-        </h2>
-      
-      </div>
-
-      {/* Content Section */}
+      <h2 className="heading-2">
+        {ongoing ? `${eventName} is happening now` : `${eventName} starts in`}
+      </h2>
+      {ongoing && (
+        <p className="mt-2 text-white/90">Time left in the event:</p>
+      )}
       <div
-        className={`flex flex-col ${
-          content.showCountdown ? "lg:flex-row" : ""
-        } items-center justify-center gap-8`}
+        className="mt-6 grid grid-cols-4 gap-2 sm:gap-4"
+        role="timer"
+        aria-label={`${units[0].value} days ${units[1].value} hours ${units[2].value} minutes left`}
       >
-        {/* Countdown Display */}
-        {content.showCountdown && (
-          <div className="">
-            <div className="text-center mb-4">
-              <p className="text-white/80 text-xl font-medium">
-                {content.countdownLabel}
-              </p>
+        {units.map((unit) => (
+          <div key={unit.label}>
+            <div className="rounded-xl bg-black/25 px-1 py-4 text-3xl font-bold tabular-nums sm:px-4 sm:py-6 sm:text-5xl lg:text-6xl">
+              {String(unit.value).padStart(2, "0")}
             </div>
-            <div className="grid gap-4 lg:gap-6 grid-cols-4 mx-auto">
-              <div className="text-center">
-                <div className="bg-black/20 backdrop-blur-sm rounded-xl px-4 py-6 lg:px-6 lg:py-8 min-w-[80px] lg:min-w-[100px]">
-                  <div className="text-4xl lg:text-5xl xl:text-8xl font-bold tabular-nums">
-                    {timeLeft.days.toString().padStart(2, "0")}
-                  </div>
-                </div>
-                <div className="text-white/70 text-sm lg:text-xl mt-2 font-medium">
-                  Days
-                </div>
-              </div>
-
-              <div className="text-center">
-                <div className="bg-black/20 backdrop-blur-sm rounded-xl px-4 py-6 lg:px-6 lg:py-8 min-w-[80px] lg:min-w-[100px]">
-                  <div className="text-4xl lg:text-5xl xl:text-8xl  font-bold tabular-nums">
-                    {timeLeft.hours.toString().padStart(2, "0")}
-                  </div>
-                </div>
-                <div className="text-white/70 text-sm lg:text-xl mt-2 font-medium">
-                  Hours
-                </div>
-              </div>
-
-              <div className="text-center">
-                <div className="bg-black/20 backdrop-blur-sm rounded-xl px-4 py-6 lg:px-6 lg:py-8 min-w-[80px] lg:min-w-[100px]">
-                  <div className="text-4xl lg:text-5xl xl:text-8xl  font-bold tabular-nums">
-                    {timeLeft.minutes.toString().padStart(2, "0")}
-                  </div>
-                </div>
-                <div className="text-white/70 text-sm lg:text-xl mt-2 font-medium">
-                  Mins
-                </div>
-              </div>
-
-              <div className="text-center">
-                <div className="bg-black/20 backdrop-blur-sm rounded-xl px-4 py-6 lg:px-6 lg:py-8 min-w-[80px] lg:min-w-[100px]">
-                  <div className="text-4xl lg:text-5xl xl:text-8xl  font-bold tabular-nums">
-                    {timeLeft.seconds.toString().padStart(2, "0")}
-                  </div>
-                </div>
-                <div className="text-white/70 text-sm lg:text-xl mt-2 font-medium">
-                  Secs
-                </div>
-              </div>
+            <div className="mt-2 text-xs font-medium text-white/90 sm:text-base">
+              {unit.label}
             </div>
           </div>
-        )}
+        ))}
       </div>
     </div>
   );

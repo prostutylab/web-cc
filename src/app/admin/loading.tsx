@@ -1,32 +1,20 @@
-// app/admin/loading.tsx
+import { Skeleton } from "@/components/ui/Skeleton";
+
+// Admin pages sit inside the admin layout (sidebar), so only the content area
+// is replaced by a placeholder.
 export default function AdminLoading() {
   return (
-    <div className="flex flex-col items-center justify-center h-screen bg-gray-50">
-      <div className="flex items-center space-x-3">
-        <svg
-          className="animate-spin h-8 w-8 text-blue-600"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-        >
-          <circle
-            className="opacity-25"
-            cx="12"
-            cy="12"
-            r="10"
-            stroke="currentColor"
-            strokeWidth="4"
-          />
-          <path
-            className="opacity-75"
-            fill="currentColor"
-            d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-          />
-        </svg>
-        <span className="text-lg font-medium text-gray-700">
-          Loading Admin...
-        </span>
-      </div>
+    <div
+      className="loading-fade space-y-4 p-6"
+      role="status"
+      aria-busy="true"
+      aria-label="Loading admin page"
+    >
+      <Skeleton className="h-8 w-1/3" />
+      <Skeleton className="h-12 w-full" />
+      <Skeleton className="h-12 w-full" />
+      <Skeleton className="h-12 w-full" />
+      <Skeleton className="h-12 w-full" />
     </div>
   );
 }

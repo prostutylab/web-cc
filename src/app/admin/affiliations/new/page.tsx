@@ -1,9 +1,11 @@
 import AffiliationForm from "@/app/admin/components/AffiliationForm";
 import { createAffiliation } from "../actions";
+import { getDbFeatures } from "@/lib/optionalColumns";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 
-export default function NewAffiliationPage() {
+export default async function NewAffiliationPage() {
+  const features = await getDbFeatures();
   return (
     <div>
       <div className="mb-6">
@@ -20,7 +22,11 @@ export default function NewAffiliationPage() {
         </p>
       </div>
 
-      <AffiliationForm action={createAffiliation} submitLabel="Create Affiliation" />
+      <AffiliationForm
+        action={createAffiliation}
+        submitLabel="Create Affiliation"
+        showTier={features.affiliationTier}
+      />
     </div>
   );
 }

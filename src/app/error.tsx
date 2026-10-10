@@ -1,29 +1,48 @@
 "use client";
 
 import { useEffect } from "react";
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
 
-interface ErrorProps {
-  error: Error;
+// Shown when a page fails while loading. Visitors get a plain message and a way
+// forward. The technical error is only written to the log (and the short
+// reference code lets the club find it), never shown on the page.
+export default function ErrorPage({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
   reset: () => void;
-}
-
-export default function Error({ error, reset }: ErrorProps) {
+}) {
   useEffect(() => {
-    console.error("Error caught by error.tsx:", error);
+    console.error("Page error:", error);
   }, [error]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-4 text-center">
-      <h2 className="text-3xl font-bold text-red-600 mb-4">
-        Something went wrong!
-      </h2>
-      <p className="text-gray-700 mb-6">{error.message}</p>
-      <button
-        onClick={reset}
-        className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
-      >
-        Try again
-      </button>
-    </div>
+    <main className="on-dark flex min-h-[70vh] items-center bg-gradient-to-br from-secondary via-secondary-light to-primary py-28 text-white">
+      <Container size="narrow" className="text-center">
+        <p className="text-micro font-bold uppercase tracking-[0.2em] text-white/80">
+          Something went wrong
+        </p>
+        <h1 className="heading-1 mt-3">We could not load this page</h1>
+        <p className="mx-auto mt-4 max-w-xl text-base text-[var(--text-on-dark)] sm:text-lg">
+          This is a problem on our side, not yours. Please try again. If it keeps
+          happening, email us and mention the code below.
+        </p>
+        {error.digest && (
+          <p className="mt-4 text-sm text-white/80">
+            Reference: <span className="font-mono">{error.digest}</span>
+          </p>
+        )}
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <Button type="button" onClick={reset} variant="light">
+            Try again
+          </Button>
+          <Button href="/" variant="outline-light">
+            Go to the home page
+          </Button>
+        </div>
+      </Container>
+    </main>
   );
 }

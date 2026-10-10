@@ -3,6 +3,8 @@
 
 import Link from "next/link";
 import { useFormStatus } from "react-dom";
+import ImageUpload from "./ImageUpload";
+import { deadlineToInput } from "@/lib/jobs";
 
 type Job = {
   id: string;
@@ -21,11 +23,14 @@ type Job = {
   recruitingUrl: string | null;
   recruiterMail: string | null;
   companyImage: string;
+  deadline: Date | null;
 };
 
 interface JobFormProps {
   job?: Job;
   action: (formData: FormData) => Promise<void>;
+  // Only shown when the database has a deadline column
+  showDeadline?: boolean;
 }
 
 const JobType = {
@@ -94,7 +99,7 @@ function Field({
     <div>
       <label className="block text-sm font-medium text-gray-700 mb-1">
         {label}
-        {required && <span className="text-red-500 ml-1">*</span>}
+        {required && <span className="text-error ml-1">*</span>}
       </label>
       {children}
       {hint && <p className="mt-1 text-xs text-gray-400">{hint}</p>}
@@ -105,7 +110,7 @@ function Field({
 const inputClass =
   "w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-shadow";
 
-export default function JobForm({ job, action }: JobFormProps) {
+export default function JobForm({ job, action, showDeadline = false }: JobFormProps) {
   return (
     <form action={action} className="space-y-8">
       {/* ── Section 1: Company ── */}
@@ -135,17 +140,16 @@ export default function JobForm({ job, action }: JobFormProps) {
           </Field>
 
           <Field
-            label="Company Logo URL"
+            label="Company Logo"
             required
-            hint="Paste a direct image URL (PNG, JPG, SVG)"
+            hint="Upload the logo. It is stored on our own image host, so it never breaks when another website changes."
           >
-            <input
-              type="url"
+            <ImageUpload
               name="companyImage"
               defaultValue={job?.companyImage}
+              folder="/cc-web/company-logos"
               required
-              placeholder="https://..."
-              className={inputClass}
+              aspectSquare
             />
           </Field>
         </div>
@@ -201,6 +205,20 @@ export default function JobForm({ job, action }: JobFormProps) {
               className={inputClass}
             />
           </Field>
+
+          {showDeadline && (
+          <Field
+            label="Application Deadline"
+            hint="Last day to apply, in Bangladesh time (the end of that day). The job is hidden from the list after this date. Leave empty if there is no known deadline."
+          >
+            <input
+              type="date"
+              name="deadline"
+              defaultValue={deadlineToInput(job?.deadline)}
+              className={inputClass}
+            />
+          </Field>
+          )}
 
           <Field label="Vacancy" hint="Number of open positions">
             <input

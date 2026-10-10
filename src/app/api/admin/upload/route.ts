@@ -19,10 +19,19 @@ export async function POST(req: NextRequest) {
 
   const form = await req.formData();
   const file = form.get("file") as File | null;
-  const folder = (form.get("folder") as string) || "/cc-web/uploads";
+  const requestedFolder = (form.get("folder") as string) || "/cc-web/uploads";
+  // Only plain folder paths under /cc-web are accepted (no "..", no odd characters).
+  const folder = /^\/cc-web(\/[a-zA-Z0-9_-]+)*$/.test(requestedFolder)
+    ? requestedFolder
+    : "/cc-web/uploads";
 
   if (!file || !file.type.startsWith("image/")) {
     return NextResponse.json({ error: "No image file provided" }, { status: 400 });
+  }
+
+  // 10MB cap so a single request cannot exhaust memory in sharp.
+  if (file.size > 10 * 1024 * 1024) {
+    return NextResponse.json({ error: "Image must be under 10MB" }, { status: 400 });
   }
 
   const originalBuffer = Buffer.from(await file.arrayBuffer());

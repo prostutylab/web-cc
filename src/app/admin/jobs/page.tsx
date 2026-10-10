@@ -2,11 +2,15 @@
 import prisma from "@/lib/prisma";
 import Link from "next/link";
 import DeleteJobButton from "../components/DeleteJobButton";
+import { formatDate, getJobFlags } from "@/lib/jobs";
+import { getDbFeatures, withDeadlines } from "@/lib/optionalColumns";
 
 export default async function JobsPage() {
-  const jobs = await prisma.job.findMany({
-    orderBy: { Timestamp: "desc" },
-  });
+  const [rows, features] = await Promise.all([
+    prisma.job.findMany({ orderBy: { Timestamp: "desc" } }),
+    getDbFeatures(),
+  ]);
+  const jobs = await withDeadlines(rows);
 
   return (
     <div>
@@ -70,11 +74,25 @@ export default async function JobsPage() {
                   {job.description}
                 </p>
 
-                <div className="mt-3 flex gap-4 text-sm text-gray-500">
+                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-500">
                   {job.vacancy && <span>Vacancy: {job.vacancy}</span>}
-                  <span>
-                    Posted: {new Date(job.Timestamp).toLocaleDateString()}
-                  </span>
+                  <span>Posted: {formatDate(job.Timestamp)}</span>
+                  {features.jobDeadline && (
+                    <span>
+                      Deadline:{" "}
+                      {job.deadline ? formatDate(job.deadline) : "none set"}
+                    </span>
+                  )}
+                  {getJobFlags(job).closed && (
+                    <span className="rounded-full bg-red-100 px-3 py-0.5 font-medium text-red-800">
+                      Closed (hidden from the public list)
+                    </span>
+                  )}
+                  {getJobFlags(job).stale && (
+                    <span className="rounded-full bg-amber-100 px-3 py-0.5 font-medium text-amber-900">
+                      No deadline and older than 90 days: please check
+                    </span>
+                  )}
                 </div>
               </div>
             </div>

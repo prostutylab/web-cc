@@ -10,20 +10,26 @@ const cards = [
   {
     icon: Target,
     title: "Mission",
-    gradient: "from-[#1877f2] to-[#0b2630]",
+    gradient: "from-primary to-secondary",
     body: "To act as the placement centre for the students as well as the official liaison between the corporate entities and the students of Bangladesh University of Professionals.",
   },
   {
     icon: Eye,
     title: "Vision",
-    gradient: "from-[#0b2630] to-[#1877f2]",
-    body: "To play a major role in shaping up the careers of all the students of Bangladesh University Professionals and inspiring them to become the future leaders.",
+    gradient: "from-secondary to-primary",
+    body: "To play a major role in shaping the careers of all the students of Bangladesh University of Professionals and inspiring them to become the future leaders.",
   },
   {
     icon: Heart,
     title: "Our Values",
-    gradient: "from-gray-700 to-[#0b2630]",
-    values: ["Excellence", "Innovation", "Integrity", "Collaboration"],
+    gradient: "from-accent-strong to-secondary",
+    // One plain line for each value
+    values: [
+      { name: "Excellence", line: "We aim for a high standard in everything we organise." },
+      { name: "Innovation", line: "We try new ideas to make our events and services better." },
+      { name: "Integrity", line: "We are honest and open with students and partners." },
+      { name: "Collaboration", line: "We work together with students, companies and the university." },
+    ],
     colSpan: true,
   },
 ];
@@ -61,14 +67,14 @@ export default function AboutAnimatedSections() {
               )}
 
               {card.values && (
-                <div className="space-y-3">
+                <dl className="space-y-3">
                   {card.values.map((v) => (
-                    <div key={v} className="flex items-center space-x-3">
-                      <div className="w-2 h-2 bg-white rounded-full shrink-0" />
-                      <span className="text-white/90">{v}</span>
+                    <div key={v.name}>
+                      <dt className="font-semibold">{v.name}</dt>
+                      <dd className="text-sm text-white/90">{v.line}</dd>
                     </div>
                   ))}
-                </div>
+                </dl>
               )}
             </div>
           </motion.div>

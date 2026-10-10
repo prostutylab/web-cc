@@ -1,11 +1,20 @@
 import { type NextRequest, NextResponse } from "next/server";
-import prisma from "../../../lib/prisma";
+import prisma from "@/lib/prisma";
+import { isRateLimited } from "@/lib/rateLimit";
 
 export async function POST(request: NextRequest) {
   try {
+    // Stops people from guessing coupon codes in bulk.
+    if (isRateLimited(request, "validate-coupon", 10, 60 * 1000)) {
+      return NextResponse.json(
+        { error: "Too many attempts. Please wait a minute." },
+        { status: 429 }
+      );
+    }
+
     const { code } = await request.json();
 
-    if (!code || !code.trim()) {
+    if (typeof code !== "string" || !code.trim() || code.length > 50) {
       return NextResponse.json(
         { error: "Coupon code is required" },
         { status: 400 }

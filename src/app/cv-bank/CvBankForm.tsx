@@ -1,28 +1,9 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { cloneElement, isValidElement, useEffect, useId, useRef, useState } from "react";
 import { Upload, X, FileText, CheckCircle } from "lucide-react";
-
-const BUP_DEPARTMENTS = [
-  "Department of Business Administration - General",
-  "Department of Business Administration in Finance & Banking",
-  "Department of Business Administration in Accounting & Information Systems",
-  "Department of Business Administration in Management Studies",
-  "Department of Business Administration in Marketing",
-  "Department of Economics",
-  "Department of English",
-  "Department of Public Administration",
-  "Department of Sociology",
-  "Department of Development Studies",
-  "Department of Disaster Management & Resilience (DMR)",
-  "Department of Information and Communication Technology (ICT)",
-  "Department of Computer Science and Engineering (CSE)",
-  "Environmental Science",
-  "Department of International Relations (IR)",
-  "Department of Law",
-  "Department of Mass Communication & Journalism (MC&J)",
-  "Department of Peace, Conflict & Human Rights (PCHR)",
-];
+import { BUP_DEPARTMENTS } from "@/lib/departments";
+import Chip from "@/components/ui/Chip";
 
 const BATCH_OPTIONS = ["2026", "2025", "2024", "2023", "2022", "2021", "2020"];
 
@@ -74,10 +55,12 @@ interface FormErrors {
 const inputCls = (error?: string) =>
   [
     "w-full px-4 py-3 border rounded-xl text-gray-800 placeholder-gray-400 text-sm",
-    "focus:outline-none focus:ring-2 focus:ring-[#1877f2]/30 focus:border-[#1877f2] transition-colors bg-white",
+    "focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors bg-white",
     error ? "border-red-400 bg-red-50/30" : "border-gray-300",
   ].join(" ");
 
+// A form row: label, the control, a hint and an error. The label is tied to the
+// control (htmlFor / id), and an error is announced and linked to it.
 function Field({
   label,
   required,
@@ -91,15 +74,37 @@ function Field({
   hint?: string;
   children: React.ReactNode;
 }) {
+  const id = useId();
+  const messageId = `${id}-message`;
+  const control = isValidElement<Record<string, unknown>>(children)
+    ? cloneElement(children, {
+        id,
+        "aria-invalid": error ? true : undefined,
+        "aria-describedby": error || hint ? messageId : undefined,
+      })
+    : children;
   return (
     <div>
-      <label className="block text-sm font-semibold text-[#0b2630] mb-1.5">
+      <label htmlFor={id} className="block text-sm font-semibold text-secondary mb-1.5">
         {label}
-        {required && <span className="ml-0.5 text-red-500">*</span>}
+        {required && (
+          <span className="ml-0.5 text-error" aria-hidden="true">
+            *
+          </span>
+        )}
+        {required && <span className="sr-only"> (required)</span>}
       </label>
-      {children}
-      {hint && !error && <p className="text-xs text-gray-400 mt-1">{hint}</p>}
-      {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
+      {control}
+      {hint && !error && (
+        <p id={messageId} className="text-xs text-subtle mt-1">
+          {hint}
+        </p>
+      )}
+      {error && (
+        <p id={messageId} role="alert" className="text-xs text-error mt-1">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -107,10 +112,10 @@ function Field({
 function SectionHeader({ number, title }: { number: string; title: string }) {
   return (
     <div className="flex items-center gap-3 mb-6">
-      <div className="w-8 h-8 rounded-full bg-[#1877f2] text-white text-sm font-bold flex items-center justify-center shrink-0">
+      <div className="w-8 h-8 rounded-full bg-primary text-white text-sm font-bold flex items-center justify-center shrink-0">
         {number}
       </div>
-      <h3 className="text-lg font-bold text-[#0b2630]">{title}</h3>
+      <h3 className="text-lg font-bold text-secondary">{title}</h3>
     </div>
   );
 }
@@ -173,8 +178,8 @@ export default function CvBankForm() {
       setUploadError("Only PDF files are allowed.");
       return;
     }
-    if (file.size > 1 * 1024 * 1024) {
-      setUploadError("File must be smaller than 1MB.");
+    if (file.size > 3 * 1024 * 1024) {
+      setUploadError("File must be smaller than 3MB.");
       return;
     }
 
@@ -226,7 +231,7 @@ export default function CvBankForm() {
     if (!form.batch.trim()) errs.batch = "Batch / session is required.";
     if (careerInterests.length === 0)
       errs.careerInterests = "Select at least one career interest.";
-    if (!cvUrl) errs.cv = "Please upload your CV (PDF, max 1MB).";
+    if (!cvUrl) errs.cv = "Please upload your CV (PDF, max 3MB).";
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -272,7 +277,7 @@ export default function CvBankForm() {
         <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center">
           <CheckCircle size={40} className="text-green-600" />
         </div>
-        <h2 className="text-2xl font-bold text-[#0b2630]">CV Submitted!</h2>
+        <h2 className="text-2xl font-bold text-secondary">CV Submitted!</h2>
         <p className="text-gray-600 max-w-md leading-relaxed">
           Thank you! Your CV is now part of the BUP Career Club Talent Hub.
           Verified recruiters in our network will be able to discover your
@@ -406,51 +411,29 @@ export default function CvBankForm() {
 
         {/* Career Interests — scrollable checkbox listbox */}
         <div className="mb-6">
-          <label className="block text-sm font-semibold text-[#0b2630] mb-1.5">
-            Career Interests<span className="ml-0.5 text-red-500">*</span>
-            <span className="ml-2 text-xs font-normal text-gray-400">
+          <label className="block text-sm font-semibold text-secondary mb-1.5">
+            Career Interests<span className="ml-0.5 text-error" aria-hidden="true">*</span>
+            <span className="ml-2 text-xs font-normal text-subtle">
               Select all that apply
             </span>
           </label>
           <div
-            className={[
-              "border rounded-xl overflow-y-auto bg-white",
-              errors.careerInterests ? "border-red-400" : "border-gray-300",
-            ].join(" ")}
-            style={{ maxHeight: "180px" }}
+            role="group"
+            aria-label="Career interests"
+            className="flex flex-wrap gap-2"
           >
-            {CAREER_INTEREST_OPTIONS.map((interest, idx) => {
-              const active = careerInterests.includes(interest);
-              return (
-                <label
-                  key={interest}
-                  className={[
-                    "flex items-center gap-3 px-4 py-2.5 cursor-pointer select-none transition-colors text-sm",
-                    idx !== CAREER_INTEREST_OPTIONS.length - 1
-                      ? "border-b border-gray-100"
-                      : "",
-                    active ? "bg-blue-50" : "hover:bg-gray-50",
-                  ].join(" ")}
-                >
-                  <input
-                    type="checkbox"
-                    checked={active}
-                    onChange={() => toggleInterest(interest)}
-                    className="w-4 h-4 rounded accent-[#1877f2] shrink-0"
-                  />
-                  <span
-                    className={
-                      active ? "text-[#1877f2] font-medium" : "text-gray-700"
-                    }
-                  >
-                    {interest}
-                  </span>
-                </label>
-              );
-            })}
+            {CAREER_INTEREST_OPTIONS.map((interest) => (
+              <Chip
+                key={interest}
+                selected={careerInterests.includes(interest)}
+                onClick={() => toggleInterest(interest)}
+              >
+                {interest}
+              </Chip>
+            ))}
           </div>
           {errors.careerInterests && (
-            <p className="text-xs text-red-500 mt-1">
+            <p className="text-xs text-error mt-1">
               {errors.careerInterests}
             </p>
           )}
@@ -536,36 +519,36 @@ export default function CvBankForm() {
             }
             className={[
               "flex flex-col items-center justify-center gap-3 border-2 border-dashed cursor-pointer rounded-xl p-10",
-              "transition-colors hover:border-[#1877f2] hover:bg-blue-50/30",
+              "transition-colors hover:border-primary hover:bg-blue-50/30",
               errors.cv
                 ? "border-red-400 bg-red-50/30"
                 : "border-gray-300 bg-gray-50",
             ].join(" ")}
           >
-            <div className="w-14 h-14 rounded-full bg-[#1877f2]/10 flex items-center justify-center">
-              <Upload size={24} className="text-[#1877f2]" />
+            <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
+              <Upload size={24} className="text-primary" />
             </div>
             <div className="text-center">
-              <p className="font-semibold text-[#0b2630] text-sm">
+              <p className="font-semibold text-secondary text-sm">
                 Click to upload or drag &amp; drop
               </p>
-              <p className="text-gray-400 text-xs mt-1">PDF only · Max 1MB</p>
+              <p className="text-subtle text-xs mt-1">PDF only · Max 3MB</p>
             </div>
           </div>
         ) : (
           <div className="flex items-center gap-4 p-4 rounded-xl border border-gray-200 bg-gray-50">
-            <div className="w-12 h-12 rounded-full bg-[#1877f2]/10 flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
               {uploading ? (
-                <div className="w-5 h-5 rounded-full border-2 border-[#1877f2] border-t-transparent animate-spin" />
+                <div className="w-5 h-5 rounded-full border-2 border-primary border-t-transparent animate-spin" />
               ) : (
-                <FileText size={22} className="text-[#1877f2]" />
+                <FileText size={22} className="text-primary" />
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-[#0b2630] truncate">
+              <p className="text-sm font-semibold text-secondary truncate">
                 {cvFile.name}
               </p>
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-xs text-subtle mt-0.5">
                 {uploading
                   ? "Uploading…"
                   : cvUrl
@@ -584,7 +567,7 @@ export default function CvBankForm() {
                 }}
                 className="p-1.5 rounded-full hover:bg-gray-200 transition-colors"
               >
-                <X size={16} className="text-gray-400" />
+                <X size={16} className="text-subtle" />
               </button>
             )}
           </div>
@@ -599,7 +582,7 @@ export default function CvBankForm() {
         />
 
         {(errors.cv || uploadError) && (
-          <p className="text-xs text-red-500 mt-2">
+          <p className="text-xs text-error mt-2">
             {errors.cv || uploadError}
           </p>
         )}
@@ -615,11 +598,11 @@ export default function CvBankForm() {
         <button
           type="submit"
           disabled={submitting || uploading}
-          className="w-full py-4 bg-[#1877f2] hover:bg-[#1456c4] text-white font-bold text-lg rounded-xl transition-colors duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full py-4 bg-primary hover:bg-primary-hover text-white font-bold text-lg rounded-xl transition-colors duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {submitting ? "Submitting…" : "Submit"}
         </button>
-        <p className="text-center text-xs text-gray-400 mt-4">
+        <p className="text-center text-xs text-subtle mt-4">
           By submitting, you agree to have your CV shared with verified
           recruiters in the BUP Career Club network.
         </p>

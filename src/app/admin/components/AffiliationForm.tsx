@@ -12,6 +12,7 @@ interface AffiliationFormProps {
     logoUrl?: string;
     website?: string;
     category?: string;
+    tier?: string;
     tags?: string[];
     seoTitle?: string;
     seoDescription?: string;
@@ -19,6 +20,8 @@ interface AffiliationFormProps {
     content?: string;
   };
   submitLabel?: string;
+  // Only shown when the database has the partnership level column
+  showTier?: boolean;
 }
 
 function toSlug(name: string): string {
@@ -39,6 +42,7 @@ export default function AffiliationForm({
   action,
   defaultValues = {},
   submitLabel = "Save",
+  showTier = false,
 }: AffiliationFormProps) {
   const [isPending, startTransition] = useTransition();
   const [slugValue, setSlugValue] = useState(defaultValues.slug ?? "");
@@ -106,6 +110,21 @@ export default function AffiliationForm({
               className={inputClass}
             />
           </div>
+
+          {showTier && (
+          <div>
+            <label className={labelClass}>Partnership Level</label>
+            <select
+              name="tier"
+              defaultValue={defaultValues.tier || "partner"}
+              className={inputClass}
+            >
+              <option value="title">Title Sponsor</option>
+              <option value="signature">Signature Partner</option>
+              <option value="partner">Partner Organisation</option>
+            </select>
+          </div>
+          )}
 
           <div className="sm:col-span-2">
             <label className={labelClass}>Website URL</label>

@@ -1,17 +1,25 @@
 import Affiliation from "@/sections/home/affiliation";
-import EventsSection from "@/sections/home/events";
-import HeroSection from "@/sections/home/hero";
-import UpcomingEvent from "@/sections/home/upcomingEvent";
 import CvBankPromo from "@/sections/home/cvBankPromo";
+import EventsSection from "@/sections/home/events";
+import FeaturedEvent from "@/sections/home/featuredEvent";
+import HeroSection from "@/sections/home/hero";
+import Offers from "@/sections/home/offers";
+import PartnerCta from "@/sections/home/partnerCta";
+
+// Rebuilt at most every 5 minutes so the featured event status stays fresh. The
+// home page reads no database data.
+export const revalidate = 300;
 
 export default function Home() {
   return (
     <>
       <HeroSection />
+      <Offers />
+      <FeaturedEvent />
       <CvBankPromo />
-      <Affiliation />
-      {/* <UpcomingEvent /> */}
       <EventsSection />
+      <Affiliation />
+      <PartnerCta />
     </>
   );
 }

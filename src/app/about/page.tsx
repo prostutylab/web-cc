@@ -10,42 +10,19 @@ import {
   TrendingUp,
 } from "lucide-react";
 
+import Image from "next/image";
+import MemberPhoto from "@/components/MemberPhoto";
 import EventCard from "@/components/EventCard";
 import FadeIn from "@/components/FadeIn";
 import AboutAnimatedSections from "@/components/AboutAnimatedSections";
+import { EVENTS, getEvent } from "@/lib/events";
+import { getCurrentPresident } from "@/lib/members";
+import { CLUB_FOUNDED, formatFounded, yearsSince } from "@/lib/site";
 
-const events = [
-  {
-    title: "Career & Education Fest",
-    description: `This is the largest job fest of Bangladesh University Of Professionals`,
-    image:
-      "https://ik.imagekit.io/byifopar1n/utilities/career-fest.jpg?updatedAt=1749863601229",
-    href: "/events/career-fest",
-  },
-  {
-    title: "Career Edge",
-    description:
-      "Let's give you an edge in your career path. Put you ahead from the rest of the world.",
-    image:
-      "https://ik.imagekit.io/byifopar1n/utilities/careeredge.png?updatedAt=1749861413800",
-    href: "/events/career-edge",
-  },
-  {
-    title: "Board In",
-    description:
-      "Every successful career begins with a choice — a decision to take the first step...",
-    image:
-      "https://ik.imagekit.io/byifopar1n/utilities/boardin.png?updatedAt=1749780723468",
-    href: "/events/board-in",
-  },
-  {
-    title: "MIC- Make It Count",
-    description: `MIC – Make It Count is one of the country's most prestigious public speaking contests hosted by BUP Career Club`,
-    image:
-      "https://ik.imagekit.io/byifopar1n/utilities/mic.png?updatedAt=1749865132899",
-    href: "/events/mic",
-  },
-];
+const fest = getEvent("education-fest");
+const edge = getEvent("career-edge");
+const boardIn = getEvent("board-in");
+const mic = getEvent("mic");
 
 export const metadata = {
   title: "About Us",
@@ -53,11 +30,16 @@ export const metadata = {
     "Learn about BUP Career Club, our story, mission, vision, values, and signature events that empower future leaders.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  // The current President comes from the members table. If it cannot be read, or
+  // nobody has the exact designation "President", that block is simply hidden.
+  const president = await getCurrentPresident().catch(() => null);
+  const years = yearsSince(CLUB_FOUNDED);
+
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 bg-gradient-to-br from-[#1877f2] via-[#1877f2]/90 to-[#0b2630] text-white overflow-hidden">
+      <section className="relative py-24 lg:py-32 bg-gradient-to-br from-primary via-primary/90 to-secondary text-white overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn direction="down" duration={0.6}>
             <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-tight mb-6 text-white">
@@ -87,10 +69,10 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="text-center mb-16">
-              <h2 className="text-4xl sm:text-5xl font-bold text-[#0b2630] mb-6">
+              <h2 className="text-4xl sm:text-5xl font-bold text-secondary mb-6">
                 Our Story
               </h2>
-              <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full"></div>
+              <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
             </div>
           </FadeIn>
 
@@ -98,14 +80,14 @@ export default function AboutPage() {
             {/* Story Content */}
             <div className="space-y-6">
               <FadeIn direction="left" delay={0.05}>
-                <div className="bg-white rounded-xl p-8 shadow-lg border-l-4 border-[#1877f2]">
+                <div className="bg-white rounded-xl p-8 shadow-lg border-l-4 border-primary">
                   <div className="flex items-center mb-6">
-                    <div className="w-12 h-12 bg-[#1877f2]/10 rounded-full flex items-center justify-center mr-4">
-                      <Calendar className="w-6 h-6 text-[#1877f2]" />
+                    <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                      <Calendar className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-[#0b2630]">
-                        January 7, 2016
+                      <p className="text-2xl font-bold text-secondary">
+                        {formatFounded()}
                       </p>
                       <p className="text-gray-600">Foundation Date</p>
                     </div>
@@ -124,14 +106,14 @@ export default function AboutPage() {
               <FadeIn direction="left" delay={0.15}>
                 <div className="bg-white rounded-xl p-8 shadow-lg">
                   <div className="flex items-center mb-6">
-                    <div className="w-12 h-12 bg-[#0b2630]/10 rounded-full flex items-center justify-center mr-4">
-                      <Users className="w-6 h-6 text-[#0b2630]" />
+                    <div className="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mr-4">
+                      <Users className="w-6 h-6 text-secondary" />
                     </div>
                     <div>
-                      <p className="text-xl font-bold text-[#0b2630]">
+                      <p className="text-xl font-bold text-secondary">
                         Founded by
                       </p>
-                      <p className="text-[#1877f2] font-semibold">
+                      <p className="text-primary font-semibold">
                         Asif Ahmed Tonmoy
                       </p>
                     </div>
@@ -149,7 +131,7 @@ export default function AboutPage() {
             {/* Visual Elements */}
             <FadeIn direction="right" delay={0.1}>
               <div className="relative">
-                <div className="bg-gradient-to-br from-[#0b2630] to-[#1877f2] rounded-2xl p-8 text-white">
+                <div className="bg-gradient-to-br from-secondary to-primary rounded-2xl p-8 text-white">
                   <div className="text-center mb-8">
                     <h3 className="text-2xl font-bold mb-4">What We Do</h3>
                     <div className="w-16 h-1 bg-white/30 mx-auto rounded-full"></div>
@@ -200,14 +182,12 @@ export default function AboutPage() {
                   </div>
                 </div>
 
-                {/* Floating Stats */}
-                <div className="absolute -bottom-16 md:-bottom-6 -right-0 md:-right-6 bg-white rounded-xl p-6 shadow-xl border border-gray-100">
-                  <div className="text-center">
-                    <p className="text-3xl font-bold text-[#1877f2]">8+</p>
-                    <p className="text-gray-600 text-sm font-medium">
-                      Years of Excellence
-                    </p>
-                  </div>
+                {/* Years since founding, computed from the founding date */}
+                <div className="mt-4 flex items-center gap-4 rounded-xl border border-gray-100 bg-white p-5 shadow-md">
+                  <p className="text-4xl font-bold text-primary">{years}</p>
+                  <p className="text-sm font-medium text-gray-700">
+                    years since the club was founded on {formatFounded()}
+                  </p>
                 </div>
               </div>
             </FadeIn>
@@ -217,35 +197,83 @@ export default function AboutPage() {
           <FadeIn direction="up" delay={0.1}>
             <div className="mt-16">
               <div className="bg-white rounded-2xl p-8 lg:p-12 shadow-lg">
-                <p className="text-gray-700 leading-relaxed text-lg mb-8">
-                  BUP Career Club aims to serve as a key platform for
-                  strengthening the alliance between academia and industry. Acting
-                  as the primary point of contact with leading organizations, the
-                  club actively facilitates recruitment processes by placing
-                  graduates in structured assessment systems with prospective
-                  companies. In addition, it remains committed to preparing
-                  students with the skills and expertise essential to succeed in
-                  diverse professional settings.
+                <p className="text-gray-700 leading-relaxed text-lg mb-6">
+                  BUP Career Club connects the university with employers. It is
+                  the contact point between companies and BUP students, it helps
+                  run recruitment activities, and it prepares students with the
+                  skills they need for work.
                 </p>
                 <p className="text-gray-700 leading-relaxed text-lg">
-                  Every year, BUP Career Club organizes four signature events that
-                  define its legacy. BUP Career and Education Fest, its flagship
-                  event, brings together top companies for a three-day job fair
-                  and insightful seminars. MIC - Make It Count is a prestigious
-                  public speaking competition that attracts talented speakers from
-                  all over the country. BUP Career Edge offers intensive workshops
-                  designed to enhance the skill sets of undergraduate and graduate
-                  students. Lastly, Board-In serves as the club's annual
-                  recruitment event. Alongside these, the club regularly arranges
-                  seminars, webinars, and roadshows featuring renowned
-                  organizations and industry leaders to further enrich students'
-                  career journeys. Through these initiatives, BUP Career Club
-                  continues to shape pathways for students to step confidently
-                  into their professional lives.
+                  Every year the club runs four events: {fest.name}, a job fair
+                  with seminars; {mic.name}, a public speaking competition for
+                  students; {edge.name}, skill workshops for undergraduate and
+                  graduate students; and {boardIn.name}, the club&apos;s annual
+                  recruitment event. During the year it also holds seminars,
+                  webinars and roadshows with companies.
                 </p>
               </div>
             </div>
           </FadeIn>
+        </div>
+      </section>
+
+      {/* People and photos */}
+      <section className="bg-white py-16 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <figure className="overflow-hidden rounded-2xl border border-gray-100 shadow-lg">
+              <div className="relative aspect-[3/2] w-full">
+                <Image
+                  src="/homepage/cc-image.jpg"
+                  alt="A large group of students and guests at a BUP Career Club event"
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="p-4 text-sm text-gray-600">
+                Students and guests at a BUP Career Club event.
+              </figcaption>
+            </figure>
+
+            <div className="space-y-6">
+              <h2 className="text-3xl font-bold text-secondary sm:text-4xl">
+                The people behind the club
+              </h2>
+              <div className="rounded-xl border border-gray-100 bg-gray-50 p-6">
+                <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+                  Founder
+                </p>
+                <p className="mt-1 text-xl font-bold text-secondary">
+                  Asif Ahmed Tonmoy
+                </p>
+                <p className="mt-1 text-sm text-gray-600">
+                  Started BUP Career Club on {formatFounded()}.
+                </p>
+              </div>
+              {president && (
+                <div className="flex items-center gap-4 rounded-xl border border-gray-100 bg-gray-50 p-6">
+                  <div className="w-20 shrink-0 overflow-hidden rounded-lg">
+                    <MemberPhoto src={president.imageUrl} name={president.name} sizes="80px" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold uppercase tracking-wider text-primary">
+                      Current President
+                    </p>
+                    <p className="mt-1 text-xl font-bold text-secondary">
+                      {president.name}
+                    </p>
+                  </div>
+                </div>
+              )}
+              <Link
+                href="/members"
+                className="inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:underline"
+              >
+                See all members
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -254,10 +282,10 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="text-center mb-16">
-              <h2 className="text-4xl sm:text-5xl font-bold text-[#0b2630] mb-6">
+              <h2 className="text-4xl sm:text-5xl font-bold text-secondary mb-6">
                 Our Foundation
               </h2>
-              <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full"></div>
+              <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
             </div>
           </FadeIn>
 
@@ -271,10 +299,10 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up">
             <div className="text-center mb-16">
-              <h2 className="text-4xl sm:text-5xl font-bold text-[#0b2630] mb-6">
+              <h2 className="text-4xl sm:text-5xl font-bold text-secondary mb-6">
                 Our Signature Events
               </h2>
-              <div className="w-24 h-1 bg-[#1877f2] mx-auto rounded-full"></div>
+              <div className="w-24 h-1 bg-primary mx-auto rounded-full"></div>
               <p className="text-gray-600 mt-6 text-lg max-w-2xl mx-auto">
                 Driven by our vision of empowering future leaders, we host four
                 signature events each year, designed to shape student journeys
@@ -284,13 +312,13 @@ export default function AboutPage() {
           </FadeIn>
 
           <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-10">
-            {events.map((event, idx) => (
-              <FadeIn key={idx} direction="up" delay={idx * 0.1}>
+            {EVENTS.map((event, idx) => (
+              <FadeIn key={event.slug} direction="up" delay={idx * 0.1}>
                 <EventCard
                   src={event.image}
                   href={event.href}
                   description={event.description}
-                  title={event.title}
+                  title={event.name}
                 />
               </FadeIn>
             ))}
@@ -300,7 +328,7 @@ export default function AboutPage() {
 
       {/* Call to Action */}
       <FadeIn direction="up">
-        <section className="py-16 sm:py-20 bg-gradient-to-br from-[#0b2630] to-[#1877f2]">
+        <section className="py-16 sm:py-20 bg-gradient-to-br from-secondary to-primary">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">
               Join Our Journey
@@ -313,7 +341,7 @@ export default function AboutPage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/members"
-                className="bg-white text-[#1877f2] px-8 py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors duration-300"
+                className="bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:bg-gray-50 transition-colors duration-300"
               >
                 Meet Our Team
               </Link>

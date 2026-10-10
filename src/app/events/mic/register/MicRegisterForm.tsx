@@ -263,7 +263,7 @@ export default function MicRegisterForm() {
 
             <fieldset>
               <legend className="block text-sm font-medium text-heading mb-2">
-                Segment <span className="text-red-500">*</span>
+                Segment <span className="text-error">*</span>
               </legend>
               <div className="grid grid-cols-2 gap-3">
                 {SEGMENTS.map((s) => (
@@ -288,7 +288,7 @@ export default function MicRegisterForm() {
                 ))}
               </div>
               {errors.segment && (
-                <p className="text-red-500 text-sm mt-1">{errors.segment}</p>
+                <p className="text-error text-sm mt-1">{errors.segment}</p>
               )}
             </fieldset>
 
@@ -339,7 +339,7 @@ export default function MicRegisterForm() {
                         <div className="text-xl sm:text-2xl font-bold text-primary tabular-nums">
                           {String(c.value).padStart(2, "0")}
                         </div>
-                        <div className="text-[10px] uppercase text-muted">
+                        <div className="text-micro uppercase text-muted">
                           {c.label}
                         </div>
                       </div>
@@ -380,7 +380,7 @@ export default function MicRegisterForm() {
                 </button>
               </div>
               {couponError && (
-                <p className="text-xs text-red-500 mt-2 font-semibold">
+                <p className="text-xs text-error mt-2 font-semibold">
                   ✗ {couponError}
                 </p>
               )}
@@ -458,7 +458,7 @@ export default function MicRegisterForm() {
                 </span>
               </label>
               {confirmError && (
-                <p className="text-red-500 text-sm mt-1">{confirmError}</p>
+                <p className="text-error text-sm mt-1">{confirmError}</p>
               )}
             </div>
 

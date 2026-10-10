@@ -1,8 +1,19 @@
 "use server";
 
+import { requireAdmin } from "@/lib/adminAuth";
 import prisma from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { AFFILIATION_TIERS } from "@/lib/affiliations";
+import { setAffiliationTier } from "@/lib/optionalColumns";
+
+// Only the three real tiers are stored; anything else becomes a plain partner.
+function readTier(formData: FormData): string {
+  const value = formData.get("tier");
+  return typeof value === "string" && (AFFILIATION_TIERS as readonly string[]).includes(value)
+    ? value
+    : "partner";
+}
 
 function toSlug(name: string): string {
   return name
@@ -21,6 +32,7 @@ function parseTags(raw: string): string[] {
 }
 
 export async function createAffiliation(formData: FormData) {
+  await requireAdmin();
   const name = formData.get("name") as string;
   const slugRaw = (formData.get("slug") as string) || toSlug(name);
   const slug = toSlug(slugRaw);
@@ -32,7 +44,7 @@ export async function createAffiliation(formData: FormData) {
   });
   const sortOrder = (maxOrder._max.sortOrder ?? -1) + 1;
 
-  await prisma.affiliatedCompany.create({
+  const created = await prisma.affiliatedCompany.create({
     data: {
       name,
       slug,
@@ -47,6 +59,8 @@ export async function createAffiliation(formData: FormData) {
       sortOrder,
     },
   });
+  // Saved separately: the level lives in a column that may not exist
+  await setAffiliationTier(created.id, readTier(formData));
 
   revalidatePath("/admin/affiliations");
   revalidatePath("/affiliations");
@@ -54,6 +68,7 @@ export async function createAffiliation(formData: FormData) {
 }
 
 export async function updateAffiliation(id: string, formData: FormData) {
+  await requireAdmin();
   const name = formData.get("name") as string;
   const slugRaw = (formData.get("slug") as string) || toSlug(name);
   const slug = toSlug(slugRaw);
@@ -74,6 +89,7 @@ export async function updateAffiliation(id: string, formData: FormData) {
       seoDescription: (formData.get("seoDescription") as string) || null,
     },
   });
+  await setAffiliationTier(id, readTier(formData));
 
   revalidatePath("/admin/affiliations");
   revalidatePath(`/companies/${slug}`);
@@ -82,6 +98,7 @@ export async function updateAffiliation(id: string, formData: FormData) {
 }
 
 export async function deleteAffiliation(id: string) {
+  await requireAdmin();
   await prisma.affiliatedCompany.delete({ where: { id } });
   revalidatePath("/admin/affiliations");
   revalidatePath("/affiliations");
@@ -91,6 +108,7 @@ export async function moveAffiliation(
   id: string,
   direction: "up" | "down"
 ): Promise<void> {
+  await requireAdmin();
   const company = await prisma.affiliatedCompany.findUnique({
     where: { id },
     select: { id: true, sortOrder: true },
