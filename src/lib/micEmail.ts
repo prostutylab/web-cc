@@ -1,3 +1,4 @@
+import { resolve4 } from "node:dns/promises";
 import nodemailer from "nodemailer";
 import { MIC_FULL_NAME } from "@/lib/mic";
 
@@ -43,9 +44,26 @@ export async function sendMicConfirmationEmail(to: string): Promise<void> {
     throw new Error("Email is not set up: GMAIL_USER or GMAIL_APP_PASSWORD is missing.");
   }
 
+  // Connect to Gmail over IPv4 only. Left alone, nodemailer picks randomly
+  // between Gmail's IPv4 and IPv6 addresses, and on networks without IPv6
+  // routing the IPv6 pick fails with "connect ENETUNREACH 2404:6800:...".
+  // So we look the IPv4 address up ourselves and connect to it, keeping the
+  // real host name for the TLS certificate check.
+  const GMAIL_HOST = "smtp.gmail.com";
+  let host = GMAIL_HOST;
+  try {
+    const [ipv4] = await resolve4(GMAIL_HOST);
+    if (ipv4) host = ipv4;
+  } catch {
+    // DNS lookup failed: fall back to the plain host name
+  }
+
   const transporter = nodemailer.createTransport({
-    service: "gmail",
+    host,
+    port: 465,
+    secure: true,
     auth: { user, pass },
+    tls: { servername: GMAIL_HOST },
   });
 
   const { subject, text, html } = buildMicConfirmationEmail();
