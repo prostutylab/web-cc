@@ -190,7 +190,7 @@ export function getFeaturedEvent(now: Date = new Date()): {
   return finished ? { event: finished, status: "completed" } : null;
 }
 
-// Last day of the MIC early-bird price, e.g. "13 October 2026". Null once it
+// Last day of the MIC early-bird price, e.g. "14 October 2026". Null once it
 // has passed.
 export function getMicEarlyBirdLastDay(now: Date = new Date()): string | null {
   if (now >= MIC_EARLY_BIRD_ENDS_AT) return null;

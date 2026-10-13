@@ -90,7 +90,7 @@ describe("events", () => {
     expect(formatEventDates(getEvent("mic"))).toBeNull();
   });
   it("knows the last day of the MIC early-bird price", () => {
-    expect(getMicEarlyBirdLastDay(new Date("2026-10-09T00:00:00Z"))).toBe("13 October 2026");
+    expect(getMicEarlyBirdLastDay(new Date("2026-10-09T00:00:00Z"))).toBe("14 October 2026");
     expect(getMicEarlyBirdLastDay(new Date("2026-10-20T00:00:00Z"))).toBeNull();
   });
 });

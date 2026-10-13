@@ -1,0 +1,59 @@
+import nodemailer from "nodemailer";
+import { MIC_FULL_NAME } from "@/lib/mic";
+
+const EVENT_PAGE_URL = "https://www.facebook.com/share/1HeBpXwMSQ";
+
+export function buildMicConfirmationEmail() {
+  const eventName = `${MIC_FULL_NAME} 2026`;
+  const subject = `Registration Confirmed: ${eventName}`;
+
+  const text = `Dear Participant,
+
+This email is to confirm that you have been successfully registered for ${eventName}, the 4th edition of BUP Career Club’s flagship national public speaking competition.
+
+Thank you for registering for MIC 2026. Further updates regarding the competition will be communicated through our official channels. Please keep an eye on your email and the official event page for announcements.
+
+Event Page Link: ${EVENT_PAGE_URL}
+
+We look forward to having you on board for MIC 2026.
+
+Regards,
+BUP Career Club
+`;
+
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:#0f172a;max-width:600px">
+<p>Dear Participant,</p>
+<p>This email is to confirm that you have been successfully registered for <strong>${eventName}</strong>, the 4th edition of BUP Career Club’s flagship national public speaking competition.</p>
+<p>Thank you for registering for MIC 2026. Further updates regarding the competition will be communicated through our official channels. Please keep an eye on your email and the official event page for announcements.</p>
+<p>Event Page Link: <a href="${EVENT_PAGE_URL}">${EVENT_PAGE_URL}</a></p>
+<p>We look forward to having you on board for MIC 2026.</p>
+<p>Regards,<br>BUP Career Club</p>
+</div>`;
+
+  return { subject, text, html };
+}
+
+// Sends the confirmation through Gmail (needs GMAIL_USER, GMAIL_APP_PASSWORD and
+// optionally EMAIL_FROM in .env). Throws if the settings are missing or Gmail
+// refuses the message; callers decide what to do about it.
+export async function sendMicConfirmationEmail(to: string): Promise<void> {
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
+  if (!user || !pass) {
+    throw new Error("Email is not set up: GMAIL_USER or GMAIL_APP_PASSWORD is missing.");
+  }
+
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: { user, pass },
+  });
+
+  const { subject, text, html } = buildMicConfirmationEmail();
+  await transporter.sendMail({
+    from: process.env.EMAIL_FROM || `BUP Career Club <${user}>`,
+    to,
+    subject,
+    text,
+    html,
+  });
+}
