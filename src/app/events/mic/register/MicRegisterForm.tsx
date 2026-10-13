@@ -172,10 +172,10 @@ export default function MicRegisterForm() {
 
   return (
     <div>
-      <div className="mb-10 text-center">
-        <h1 className="text-2xl sm:text-4xl font-bold text-heading mb-2">
-          MIC Registration
-        </h1>
+      <div className="mb-5 text-center">
+        <h2 className="text-2xl sm:text-4xl font-bold text-heading mb-2">
+          Registration Form{" "}
+        </h2>
       </div>
 
       {/* Progress */}

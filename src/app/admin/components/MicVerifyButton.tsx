@@ -1,28 +1,37 @@
 "use client";
 
 import { useState } from "react";
-import { setMicVerified } from "../mic-registrations/actions";
+import { confirmMicRegistration } from "../mic-registrations/actions";
 
+// Confirming is final: once a registration is confirmed (and its email sent)
+// there is no button at all.
 export default function MicVerifyButton({
   id,
   verified,
+  email,
 }: {
   id: string;
   verified: boolean;
+  email: string;
 }) {
   const [isPending, setIsPending] = useState(false);
 
+  if (verified) return null;
+
   const handleClick = async () => {
-    const message = verified
-      ? "Mark this registration as pending again?"
-      : "Confirm this registration? Make sure the bKash transaction ID and amount match.";
+    const message = `Confirm this registration and email ${email}?\n\nThis cannot be undone. Make sure the bKash transaction ID and amount match.`;
     if (!confirm(message)) return;
 
     setIsPending(true);
     try {
-      await setMicVerified(id, !verified);
+      const result = await confirmMicRegistration(id);
+      if (result.emailError) {
+        alert(
+          `The email to ${email} could not be sent, so the registration was NOT confirmed:\n\n${result.emailError}\n\nFix the problem and click Confirm again.`
+        );
+      }
     } catch {
-      alert("Failed to update registration");
+      alert("Failed to confirm registration");
     } finally {
       setIsPending(false);
     }
@@ -32,13 +41,9 @@ export default function MicVerifyButton({
     <button
       onClick={handleClick}
       disabled={isPending}
-      className={`px-3 py-1 text-white rounded disabled:opacity-50 text-xs ${
-        verified
-          ? "bg-gray-500 hover:bg-gray-600"
-          : "bg-green-600 hover:bg-green-700"
-      }`}
+      className="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700 disabled:opacity-50 text-xs"
     >
-      {isPending ? "Saving..." : verified ? "Undo" : "Confirm"}
+      {isPending ? "Sending email..." : "Confirm"}
     </button>
   );
 }

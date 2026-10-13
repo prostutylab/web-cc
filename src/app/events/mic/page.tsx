@@ -1,13 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import {
-  Award,
-  MessageSquare,
-  Mic,
-  Target,
-  Trophy,
-  Users,
-} from "lucide-react";
+import { Award, Mic, Target, Trophy, Users } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
@@ -15,68 +7,34 @@ import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import {
+  MIC_ELIGIBILITY,
+  MIC_INTRO,
+  MIC_PRIZES,
+  MIC_REGISTRATION_DEADLINE,
+  MIC_ROUNDS,
+  MIC_TAGLINE,
+  MIC_THEME,
+  MIC_TOTAL_PRIZE_POOL,
+} from "@/content/mic";
+import {
   getEvent,
   getEventStatus,
   getMicEarlyBirdLastDay,
   getMicPriceNote,
 } from "@/lib/events";
+import { MIC_FULL_NAME } from "@/lib/mic";
 import { CONTACT } from "@/lib/site";
+import { AkgLogo, MicLogo } from "./MicLogos";
 
 const event = getEvent("mic");
 
 export const metadata: Metadata = {
-  title: `${event.name} ${event.edition}`,
-  description:
-    "Make It Count is a public speaking competition hosted by BUP Career Club. See the registration fee, the early-bird deadline and how the competition works.",
+  title: `${MIC_FULL_NAME} ${event.edition}`,
+  description: `${MIC_FULL_NAME} ${event.edition} is the 4th edition of BUP Career Club's national public speaking competition. Theme: ${MIC_THEME}. See the rounds, the BDT 240,000 prize pool and how to register.`,
 };
 
 // Registration state and price change with the date, so rebuild often.
 export const revalidate = 300;
-
-const offers = [
-  {
-    icon: Users,
-    title: "A competition for students",
-    text: "Students from colleges and universities compete in one public speaking competition.",
-    tone: "from-primary to-secondary",
-  },
-  {
-    icon: MessageSquare,
-    title: "A stage for your ideas",
-    text: "Share your ideas and give your opinion in front of an audience.",
-    tone: "from-orange-700 to-orange-800",
-  },
-  {
-    icon: Mic,
-    title: "Feedback on your speaking",
-    text: "Practise public speaking and get feedback on how to improve it.",
-    tone: "from-secondary to-primary",
-  },
-];
-
-const rounds = [
-  {
-    icon: MessageSquare,
-    round: "Round 1",
-    title: "Preliminary round",
-    text: "Initial screening where participants present their ideas and show their speaking skills. This round filters the most promising speakers.",
-    tone: "from-primary to-secondary",
-  },
-  {
-    icon: Users,
-    round: "Round 2",
-    title: "Semi-final",
-    text: "A harder round with more challenging topics and stricter evaluation. Participants face tougher competition and a more detailed assessment.",
-    tone: "from-orange-700 to-orange-800",
-  },
-  {
-    icon: Trophy,
-    round: "Round 3",
-    title: "Grand final",
-    text: "The best speakers compete for the championship title.",
-    tone: "from-secondary to-primary",
-  },
-];
 
 const reasons = [
   {
@@ -92,7 +50,7 @@ const reasons = [
   {
     icon: Award,
     title: "Be recognised",
-    text: "The best speaker is named champion.",
+    text: "The best speakers in each category take home the title and a prize.",
   },
   {
     icon: Target,
@@ -109,9 +67,9 @@ export default function MICPage() {
   return (
     <main>
       <PageHero
-        eyebrow={`MIC ${event.edition}`}
-        title="Make It Count"
-        description="A public speaking competition hosted by BUP Career Club."
+        eyebrow="Abul Khayer Group Presents"
+        title={`MIC - Make It Count ${event.edition}`}
+        description={MIC_TAGLINE}
       >
         {open && event.registerHref && (
           <Button href={event.registerHref} variant="light" size="lg">
@@ -130,13 +88,19 @@ export default function MICPage() {
       >
         <Container size="medium">
           <Card padding="lg">
-            <div className="flex flex-wrap items-center gap-3">
-              <Badge variant={open ? "success" : "neutral"}>
-                {open ? "Registration open" : "Registration closed"}
-              </Badge>
-              <h2 id="mic-registration-title" className="heading-2">
-                {event.name} {event.edition}
-              </h2>
+            <div className="flex flex-wrap items-center gap-6">
+              <div className="flex items-center gap-4">
+                <AkgLogo className="w-20 shrink-0 sm:w-28" />
+                <MicLogo className="w-24 shrink-0 sm:w-36" />
+              </div>
+              <div>
+                <Badge variant={open ? "success" : "neutral"}>
+                  {open ? "Registration open" : "Registration closed"}
+                </Badge>
+                <h2 id="mic-registration-title" className="heading-2 mt-2">
+                  {MIC_FULL_NAME} {event.edition}
+                </h2>
+              </div>
             </div>
 
             {open ? (
@@ -152,9 +116,11 @@ export default function MICPage() {
                   </div>
                   <div>
                     <dt className="text-sm font-semibold text-muted">
-                      Date and venue
+                      Registration deadline
                     </dt>
-                    <dd className="mt-1 text-heading">Not announced yet</dd>
+                    <dd className="mt-1 text-heading">
+                      {MIC_REGISTRATION_DEADLINE}
+                    </dd>
                   </div>
                 </dl>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -196,53 +162,133 @@ export default function MICPage() {
         aria-labelledby="mic-about-title"
         className="scroll-mt-24 bg-surface py-14 sm:py-20"
       >
-        <Container>
+        <Container size="medium">
           <SectionHeading title="About Make It Count" id="mic-about-title" />
-          <div className="mt-10 grid items-center gap-8 lg:grid-cols-2">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl shadow-md">
-              <Image
-                src={event.image}
-                alt="Make It Count poster"
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
+          <div className="mt-10 space-y-5 text-base leading-relaxed text-body sm:text-lg">
+            {MIC_INTRO.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            ))}
+          </div>
+          <p className="mt-8 text-center">
+            <Badge variant="neutral">Theme: {MIC_THEME}</Badge>
+          </p>
+        </Container>
+      </section>
+
+      {/* Event overview: rounds */}
+      <section
+        aria-labelledby="mic-format-title"
+        className="bg-surface-muted py-14 sm:py-20"
+      >
+        <Container>
+          <SectionHeading title="Event overview" id="mic-format-title" />
+          <ol className="mt-10 grid gap-8 md:grid-cols-3">
+            {MIC_ROUNDS.map(({ round, title, date, text }, index) => (
+              <li
+                key={round}
+                className="overflow-hidden rounded-xl bg-white shadow-lg"
+              >
+                <div
+                  className={`on-dark bg-gradient-to-br ${
+                    index === 1
+                      ? "from-orange-700 to-orange-800"
+                      : "from-primary to-secondary"
+                  } p-6 text-white`}
+                >
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <span className="text-xl font-bold">{round}</span>
+                    <span className="rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">
+                      {date}
+                    </span>
+                  </div>
+                  <h3 className="heading-4">{title}</h3>
+                </div>
+                <p className="p-6 leading-relaxed text-body">{text}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      {/* Prize pool */}
+      <section
+        aria-labelledby="mic-prizes-title"
+        className="bg-surface py-14 sm:py-20"
+      >
+        <Container size="medium">
+          <SectionHeading title="Prize pool" id="mic-prizes-title" />
+          <div className="on-dark mt-10 rounded-xl bg-gradient-to-br from-secondary to-primary p-8 text-center text-white">
+            <Trophy className="mx-auto mb-3 h-12 w-12" aria-hidden="true" />
+            <p className="text-sm font-semibold uppercase tracking-wide">
+              Total prize pool
+            </p>
+            <p className="heading-1 mt-1">{MIC_TOTAL_PRIZE_POOL}</p>
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            {MIC_PRIZES.map(({ category, rows }) => (
+              <Card key={category} padding="lg">
+                <h3 className="heading-3 mb-4">{category}</h3>
+                <table className="w-full text-left">
+                  <caption className="sr-only">{category} prizes</caption>
+                  <thead className="sr-only">
+                    <tr>
+                      <th scope="col">Place</th>
+                      <th scope="col">Prize</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {rows.map(({ place, amount }) => (
+                      <tr key={place}>
+                        <th scope="row" className="py-3 font-semibold text-heading">
+                          {place}
+                        </th>
+                        <td className="py-3 text-right font-semibold text-primary">
+                          {amount}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </Card>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Eligibility and fee */}
+      <section
+        aria-labelledby="mic-eligibility-title"
+        className="bg-surface-muted py-14 sm:py-20"
+      >
+        <Container size="medium">
+          <SectionHeading
+            title="Eligibility and registration"
+            id="mic-eligibility-title"
+          />
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
             <Card padding="lg">
-              <p className="text-base leading-relaxed text-body sm:text-lg">
-                Every great change in history began with someone brave enough to
-                speak up. MIC gives you a platform to make your voice count and
-                your ideas heard.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-body sm:text-lg">
-                It is a place to practise public speaking and get feedback on
-                it. Share your ideas, give your opinion and ask to be heard.
+              <h3 className="heading-4 mb-2">Eligibility</h3>
+              <p className="text-body">{MIC_ELIGIBILITY}</p>
+            </Card>
+            <Card padding="lg">
+              <h3 className="heading-4 mb-2">Registration fee</h3>
+              <ul className="space-y-1 text-body">
+                <li>Early bird registration: BDT 199</li>
+                <li>Regular registration: BDT 299</li>
+              </ul>
+              <p className="mt-3 text-sm font-semibold text-heading">
+                Registration deadline: {MIC_REGISTRATION_DEADLINE}
               </p>
             </Card>
           </div>
-
-          <h3 className="heading-2 mb-8 mt-16 text-center">What MIC offers</h3>
-          <ul className="grid gap-6 md:grid-cols-3">
-            {offers.map(({ icon: Icon, title, text, tone }) => (
-              <li
-                key={title}
-                className={`on-dark rounded-xl bg-gradient-to-br ${tone} p-8 text-center text-white`}
-              >
-                <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-white/20">
-                  <Icon className="h-7 w-7" aria-hidden="true" />
-                </div>
-                <h4 className="heading-4 mb-3">{title}</h4>
-                <p className="text-white/90">{text}</p>
-              </li>
-            ))}
-          </ul>
         </Container>
       </section>
 
       {/* MIC 2022 */}
       <section
         aria-labelledby="mic-2022-title"
-        className="bg-surface-muted py-14 sm:py-20"
+        className="bg-surface py-14 sm:py-20"
       >
         <Container size="medium">
           <div className="on-dark rounded-xl bg-gradient-to-br from-secondary to-primary p-8 text-center text-white lg:p-12">
@@ -260,37 +306,6 @@ export default function MICPage() {
               before.
             </p>
           </div>
-        </Container>
-      </section>
-
-      {/* Format */}
-      <section
-        aria-labelledby="mic-format-title"
-        className="bg-surface py-14 sm:py-20"
-      >
-        <Container>
-          <SectionHeading title="Competition format" id="mic-format-title" />
-          <ol className="mt-10 grid gap-8 md:grid-cols-3">
-            {rounds.map(({ icon: Icon, round, title, text, tone }) => (
-              <li
-                key={round}
-                className="overflow-hidden rounded-xl bg-white shadow-lg"
-              >
-                <div
-                  className={`on-dark bg-gradient-to-br ${tone} p-6 text-white`}
-                >
-                  <div className="mb-4 flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-white/20">
-                      <Icon className="h-6 w-6" aria-hidden="true" />
-                    </div>
-                    <span className="text-xl font-bold">{round}</span>
-                  </div>
-                  <h3 className="heading-4">{title}</h3>
-                </div>
-                <p className="p-6 leading-relaxed text-body">{text}</p>
-              </li>
-            ))}
-          </ol>
         </Container>
       </section>
 
@@ -329,7 +344,7 @@ export default function MICPage() {
             </h2>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-on-dark)]">
               {open
-                ? `Register for Make It Count ${event.edition}. ${priceNote}`
+                ? `Register for ${MIC_FULL_NAME} ${event.edition}. ${priceNote}`
                 : "Registration for this edition has closed. Email us to hear about the next one."}
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
