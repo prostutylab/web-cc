@@ -46,7 +46,14 @@ export default async function MicRegistrationDetailPage({
           </Link>
           <h1 className="a-title">MIC Registration Details</h1>
         </div>
-        <MicVerifyButton id={r.id} verified={r.verified} email={r.email} />
+        <MicVerifyButton
+          id={r.id}
+          verified={r.verified}
+          name={r.fullName}
+          email={r.email}
+          amount={r.amount}
+          transactionId={r.transactionId}
+        />
       </div>
 
       <div className="a-card p-6">

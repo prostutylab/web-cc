@@ -187,7 +187,14 @@ export default function MicRegistrationTable({
                   >
                     Details
                   </Link>
-                  <MicVerifyButton id={r.id} verified={r.verified} email={r.email} />
+                  <MicVerifyButton
+                    id={r.id}
+                    verified={r.verified}
+                    name={r.fullName}
+                    email={r.email}
+                    amount={r.amount}
+                    transactionId={r.transactionId}
+                  />
                 </td>
               </tr>
             ))}
