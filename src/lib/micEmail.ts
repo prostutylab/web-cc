@@ -34,10 +34,14 @@ BUP Career Club
   return { subject, text, html };
 }
 
-// Sends the confirmation through Gmail (needs GMAIL_USER, GMAIL_APP_PASSWORD and
-// optionally EMAIL_FROM in .env). Throws if the settings are missing or Gmail
-// refuses the message; callers decide what to do about it.
-export async function sendMicConfirmationEmail(to: string): Promise<void> {
+export type MailTransporter = ReturnType<typeof nodemailer.createTransport>;
+
+// Builds the Gmail connection (needs GMAIL_USER and GMAIL_APP_PASSWORD in .env).
+// Throws if the settings are missing. Pass { pool: true } to reuse one
+// connection for many emails (used by the bulk script).
+export async function createGmailTransporter(
+  options: { pool?: boolean } = {}
+): Promise<MailTransporter> {
   const user = process.env.GMAIL_USER;
   const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
   if (!user || !pass) {
@@ -58,17 +62,29 @@ export async function sendMicConfirmationEmail(to: string): Promise<void> {
     // DNS lookup failed: fall back to the plain host name
   }
 
-  const transporter = nodemailer.createTransport({
+  return nodemailer.createTransport({
     host,
     port: 465,
     secure: true,
     auth: { user, pass },
     tls: { servername: GMAIL_HOST },
+    ...(options.pool ? { pool: true, maxConnections: 1 } : {}),
   });
+}
+
+// Sends the confirmation through Gmail (optionally EMAIL_FROM in .env). Throws if
+// the settings are missing or Gmail refuses the message; callers decide what to
+// do about it. Pass a transporter to reuse a connection across many emails.
+export async function sendMicConfirmationEmail(
+  to: string,
+  transporter?: MailTransporter
+): Promise<void> {
+  const mailer = transporter ?? (await createGmailTransporter());
 
   const { subject, text, html } = buildMicConfirmationEmail();
-  await transporter.sendMail({
-    from: process.env.EMAIL_FROM || `BUP Career Club <${user}>`,
+  await mailer.sendMail({
+    from:
+      process.env.EMAIL_FROM || `BUP Career Club <${process.env.GMAIL_USER}>`,
     to,
     subject,
     text,
