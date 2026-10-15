@@ -121,6 +121,7 @@ export default function MicRegistrationTable({
               <th className={th}>Amount</th>
               <th className={th}>Coupon</th>
               <th className={th}>Transaction ID</th>
+              <th className={th}>Email</th>
               <th className={th}>Status</th>
               <th className={th}>Time</th>
               <th className={th}>Actions</th>
@@ -163,6 +164,9 @@ export default function MicRegistrationTable({
                 </td>
                 <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm font-mono text-gray-700">
                   {r.transactionId}
+                </td>
+                <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap text-sm text-gray-700">
+                  {r.email}
                 </td>
                 <td className="px-3 py-3.5 sm:px-5 whitespace-nowrap">
                   <span

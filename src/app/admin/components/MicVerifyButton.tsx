@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AlertTriangle, Loader2, MailCheck } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Loader2 } from "lucide-react";
 import { confirmMicRegistration } from "../mic-registrations/actions";
 
-type Phase = "confirm" | "sending" | "error";
+type Phase = "confirm" | "saving" | "error";
 
-// Confirming is final: once a registration is confirmed (and its email sent)
-// there is no button at all. The popup replaces the browser's confirm()/alert().
+// Confirming is final: once a registration is confirmed there is no button at
+// all. The popup replaces the browser's confirm()/alert().
 export default function MicVerifyButton({
   id,
   verified,
@@ -26,19 +26,18 @@ export default function MicVerifyButton({
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [phase, setPhase] = useState<Phase>("confirm");
-  const [errorMessage, setErrorMessage] = useState("");
   // The popup is rendered under <body> (not inside the table cell, whose
   // whitespace-nowrap and spacing styles would otherwise leak into it), so it
   // can only be created once we are in the browser.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  // Escape must not close the popup while the email is being sent.
+  // Escape must not close the popup while the change is being saved.
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     const onCancel = (e: Event) => {
-      if (phase === "sending") e.preventDefault();
+      if (phase === "saving") e.preventDefault();
     };
     dialog.addEventListener("cancel", onCancel);
     return () => dialog.removeEventListener("cancel", onCancel);
@@ -48,27 +47,19 @@ export default function MicVerifyButton({
 
   const open = () => {
     setPhase("confirm");
-    setErrorMessage("");
     dialogRef.current?.showModal();
   };
   const close = () => {
-    if (phase !== "sending") dialogRef.current?.close();
+    if (phase !== "saving") dialogRef.current?.close();
   };
 
   const handleConfirm = async () => {
-    setPhase("sending");
+    setPhase("saving");
     try {
-      const result = await confirmMicRegistration(id);
-      if (result.emailError) {
-        setErrorMessage(result.emailError);
-        setPhase("error");
-      }
+      await confirmMicRegistration(id);
       // On success the page refreshes, the row turns confirmed and this
       // component (and its popup) goes away.
     } catch {
-      setErrorMessage(
-        "Something went wrong while confirming. Please try again.",
-      );
       setPhase("error");
     }
   };
@@ -99,13 +90,13 @@ export default function MicVerifyButton({
                 </div>
               ) : (
                 <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-green-600">
-                  {phase === "sending" ? (
+                  {phase === "saving" ? (
                     <Loader2
                       className="h-7 w-7 animate-spin"
                       aria-hidden="true"
                     />
                   ) : (
-                    <MailCheck className="h-7 w-7" aria-hidden="true" />
+                    <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                   )}
                 </div>
               )}
@@ -115,29 +106,22 @@ export default function MicVerifyButton({
                 className="text-center text-xl font-bold text-gray-900"
               >
                 {phase === "error"
-                  ? "Registration not confirmed"
-                  : phase === "sending"
-                    ? "Sending confirmation..."
+                  ? "Could not confirm"
+                  : phase === "saving"
+                    ? "Confirming..."
                     : "Confirm registration?"}
               </h2>
 
               {phase === "error" ? (
-                <>
-                  <p className="mt-3 text-center text-sm text-gray-600">
-                    The email to <strong>{email}</strong> could not be sent, so
-                    the registration was <strong>not</strong> confirmed. Fix the
-                    problem and try again.
-                  </p>
-                  <p className="mt-4 break-words rounded-lg bg-red-50 p-3 text-xs text-red-800">
-                    {errorMessage}
-                  </p>
-                </>
+                <p className="mt-3 text-center text-sm text-gray-600">
+                  Something went wrong, so the registration was{" "}
+                  <strong>not</strong> confirmed. Please try again.
+                </p>
               ) : (
                 <>
                   <p className="mt-3 text-center text-sm text-gray-600">
-                    {phase === "sending"
-                      ? "Please wait while the confirmation email is sent."
-                      : "Check the payment details below. Confirming emails the participant and cannot be undone."}
+                    Check the payment details below. Confirming cannot be
+                    undone.
                   </p>
                   <dl className="mt-5 divide-y divide-gray-100 rounded-xl border border-gray-200 text-sm">
                     <div className="flex justify-between gap-4 px-4 py-2.5">
@@ -171,26 +155,26 @@ export default function MicVerifyButton({
               <div className="mt-6 flex gap-3">
                 <button
                   onClick={close}
-                  disabled={phase === "sending"}
+                  disabled={phase === "saving"}
                   className="flex-1 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50"
                 >
                   {phase === "error" ? "Close" : "Cancel"}
                 </button>
                 <button
                   onClick={handleConfirm}
-                  disabled={phase === "sending"}
+                  disabled={phase === "saving"}
                   className="flex-1 rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-60"
                 >
-                  {phase === "sending"
-                    ? "Sending..."
+                  {phase === "saving"
+                    ? "Saving..."
                     : phase === "error"
                       ? "Try again"
-                      : "Confirm & send email"}
+                      : "Confirm"}
                 </button>
               </div>
             </div>
           </dialog>,
-          document.body,
+          document.body
         )}
     </>
   );
