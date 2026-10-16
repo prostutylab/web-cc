@@ -42,8 +42,8 @@ export const SECONDARY_ACTION = { href: "/jobs", text: "Job Portal" } as const;
 export const CONTACT = {
   email: "bupcareerclub@gmail.com",
   phones: [
-    { label: "+880 1756-972117", href: "tel:+8801756972117" },
-    { label: "+880 1713-095147", href: "tel:+8801713095147" },
+    { label: "+880 1797-168941", href: "tel:+8801797168941" },
+    { label: "+880 1765-000987", href: "tel:+8801765000987" },
   ],
   addressLines: [
     "Bangladesh University of Professionals",
