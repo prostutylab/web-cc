@@ -8,6 +8,7 @@ import PageHero from "@/components/ui/PageHero";
 import SectionHeading from "@/components/ui/SectionHeading";
 import {
   MIC_ELIGIBILITY,
+  MIC_EVENT_PAGE_URL,
   MIC_INTRO,
   MIC_PRIZES,
   MIC_REGISTRATION_DEADLINE,
@@ -139,12 +140,13 @@ export default function MICPage() {
             ) : (
               <>
                 <p className="mt-4 text-body">
-                  Registration for this edition has closed. The next edition has
-                  not been announced yet. Email us to hear about it first.
+                  Registration for MIC {event.edition} has closed. Follow BUP
+                  Career Club&apos;s official page for competition updates.
                 </p>
-                <div className="mt-6">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                  <Button href={MIC_EVENT_PAGE_URL}>Official event page</Button>
                   <Button
-                    href={`mailto:${CONTACT.email}?subject=Updates%20about%20the%20next%20MIC`}
+                    href={`mailto:${CONTACT.email}?subject=Question%20about%20MIC`}
                     variant="outline"
                   >
                     Email us
@@ -345,7 +347,7 @@ export default function MICPage() {
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-[var(--text-on-dark)]">
               {open
                 ? `Register for ${MIC_FULL_NAME} ${event.edition}. ${priceNote}`
-                : "Registration for this edition has closed. Email us to hear about the next one."}
+                : `Registration for MIC ${event.edition} has closed. Follow BUP Career Club's official page for competition updates.`}
             </p>
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
               {open && event.registerHref ? (
@@ -353,12 +355,8 @@ export default function MICPage() {
                   Register now
                 </Button>
               ) : (
-                <Button
-                  href={`mailto:${CONTACT.email}?subject=Updates%20about%20the%20next%20MIC`}
-                  variant="light"
-                  size="lg"
-                >
-                  Email us
+                <Button href={MIC_EVENT_PAGE_URL} variant="light" size="lg">
+                  Official event page
                 </Button>
               )}
               <Button href="/events" variant="outline-light" size="lg">

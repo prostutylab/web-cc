@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   MIC_ELIGIBILITY,
+  MIC_EVENT_PAGE_URL,
   MIC_IMAGES,
   MIC_REGISTRATION_DEADLINE,
   MIC_TAGLINE,
   MIC_THEME,
 } from "@/content/mic";
-import { MIC_FULL_NAME } from "@/lib/mic";
+import { isMicRegistrationOpen, MIC_FULL_NAME } from "@/lib/mic";
 import { AkgLogo, MicLogo } from "../MicLogos";
 import MicDetailsButton from "./MicDetailsButton";
 import MicRegisterForm from "./MicRegisterForm";
@@ -15,6 +17,10 @@ export const metadata: Metadata = {
   title: "MIC Registration",
   description: `Register for ${MIC_FULL_NAME} 2026, a national public speaking competition.`,
 };
+
+// Whether registration is open depends on the current time, so this page is
+// built for every visit instead of once.
+export const dynamic = "force-dynamic";
 
 const infoImages = [
   {
@@ -82,7 +88,41 @@ export default function MicRegisterPage() {
         </header>
 
         <div className="mt-6">
-          <MicRegisterForm />
+          {isMicRegistrationOpen() ? (
+            <MicRegisterForm />
+          ) : (
+            <section
+              aria-labelledby="mic-closed-title"
+              className="rounded-xl border border-red-200 bg-red-50 p-6 text-center sm:p-8"
+            >
+              <h2
+                id="mic-closed-title"
+                className="text-2xl font-bold text-red-800"
+              >
+                Registration Closed
+              </h2>
+              <p className="mx-auto mt-3 max-w-md text-red-900">
+                Registration for MIC 2026 has closed. Follow BUP Career
+                Club&apos;s official page for competition updates.
+              </p>
+              <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+                <a
+                  href={MIC_EVENT_PAGE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-semibold text-white hover:opacity-90"
+                >
+                  Official event page
+                </a>
+                <Link
+                  href="/events/mic"
+                  className="inline-flex items-center justify-center rounded-lg border-2 border-primary px-6 py-3 font-semibold text-primary hover:bg-primary hover:text-white"
+                >
+                  About MIC
+                </Link>
+              </div>
+            </section>
+          )}
         </div>
       </div>
     </div>
