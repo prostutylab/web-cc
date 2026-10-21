@@ -1,6 +1,7 @@
 import {
   MIC_EARLY_BIRD_ENDS_AT,
   MIC_EARLY_BIRD_PRICE,
+  MIC_REGISTRATION_CLOSES_AT,
   MIC_REGULAR_PRICE,
 } from "@/lib/mic";
 
@@ -36,6 +37,9 @@ export interface ClubEvent {
   endDate?: string;
   // Only for events without start/end dates that have a registration page.
   registrationOpen?: boolean;
+  // When set, registration counts as closed from this ISO moment on, even if
+  // registrationOpen is true.
+  registrationClosesAt?: string;
   registerHref?: string;
 }
 
@@ -80,9 +84,10 @@ export const EVENTS: ClubEvent[] = [
     image:
       "https://ik.imagekit.io/byifopar1n/utilities/mic.png?updatedAt=1749865132899",
     href: "/events/mic",
-    // The MIC 2026 registration form is live. There is no event date in the
-    // code yet, so no date is shown.
+    // The MIC 2026 registration form is live until the deadline below. There is
+    // no event date in the code yet, so no date is shown.
     registrationOpen: true,
+    registrationClosesAt: MIC_REGISTRATION_CLOSES_AT.toISOString(),
   },
 ];
 
@@ -95,7 +100,12 @@ export function getEventStatus(
     if (now <= new Date(event.endDate)) return "ongoing";
     return "completed";
   }
-  if (event.registrationOpen === true) return "registration-open";
+  if (event.registrationOpen === true) {
+    if (event.registrationClosesAt && now >= new Date(event.registrationClosesAt)) {
+      return "registration-closed";
+    }
+    return "registration-open";
+  }
   if (event.registrationOpen === false) return "registration-closed";
   return null;
 }

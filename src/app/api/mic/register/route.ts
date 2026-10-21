@@ -1,10 +1,24 @@
 import { type NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
-import { applyCouponToPrice, BD_PHONE_REGEX, getMicBasePrice } from "@/lib/mic";
+import {
+  applyCouponToPrice,
+  BD_PHONE_REGEX,
+  getMicBasePrice,
+  isMicRegistrationOpen,
+} from "@/lib/mic";
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
 export async function POST(request: NextRequest) {
+  // Checked first: a form left open in a browser must not get through after
+  // the deadline.
+  if (!isMicRegistrationOpen()) {
+    return NextResponse.json(
+      { error: "Registration for MIC has closed." },
+      { status: 403 }
+    );
+  }
+
   try {
     const body = await request.json();
 

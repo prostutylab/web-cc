@@ -20,6 +20,9 @@ export const MIC_IMAGES = {
 
 export const MIC_REGISTRATION_DEADLINE = "21 October 2026";
 
+// Where updates are posted (also linked from the confirmation email)
+export const MIC_EVENT_PAGE_URL = "https://www.facebook.com/share/1HeBpXwMSQ";
+
 export const MIC_TAGLINE =
   "In a country where voices have shaped history, what will yours stand for?";
 

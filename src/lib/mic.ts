@@ -13,6 +13,15 @@ export const MIC_EARLY_BIRD_PRICE = 199;
 // comparison is `<`.
 export const MIC_EARLY_BIRD_ENDS_AT = new Date("2026-10-15T00:00:00+06:00");
 
+// Registration closes after 21 Oct 2026, 11:59 PM Bangladesh time (UTC+6).
+// Stored as the first instant after that, so the check is `now < CLOSES_AT`.
+// The form page, the registration API and the event status all use this.
+export const MIC_REGISTRATION_CLOSES_AT = new Date("2026-10-22T00:00:00+06:00");
+
+export function isMicRegistrationOpen(now: Date = new Date()): boolean {
+  return now < MIC_REGISTRATION_CLOSES_AT;
+}
+
 export const MIC_BKASH_NUMBERS = ["01886016959", "01531341624"] as const;
 
 export function getMicBasePrice(now: Date = new Date()): number {

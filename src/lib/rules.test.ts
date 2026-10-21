@@ -21,7 +21,11 @@ import {
 import { yearsSince } from "@/lib/site";
 import { buildStorageName, detectCvKind } from "@/lib/uploads";
 import { isRateLimited } from "@/lib/rateLimit";
-import { applyCouponToPrice, BD_PHONE_REGEX } from "@/lib/mic";
+import {
+  applyCouponToPrice,
+  BD_PHONE_REGEX,
+  isMicRegistrationOpen,
+} from "@/lib/mic";
 
 // members.ts imports the database client; these tests never touch a database.
 vi.mock("@/lib/prisma", () => ({ default: {} }));
@@ -88,6 +92,21 @@ describe("events", () => {
   it("writes a date range from the dates", () => {
     expect(formatEventDates(getEvent("education-fest"))).toBe("17 to 21 May 2026");
     expect(formatEventDates(getEvent("mic"))).toBeNull();
+  });
+  it("closes MIC registration right after 11:59 PM on 21 October (Bangladesh time)", () => {
+    // 23:59:59 in Dhaka is 17:59:59 UTC
+    expect(isMicRegistrationOpen(new Date("2026-10-21T17:59:59Z"))).toBe(true);
+    expect(isMicRegistrationOpen(new Date("2026-10-21T18:00:00Z"))).toBe(false);
+    const mic = getEvent("mic");
+    expect(getEventStatus(mic, new Date("2026-10-09T00:00:00Z"))).toBe("registration-open");
+    // 00:20 AM on 22 October in Dhaka
+    expect(getEventStatus(mic, new Date("2026-10-21T18:20:00Z"))).toBe("registration-closed");
+  });
+  it("moves MIC to the past list and features the finished fest once registration closed", () => {
+    const after = new Date("2026-10-21T18:20:00Z");
+    expect(groupEvents(after).past.map((e) => e.slug)).toContain("mic");
+    expect(groupEvents(after).upcoming.map((e) => e.slug)).not.toContain("mic");
+    expect(getFeaturedEvent(after)?.event.slug).toBe("education-fest");
   });
   it("knows the last day of the MIC early-bird price", () => {
     expect(getMicEarlyBirdLastDay(new Date("2026-10-09T00:00:00Z"))).toBe("14 October 2026");
