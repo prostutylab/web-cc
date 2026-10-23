@@ -38,7 +38,7 @@ export function AkgLogo({ className }: { className?: string }) {
   return (
     <CroppedLogo
       logo={MIC_IMAGES.akgLogo}
-      alt="Abul Khayer Group logo"
+      alt="Abul Khair Group logo"
       className={className}
     />
   );

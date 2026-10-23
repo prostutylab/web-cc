@@ -8,7 +8,7 @@ describe("MIC confirmation email", () => {
     for (const body of [text, html]) {
       expect(body).toContain("Dear Participant,");
       expect(body).toContain(
-        "Abul Khayer Group Presents MIC - Make It Count 2026"
+        "Abul Khair Group Presents MIC - Make It Count 2026"
       );
       expect(body).toContain("https://www.facebook.com/share/1HeBpXwMSQ");
       expect(body).toContain("BUP Career Club");
