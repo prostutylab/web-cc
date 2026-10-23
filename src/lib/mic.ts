@@ -3,7 +3,7 @@
 
 // The event's full name. Use this wherever MIC is named on its own pages and
 // in the confirmation email; the sponsor is part of the name.
-export const MIC_FULL_NAME = "Abul Khayer Group Presents MIC - Make It Count";
+export const MIC_FULL_NAME = "Abul Khair Group Presents MIC - Make It Count";
 
 export const MIC_REGULAR_PRICE = 299;
 export const MIC_EARLY_BIRD_PRICE = 199;

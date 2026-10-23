@@ -68,7 +68,7 @@ export default function MICPage() {
   return (
     <main>
       <PageHero
-        eyebrow="Abul Khayer Group Presents"
+        eyebrow="Abul Khair Group Presents"
         title={`MIC - Make It Count ${event.edition}`}
         description={MIC_TAGLINE}
       >
