@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { SITE_NAME } from "@/lib/site";
 
@@ -64,7 +66,17 @@ function Line({ text }: { text: string }) {
   );
 }
 
-export default function HeroSection() {
+// An event whose registration is open, shown as a link above the headline.
+export interface HeroAnnouncement {
+  title: string;
+  href: string;
+}
+
+export default function HeroSection({
+  announcement,
+}: {
+  announcement?: HeroAnnouncement | null;
+}) {
   return (
     <section className="on-dark relative overflow-hidden bg-secondary-light text-white">
       {/* Background photo, darkened so text on top is always readable */}
@@ -84,6 +96,34 @@ export default function HeroSection() {
           above the fold. From lg up it fills most of the screen. */}
       <div className="relative z-10 flex items-center justify-center px-4 pb-24 pt-28 text-center sm:px-8 sm:pb-28 sm:pt-32 lg:min-h-[min(46rem,100svh)] lg:pb-40 lg:pt-36">
         <div className="mx-auto flex w-full max-w-5xl flex-col items-center">
+          {announcement && (
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease: EASE }}
+              className="mb-4 sm:mb-5"
+            >
+              <Link
+                href={announcement.href}
+                className="group inline-flex min-h-11 max-w-full items-center gap-2 rounded-full border border-primary-light/50 bg-primary/90 py-1.5 pl-2 pr-4 text-sm font-semibold text-white shadow-[var(--shadow-primary)] transition-colors duration-[var(--transition-fast)] hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-micro font-bold uppercase tracking-wider text-primary">
+                  <span
+                    aria-hidden="true"
+                    className="h-[6px] w-[6px] rounded-full bg-success motion-safe:animate-pulse"
+                  />
+                  Registration open
+                </span>
+                <span className="truncate">{announcement.title}</span>
+                <span className="hidden shrink-0 sm:inline">· Register now</span>
+                <ArrowRight
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+            </motion.div>
+          )}
+
           <motion.p
             className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-micro font-semibold uppercase tracking-widest text-white sm:mb-6"
             initial={{ opacity: 0, y: -12 }}

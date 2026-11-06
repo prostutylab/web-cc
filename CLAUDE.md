@@ -261,6 +261,13 @@ Defined in globals.css. Use these in components:
 - One-off data scripts are in `scripts/jobs/` (see its README). They are dry runs unless `--apply --confirm-host=<host>` is passed.
 - To test against a database that is not production, set `DATABASE_URL` for that shell only (a throwaway Postgres or PGlite). Never point tests at the live database.
 
+### Board-In: Express 2026 (`/events/board-in/register`)
+- Three platforms: Ticket (basics), Route (32 shuffled swipe cards, then a cluster suggestion and the preferred-cluster choice), Baggage (PDF CV under 1 MB, skills, links, a fact, the word EXPRESS). Ends with a boarding pass and a confirmation email (`src/lib/boardInExpressEmail.ts`, sent with `after()`; `emailSentAt` records success).
+- Card text, clusters, departments, skills and the open/closed flag live in `src/content/boardInExpress.ts` (browser-safe, NO points). Points and scoring live ONLY in `src/lib/boardInExpressScoring.ts`; never import it (except `import type`) from a client component. A test checks this. Applicants never see scores: the suggest API returns cluster names only.
+- Data is in the `BoardInExpressRegistration` table (created with `prisma/sql/2026-11-boardin-express.sql`). Admin: `/admin/boardin-express` (scores per cluster, zones, sort, CSV) and `/admin/boardin-express/[id]` (every swipe with its points). The old 2025 Board-In form/table stay as they are.
+- Gmail sending is shared in `src/lib/mailer.ts`.
+- The Board-In entry in `src/lib/events.ts` uses `BOARDIN_EXPRESS_REGISTRATION_OPEN`, so while it is `true` Board-In is the featured home event and the hero shows a "Registration open · Register now" link. Set it to `false` to close the form and remove both.
+
 ### Members, alumni, affiliations (Phase 7)
 - `/members`, `/alumni` and `/affiliations` are server components: the people and companies are in the HTML. Tabs, batches, categories, search and page numbers are in the URL (`?panel=`, `?batch=`, `?category=`, `?q=`, `?page=`) and are plain links or GET forms.
 - Queries and sorting live in `src/lib/members.ts` (`getCurrentMembers`, `getAlumni`, `getAlumniBatches`, `getCurrentPresident`, `paginate`, and the designation/panel priority helpers). The API routes and the pages both use them. Never duplicate the sorting. This file imports Prisma, so never import it from a client component.

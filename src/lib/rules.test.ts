@@ -79,15 +79,18 @@ describe("events", () => {
     expect(getEventStatus(fest, new Date("2026-10-09T00:00:00Z"))).toBe("completed");
   });
   it("gives no status to an event with no data, and never guesses", () => {
-    expect(getEventStatus(getEvent("board-in"))).toBeNull();
+    expect(
+      getEventStatus({ slug: "x", name: "X", description: "", image: "", href: "/" })
+    ).toBeNull();
     const { upcoming, past, other } = groupEvents(new Date("2026-10-09T00:00:00Z"));
-    expect(upcoming.map((e) => e.slug)).toEqual(["mic"]);
+    expect(upcoming.map((e) => e.slug)).toEqual(["board-in", "mic"]);
     expect(past.map((e) => e.slug).sort()).toEqual(["career-edge", "education-fest"]);
-    expect(other.map((e) => e.slug)).toEqual(["board-in"]);
+    expect(other).toEqual([]);
     expect(upcoming.length + past.length + other.length).toBe(EVENTS.length);
   });
   it("features the open event, else the latest finished one", () => {
-    expect(getFeaturedEvent(new Date("2026-10-09T00:00:00Z"))?.event.slug).toBe("mic");
+    expect(getEventStatus(getEvent("board-in"))).toBe("registration-open");
+    expect(getFeaturedEvent(new Date("2026-11-06T00:00:00Z"))?.event.slug).toBe("board-in");
   });
   it("writes a date range from the dates", () => {
     expect(formatEventDates(getEvent("education-fest"))).toBe("17 to 21 May 2026");
@@ -102,11 +105,11 @@ describe("events", () => {
     // 00:20 AM on 22 October in Dhaka
     expect(getEventStatus(mic, new Date("2026-10-21T18:20:00Z"))).toBe("registration-closed");
   });
-  it("moves MIC to the past list and features the finished fest once registration closed", () => {
+  it("moves MIC to the past list once registration closed", () => {
     const after = new Date("2026-10-21T18:20:00Z");
     expect(groupEvents(after).past.map((e) => e.slug)).toContain("mic");
     expect(groupEvents(after).upcoming.map((e) => e.slug)).not.toContain("mic");
-    expect(getFeaturedEvent(after)?.event.slug).toBe("education-fest");
+    expect(getFeaturedEvent(after)?.event.slug).not.toBe("mic");
   });
   it("knows the last day of the MIC early-bird price", () => {
     expect(getMicEarlyBirdLastDay(new Date("2026-10-09T00:00:00Z"))).toBe("14 October 2026");

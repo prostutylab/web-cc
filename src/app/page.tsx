@@ -1,3 +1,4 @@
+import { getFeaturedEvent } from "@/lib/events";
 import Affiliation from "@/sections/home/affiliation";
 import CvBankPromo from "@/sections/home/cvBankPromo";
 import EventsSection from "@/sections/home/events";
@@ -11,9 +12,21 @@ import PartnerCta from "@/sections/home/partnerCta";
 export const revalidate = 300;
 
 export default function Home() {
+  // The hero links to the featured event only while its registration is open.
+  const featured = getFeaturedEvent();
+  const announcement =
+    featured?.status === "registration-open" && featured.event.registerHref
+      ? {
+          title: featured.event.edition
+            ? `${featured.event.name} ${featured.event.edition}`
+            : featured.event.name,
+          href: featured.event.registerHref,
+        }
+      : null;
+
   return (
     <>
-      <HeroSection />
+      <HeroSection announcement={announcement} />
       <Offers />
       <FeaturedEvent />
       <CvBankPromo />

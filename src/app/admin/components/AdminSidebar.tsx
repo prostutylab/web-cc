@@ -15,6 +15,7 @@ import {
   Mic,
   Tag,
   Ticket,
+  TrainFront,
   UserPlus,
   Users,
   X,
@@ -26,7 +27,8 @@ const navItems = [
   { name: "Members", href: "/admin/members", icon: Users },
   { name: "Registrations", href: "/admin/registrations", icon: Ticket },
   { name: "MIC Registrations", href: "/admin/mic-registrations", icon: Mic },
-  { name: "Board-In", href: "/admin/boardin", icon: UserPlus },
+  { name: "BoardIn: Express", href: "/admin/boardin-express", icon: TrainFront },
+  { name: "Board-In (2025)", href: "/admin/boardin", icon: UserPlus },
   { name: "CV Bank", href: "/admin/cvbank", icon: FileText },
   { name: "Jobs", href: "/admin/jobs", icon: Briefcase },
   { name: "Coupons", href: "/admin/coupons", icon: Tag },
@@ -67,7 +69,8 @@ export default function AdminSidebar() {
       <nav aria-label="Admin" className="flex-1 space-y-1 overflow-y-auto p-3">
         {navItems.map(({ name, href, icon: Icon }) => {
           const isActive =
-            pathname === href || (href !== "/admin" && pathname?.startsWith(href));
+            pathname === href ||
+            (href !== "/admin" && pathname?.startsWith(`${href}/`));
           return (
             <Link
               key={href}

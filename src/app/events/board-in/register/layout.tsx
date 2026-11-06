@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Board-In application",
-  description: "Apply to join BUP Career Club through the Board-In recruitment event.",
+  title: "BoardIn: Express 2026 registration",
+  description:
+    "Board the BUP Career Club recruitment express: apply to join the club through BoardIn: Express 2026.",
   robots: { index: false, follow: true },
 };
 

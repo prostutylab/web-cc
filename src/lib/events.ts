@@ -4,6 +4,10 @@ import {
   MIC_REGISTRATION_CLOSES_AT,
   MIC_REGULAR_PRICE,
 } from "@/lib/mic";
+import {
+  BOARDIN_EXPRESS_NAME,
+  BOARDIN_EXPRESS_REGISTRATION_OPEN,
+} from "@/content/boardInExpress";
 
 // The club's events, in one place, so the home page, the events list, the
 // About page and the footer show the same names, text and images.
@@ -69,11 +73,14 @@ export const EVENTS: ClubEvent[] = [
   {
     slug: "board-in",
     name: "Board-In",
-    description:
-      "The club's annual recruitment event. Apply to join the club.",
+    edition: "2026",
+    description: `The club's annual recruitment event. ${BOARDIN_EXPRESS_NAME} is now boarding: apply to join the club.`,
     image:
       "https://ik.imagekit.io/byifopar1n/utilities/boardin.png?updatedAt=1749780723468",
     href: "/events/board-in",
+    // Same flag the registration page and API use.
+    registrationOpen: BOARDIN_EXPRESS_REGISTRATION_OPEN,
+    registerHref: "/events/board-in/register",
   },
   {
     slug: "mic",
