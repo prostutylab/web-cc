@@ -73,6 +73,30 @@ model MicRegistration {
   createdAt     DateTime   @default(now())
 }
 
+// Board-In: Express 2026 applications. `answers` = { cardId: "left"|"right" },
+// `scores` = { clusterId: { score, max, percent, zone } } (admin only).
+model BoardInExpressRegistration {
+  id                String    @id @default(uuid())
+  fullName          String
+  studentId         String    @unique
+  email             String    @unique
+  phone             String
+  batch             String
+  department        String
+  answers           Json
+  scores            Json
+  suggestedClusters String[]
+  preferredCluster  String
+  cvUrl             String
+  portfolioUrl      String?
+  skills            String[]
+  otherSkill        String?
+  linkedinUrl       String?
+  fact              String
+  emailSentAt       DateTime?
+  createdAt         DateTime  @default(now())
+}
+
 model Coupon {
   id       String     @id @default(uuid())
   code     String     @unique

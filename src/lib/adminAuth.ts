@@ -1,4 +1,16 @@
+import { redirect } from "next/navigation";
 import { createClient } from "@/utils/supabase/server";
+
+// For admin pages that show personal data: sends visitors who are not signed
+// in to the login page. (The admin layout checks too, but a layout is not
+// always re-run when moving between pages.)
+export async function requireAdminPage(): Promise<void> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login-admin");
+}
 
 // Stops an admin change unless someone is signed in. The middleware already keeps
 // visitors out of the /admin pages, but a server action is a web address that can
