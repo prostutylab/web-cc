@@ -6,6 +6,7 @@ import {
   formatEventDates,
   getFeaturedEvent,
   getMicPriceNote,
+  eventTitle,
   STATUS_LABELS,
   STATUS_VARIANTS,
 } from "@/lib/events";
@@ -21,7 +22,7 @@ export default function FeaturedEvent() {
   const dates = formatEventDates(event);
   const isCompleted = status === "completed";
   const note = event.slug === "mic" ? getMicPriceNote() : null;
-  const title = event.edition ? `${event.name} ${event.edition}` : event.name;
+  const title = eventTitle(event);
 
   return (
     <section

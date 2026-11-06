@@ -1,7 +1,10 @@
+import { BOARDIN_EXPRESS_FULL_NAME } from "@/content/boardInExpress";
 import prisma from "@/lib/prisma";
 import { requireAdminPage } from "@/lib/adminAuth";
 import { readScores } from "@/lib/boardInExpressScoring";
-import BoardInExpressTable, { type ExpressRow } from "../components/BoardInExpressTable";
+import BoardInExpressTable, {
+  type ExpressRow,
+} from "../components/BoardInExpressTable";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +38,7 @@ export default async function BoardInExpressAdminPage() {
 
   return (
     <div>
-      <h1 className="a-title">BoardIn: Express 2026</h1>
+      <h1 className="a-title">{BOARDIN_EXPRESS_FULL_NAME}</h1>
       <BoardInExpressTable registrations={registrations} />
     </div>
   );
