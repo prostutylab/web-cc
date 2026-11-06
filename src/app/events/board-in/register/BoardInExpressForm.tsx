@@ -21,7 +21,7 @@ import {
   BOARDIN_EXPRESS_CLUSTERS,
   BOARDIN_EXPRESS_DEPARTMENTS,
   BOARDIN_EXPRESS_EDITION,
-  BOARDIN_EXPRESS_NAME,
+  BOARDIN_EXPRESS_FULL_NAME,
   BOARDIN_EXPRESS_PASSWORD,
   BOARDIN_EXPRESS_SKILLS,
   CV_MAX_BYTES,
@@ -406,7 +406,7 @@ export default function BoardInExpressForm() {
               You&apos;re on board!
             </h2>
             <p className="mt-1 text-sm text-white/85">
-              Your registration for {BOARDIN_EXPRESS_NAME} {BOARDIN_EXPRESS_EDITION} is confirmed.
+              Your registration for {BOARDIN_EXPRESS_FULL_NAME} is confirmed.
             </p>
           </div>
           <div className="bx-perforation" aria-hidden="true" />

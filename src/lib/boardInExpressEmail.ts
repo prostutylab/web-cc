@@ -1,5 +1,5 @@
 import {
-  BOARDIN_EXPRESS_EDITION,
+  BOARDIN_EXPRESS_FULL_NAME,
   BOARDIN_EXPRESS_NAME,
 } from "@/content/boardInExpress";
 import { createGmailTransporter, escapeHtml, mailFrom } from "@/lib/mailer";
@@ -16,9 +16,9 @@ export function buildBoardInExpressEmail(input: {
   id: string;
   preferredCluster: string;
 }) {
-  const event = `${BOARDIN_EXPRESS_NAME} ${BOARDIN_EXPRESS_EDITION}`;
+  const event = BOARDIN_EXPRESS_FULL_NAME;
   const ticket = ticketNumber(input.id);
-  const subject = `Registration Confirmed: ${event} | Ticket ${ticket}`;
+  const subject = `Registration Confirmed: ${BOARDIN_EXPRESS_NAME} | Ticket ${ticket}`;
 
   const text = `Dear ${input.fullName},
 

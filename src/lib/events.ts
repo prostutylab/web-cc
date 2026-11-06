@@ -5,6 +5,7 @@ import {
   MIC_REGULAR_PRICE,
 } from "@/lib/mic";
 import {
+  BOARDIN_EXPRESS_FULL_NAME,
   BOARDIN_EXPRESS_NAME,
   BOARDIN_EXPRESS_REGISTRATION_OPEN,
 } from "@/content/boardInExpress";
@@ -32,6 +33,9 @@ export interface ClubEvent {
   name: string;
   // Edition year shown with the name where it is known, e.g. "2026"
   edition?: string;
+  // Full official title of this edition (sponsor included), used instead of
+  // "name edition" in the home hero and featured card when set.
+  headline?: string;
   // One or two plain sentences. No marketing claims.
   description: string;
   image: string;
@@ -74,6 +78,7 @@ export const EVENTS: ClubEvent[] = [
     slug: "board-in",
     name: "Board-In",
     edition: "2026",
+    headline: BOARDIN_EXPRESS_FULL_NAME,
     description: `The club's annual recruitment event. ${BOARDIN_EXPRESS_NAME} is now boarding: apply to join the club.`,
     image:
       "https://ik.imagekit.io/byifopar1n/utilities/boardin.png?updatedAt=1749780723468",
@@ -136,6 +141,12 @@ export const STATUS_VARIANTS: Record<
   "registration-open": "success",
   "registration-closed": "neutral",
 };
+
+// The title to show for an event: its official headline, else "name edition".
+export function eventTitle(event: ClubEvent): string {
+  if (event.headline) return event.headline;
+  return event.edition ? `${event.name} ${event.edition}` : event.name;
+}
 
 // "12 to 14 May 2026" style date range from real ISO dates (Dhaka time).
 export function formatEventDates(event: ClubEvent): string | null {

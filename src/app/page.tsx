@@ -1,4 +1,4 @@
-import { getFeaturedEvent } from "@/lib/events";
+import { eventTitle, getFeaturedEvent } from "@/lib/events";
 import Affiliation from "@/sections/home/affiliation";
 import CvBankPromo from "@/sections/home/cvBankPromo";
 import EventsSection from "@/sections/home/events";
@@ -17,9 +17,7 @@ export default function Home() {
   const announcement =
     featured?.status === "registration-open" && featured.event.registerHref
       ? {
-          title: featured.event.edition
-            ? `${featured.event.name} ${featured.event.edition}`
-            : featured.event.name,
+          title: eventTitle(featured.event),
           href: featured.event.registerHref,
         }
       : null;

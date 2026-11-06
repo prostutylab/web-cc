@@ -27,7 +27,11 @@ const navItems = [
   { name: "Members", href: "/admin/members", icon: Users },
   { name: "Registrations", href: "/admin/registrations", icon: Ticket },
   { name: "MIC Registrations", href: "/admin/mic-registrations", icon: Mic },
-  { name: "BoardIn: Express", href: "/admin/boardin-express", icon: TrainFront },
+  {
+    name: "Board-In 2026: Express",
+    href: "/admin/boardin-express",
+    icon: TrainFront,
+  },
   { name: "Board-In (2025)", href: "/admin/boardin", icon: UserPlus },
   { name: "CV Bank", href: "/admin/cvbank", icon: FileText },
   { name: "Jobs", href: "/admin/jobs", icon: Briefcase },
@@ -89,7 +93,11 @@ export default function AdminSidebar() {
           <Globe size={18} aria-hidden="true" />
           View website
         </Link>
-        <button type="button" onClick={handleLogout} className="a-nav-link w-full text-left">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="a-nav-link w-full text-left"
+        >
           <LogOut size={18} aria-hidden="true" />
           Log out
         </button>
