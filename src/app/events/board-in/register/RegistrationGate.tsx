@@ -25,10 +25,12 @@ function formatDeadline(iso: string): string {
 export function ClosedPanel() {
   return (
     <section className="bx-panel text-center">
-      <h2 className="font-heading text-2xl font-bold text-white">This train has left the station</h2>
+      <h2 className="font-heading text-2xl font-bold text-white">
+        This train has left the station
+      </h2>
       <p className="mx-auto mt-3 max-w-md text-on-dark-muted">
-        Registration for {BOARDIN_EXPRESS_FULL_NAME} has closed. Follow BUP Career Club for the
-        next departure.
+        Registration for {BOARDIN_EXPRESS_FULL_NAME} has closed. Follow BUP
+        Career Club for the next departure.
       </p>
       <Link href="/events" className="bx-btn-primary mt-6">
         See all events
@@ -77,18 +79,24 @@ export default function RegistrationGate({
             Last call
           </p>
           <p className="mt-1 text-sm text-white">
-            Registration portal closes at{" "}
-            <strong className="font-semibold">{formatDeadline(closesAt)}</strong>
+            Registration portal closes in
           </p>
         </div>
-        <div className="flex items-end gap-1.5 font-mono" suppressHydrationWarning>
+        <div
+          className="flex items-end gap-1.5 font-mono"
+          suppressHydrationWarning
+        >
           {[
             [h, "Hours"],
             [m, "Min"],
             [s, "Sec"],
           ].map(([value, label], i) => (
             <div key={label as string} className="flex items-end gap-1.5">
-              {i > 0 && <span className="pb-5 text-xl font-bold text-primary-light">:</span>}
+              {i > 0 && (
+                <span className="pb-5 text-xl font-bold text-primary-light">
+                  :
+                </span>
+              )}
               <div className="flex flex-col items-center">
                 <span
                   suppressHydrationWarning
