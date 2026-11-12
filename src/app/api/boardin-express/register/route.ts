@@ -4,7 +4,7 @@ import { createAdminClient } from "@/utils/supabase/admin";
 import { isRateLimited } from "@/lib/rateLimit";
 import { buildStorageName, detectCvKind } from "@/lib/uploads";
 import {
-  BOARDIN_EXPRESS_REGISTRATION_OPEN,
+  isBoardInExpressOpen,
   CV_MAX_BYTES,
   clusterName,
 } from "@/content/boardInExpress";
@@ -29,7 +29,7 @@ const str = (v: unknown) => (typeof v === "string" ? v : "");
 // One multipart request: field "data" (JSON) + field "cv" (PDF, max 1 MB).
 // Everything is checked before the CV is stored, so bad requests leave no files.
 export async function POST(request: NextRequest) {
-  if (!BOARDIN_EXPRESS_REGISTRATION_OPEN) {
+  if (!isBoardInExpressOpen()) {
     return NextResponse.json(
       { error: "Registration for Board-In: Express has closed." },
       { status: 403 }

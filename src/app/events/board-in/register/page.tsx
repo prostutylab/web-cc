@@ -1,15 +1,19 @@
-import Link from "next/link";
 import {
-  BOARDIN_EXPRESS_FULL_NAME,
+  BOARDIN_EXPRESS_CLOSES_AT,
   BOARDIN_EXPRESS_NAME,
   BOARDIN_EXPRESS_SPONSOR,
-  BOARDIN_EXPRESS_REGISTRATION_OPEN,
+  isBoardInExpressOpen,
 } from "@/content/boardInExpress";
 import BoardInExpressForm from "./BoardInExpressForm";
+import RegistrationGate, { ClosedPanel } from "./RegistrationGate";
+
+// Checked on every request, so the page closes on time by itself.
+export const dynamic = "force-dynamic";
 
 // Board-In: Express 2026 application. Blue "night express" train theme:
 // three platforms (ticket, route, baggage) and a boarding pass at the end.
 export default function BoardInExpressRegisterPage() {
+  const open = isBoardInExpressOpen();
   return (
     <div className="bx-page on-dark relative min-h-screen overflow-hidden px-4 pb-16 pt-28 sm:px-6 lg:px-8">
       <div className="bx-glow" aria-hidden="true" />
@@ -17,7 +21,7 @@ export default function BoardInExpressRegisterPage() {
         <header className="mb-10 text-center">
           <p className="inline-flex items-center gap-2 rounded-full border border-primary-light/30 bg-primary/10 px-3.5 py-1.5 text-micro font-semibold uppercase tracking-[0.25em] text-primary-light">
             <span className="bx-led" aria-hidden="true" />
-            {BOARDIN_EXPRESS_REGISTRATION_OPEN ? "Platform's open" : "Platform closed"}
+            {open ? "Platform's open" : "Platform closed"}
           </p>
           <p className="mt-5 text-sm font-semibold uppercase tracking-[0.25em] text-white/85">
             {BOARDIN_EXPRESS_SPONSOR} Presents
@@ -36,19 +40,12 @@ export default function BoardInExpressRegisterPage() {
           </div>
         </header>
 
-        {BOARDIN_EXPRESS_REGISTRATION_OPEN ? (
-          <BoardInExpressForm />
+        {open ? (
+          <RegistrationGate closesAt={BOARDIN_EXPRESS_CLOSES_AT}>
+            <BoardInExpressForm />
+          </RegistrationGate>
         ) : (
-          <section className="bx-panel text-center">
-            <h2 className="font-heading text-2xl font-bold text-white">This train has left the station</h2>
-            <p className="mx-auto mt-3 max-w-md text-on-dark-muted">
-              Registration for {BOARDIN_EXPRESS_FULL_NAME} has closed. Follow BUP
-              Career Club for the next departure.
-            </p>
-            <Link href="/events" className="bx-btn-primary mt-6">
-              See all events
-            </Link>
-          </section>
+          <ClosedPanel />
         )}
       </div>
     </div>

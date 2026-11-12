@@ -89,7 +89,7 @@ describe("events", () => {
     expect(upcoming.length + past.length + other.length).toBe(EVENTS.length);
   });
   it("features the open event, else the latest finished one", () => {
-    expect(getEventStatus(getEvent("board-in"))).toBe("registration-open");
+    expect(getEventStatus(getEvent("board-in"), new Date("2026-11-06T00:00:00Z"))).toBe("registration-open");
     expect(getFeaturedEvent(new Date("2026-11-06T00:00:00Z"))?.event.slug).toBe("board-in");
   });
   it("writes a date range from the dates", () => {
@@ -110,6 +110,13 @@ describe("events", () => {
     expect(groupEvents(after).past.map((e) => e.slug)).toContain("mic");
     expect(groupEvents(after).upcoming.map((e) => e.slug)).not.toContain("mic");
     expect(getFeaturedEvent(after)?.event.slug).not.toBe("mic");
+  });
+  it("closes Board-In at 12:20 AM on 13 November (Bangladesh time)", () => {
+    const boardIn = getEvent("board-in");
+    // 00:20 in Dhaka is 18:20 UTC the day before
+    expect(getEventStatus(boardIn, new Date("2026-11-12T18:19:59Z"))).toBe("registration-open");
+    expect(getEventStatus(boardIn, new Date("2026-11-12T18:20:00Z"))).toBe("registration-closed");
+    expect(getFeaturedEvent(new Date("2026-11-12T18:20:00Z"))?.event.slug).not.toBe("board-in");
   });
   it("knows the last day of the MIC early-bird price", () => {
     expect(getMicEarlyBirdLastDay(new Date("2026-10-09T00:00:00Z"))).toBe("14 October 2026");

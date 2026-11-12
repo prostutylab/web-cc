@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { SWIPE_CARDS, type Swipe } from "@/content/boardInExpress";
+import { isBoardInExpressOpen, SWIPE_CARDS, type Swipe } from "@/content/boardInExpress";
 import {
   __cardPointIds,
   parseAnswers,
@@ -80,6 +80,13 @@ describe("Board-In Express scoring", () => {
         /import\s+(?!type\b)[^;]*from\s+["'][^"']*boardInExpressScoring["']/
       );
     }
+  });
+});
+
+describe("Board-In Express deadline", () => {
+  it("is open until 12:19:59 AM and closed from 12:20 AM on 13 November (Dhaka)", () => {
+    expect(isBoardInExpressOpen(new Date("2026-11-12T18:19:59Z"))).toBe(true);
+    expect(isBoardInExpressOpen(new Date("2026-11-12T18:20:00Z"))).toBe(false);
   });
 });
 

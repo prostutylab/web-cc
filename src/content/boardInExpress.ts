@@ -13,6 +13,14 @@ export const BOARDIN_EXPRESS_FULL_NAME = `${BOARDIN_EXPRESS_SPONSOR} Presents ${
 // Flip to false to close the form (the page and the API both read this).
 export const BOARDIN_EXPRESS_REGISTRATION_OPEN = true;
 
+// Registration closes by itself at this moment: 12:20 AM, 13 November 2026,
+// Bangladesh time. The page, the API and the home page all use it.
+export const BOARDIN_EXPRESS_CLOSES_AT = "2026-11-13T00:20:00+06:00";
+
+export function isBoardInExpressOpen(now: Date = new Date()): boolean {
+  return BOARDIN_EXPRESS_REGISTRATION_OPEN && now < new Date(BOARDIN_EXPRESS_CLOSES_AT);
+}
+
 // "Type the word EXPRESS here": the attention check at the end of the form.
 export const BOARDIN_EXPRESS_PASSWORD = "EXPRESS";
 
