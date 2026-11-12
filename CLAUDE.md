@@ -266,6 +266,7 @@ Defined in globals.css. Use these in components:
 - Card text, clusters, departments, skills and the open/closed flag live in `src/content/boardInExpress.ts` (browser-safe, NO points). Points and scoring live ONLY in `src/lib/boardInExpressScoring.ts`; never import it (except `import type`) from a client component. A test checks this. Applicants never see scores: the suggest API returns cluster names only.
 - Data is in the `BoardInExpressRegistration` table (created with `prisma/sql/2026-11-boardin-express.sql`). Admin: `/admin/boardin-express` (scores per cluster, zones, sort, CSV) and `/admin/boardin-express/[id]` (every swipe with its points). The old 2025 Board-In form/table stay as they are.
 - Gmail sending is shared in `src/lib/mailer.ts`.
+- Registration closes by itself at `BOARDIN_EXPRESS_CLOSES_AT` (`isBoardInExpressOpen()`, used by the page, the API and `events.ts`). The page is dynamic and shows a live countdown (`RegistrationGate`) that swaps the form for the closed panel at zero.
 - The Board-In entry in `src/lib/events.ts` uses `BOARDIN_EXPRESS_REGISTRATION_OPEN`, so while it is `true` Board-In is the featured home event and the hero shows a "Registration open · Register now" link. Set it to `false` to close the form and remove both.
 
 ### Members, alumni, affiliations (Phase 7)

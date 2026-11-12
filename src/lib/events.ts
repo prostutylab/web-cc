@@ -5,6 +5,7 @@ import {
   MIC_REGULAR_PRICE,
 } from "@/lib/mic";
 import {
+  BOARDIN_EXPRESS_CLOSES_AT,
   BOARDIN_EXPRESS_FULL_NAME,
   BOARDIN_EXPRESS_NAME,
   BOARDIN_EXPRESS_REGISTRATION_OPEN,
@@ -85,6 +86,7 @@ export const EVENTS: ClubEvent[] = [
     href: "/events/board-in",
     // Same flag the registration page and API use.
     registrationOpen: BOARDIN_EXPRESS_REGISTRATION_OPEN,
+    registrationClosesAt: BOARDIN_EXPRESS_CLOSES_AT,
     registerHref: "/events/board-in/register",
   },
   {

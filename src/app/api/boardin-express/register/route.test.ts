@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { SWIPE_CARDS } from "@/content/boardInExpress";
 
@@ -38,6 +38,11 @@ vi.mock("next/server", async (orig) => ({
 }));
 
 import { POST } from "./route";
+
+// Run as if registration were still open, whatever today's date is.
+vi.useFakeTimers({ toFake: ["Date"] });
+vi.setSystemTime(new Date("2026-11-10T12:00:00Z"));
+afterAll(() => vi.useRealTimers());
 
 const answers = Object.fromEntries(SWIPE_CARDS.map((c) => [c.id, "right"]));
 const valid = {
@@ -139,5 +144,16 @@ describe("POST /api/boardin-express/register", () => {
     const res = await post(valid);
     expect(res.status).toBe(409);
     expect(m.remove).toHaveBeenCalledWith(["boardin-express/x.pdf"]);
+  });
+});
+
+describe("Board-In Express register API after the deadline", () => {
+  it("refuses registrations from 12:20 AM, 13 November (Dhaka)", async () => {
+    vi.setSystemTime(new Date("2026-11-12T18:20:00Z"));
+    const res = await POST(
+      new NextRequest("http://localhost/api/boardin-express/register", { method: "POST" })
+    );
+    expect(res.status).toBe(403);
+    vi.setSystemTime(new Date("2026-11-10T12:00:00Z"));
   });
 });

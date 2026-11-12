@@ -1,4 +1,3 @@
-import { BOARDIN_EXPRESS_FULL_NAME } from "@/content/boardInExpress";
 import prisma from "@/lib/prisma";
 import { requireAdminPage } from "@/lib/adminAuth";
 import { readScores } from "@/lib/boardInExpressScoring";
@@ -38,7 +37,7 @@ export default async function BoardInExpressAdminPage() {
 
   return (
     <div>
-      <h1 className="a-title">{BOARDIN_EXPRESS_FULL_NAME}</h1>
+      <h1 className="a-title">KDS Group Presents Board-In: Express 2026</h1>
       <BoardInExpressTable registrations={registrations} />
     </div>
   );
