@@ -17,8 +17,6 @@ import {
   parseJobsQuery,
 } from "@/lib/jobs";
 
-export const revalidate = 300;
-
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export async function generateMetadata({

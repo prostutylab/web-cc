@@ -8,8 +8,6 @@ import EmptyState from "@/components/ui/EmptyState";
 import PageHero from "@/components/ui/PageHero";
 import { getAlumni, getAlumniBatches, paginate } from "@/lib/members";
 
-export const revalidate = 300;
-
 const PAGE_SIZE = 12;
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
