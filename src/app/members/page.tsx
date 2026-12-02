@@ -14,6 +14,8 @@ import {
   type PanelValue,
 } from "@/lib/members";
 
+export const revalidate = 300;
+
 const PAGE_SIZE = 12;
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
